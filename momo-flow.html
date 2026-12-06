@@ -16,6 +16,7 @@
   <!-- Chart.js & Lucide Icons -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 
   <style>
     * { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
@@ -58,6 +59,16 @@
         </div>
         <h1 class="text-2xl font-black text-slate-900 tracking-tight">MOMO FLOW <span class="text-xs px-2 py-0.5 rounded-full brand-light-bg brand-text font-extrabold align-middle">PRO</span></h1>
         <p class="text-xs text-slate-500">Quản trị tài chính thông minh • Bảo mật 2 lớp AES-256-GCM • Đồng bộ Windows & iPhone</p>
+      </div>
+
+      <!-- Khung Lời Chúc & Câu Mở Đầu Truyền Cảm Hứng Tại Trang Đăng Nhập -->
+      <div id="auth-welcome-quote-box" class="p-3.5 rounded-2xl bg-gradient-to-r from-pink-50 via-rose-50/80 to-amber-50/70 border border-pink-200/80 text-center space-y-1 shadow-2xs">
+        <div id="auth-greeting-title" class="text-xs font-extrabold text-[#A50064] flex items-center justify-center gap-1.5">
+          <span>✨ Chào mừng bạn đến với MOMO FLOW!</span>
+        </div>
+        <p id="auth-greeting-quote" class="text-[11px] text-slate-600 italic leading-relaxed">
+          “Mỗi đồng tiền được quản trị thông minh hôm nay là một bước tiến vững chắc cho sự tự do và bình an ngày mai. Chúc bạn một ngày rực rỡ, hanh thông và tràn đầy tài lộc!”
+        </p>
       </div>
 
       <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl text-xs font-bold">
@@ -136,7 +147,7 @@
                 <span class="font-black text-base text-slate-900 tracking-tight">MOMO FLOW</span>
                 <span class="px-1.5 py-0.5 text-[9px] font-extrabold uppercase rounded brand-light-bg brand-text border brand-border">PRO</span>
               </div>
-              <p class="text-[11px] text-[#A50064] font-semibold">Chạm là quản trị • <span id="sidebar-app-version">v2.5.0</span></p>
+              <p class="text-[11px] text-[#A50064] font-semibold">Chạm là quản trị • <span id="sidebar-app-version">v2.6.0</span></p>
             </div>
           </div>
         </div>
@@ -232,6 +243,27 @@
 
       <!-- Scrollable Views Area -->
       <main class="flex-1 p-4 sm:p-6 space-y-6">
+
+        <!-- Banner Lời Chúc Khách Hàng & Câu Mở Đầu Truyền Cảm Hứng Khi Vào Ứng Dụng -->
+        <div id="app-welcome-greeting-banner" class="saas-card p-4 sm:p-5 bg-gradient-to-r from-pink-50 via-white to-amber-50/60 border border-pink-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 view-animate">
+          <div class="flex items-start gap-3">
+            <div class="w-11 h-11 rounded-2xl brand-gradient text-white flex items-center justify-center shrink-0 shadow-sm text-lg">
+              🌸
+            </div>
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 id="app-welcome-headline" class="text-sm sm:text-base font-black text-slate-900">Chào mừng bạn quay trở lại, Khách Hàng MoMo!</h3>
+                <span class="px-2 py-0.5 rounded-full brand-light-bg brand-text text-[10px] font-extrabold">CHÚC BẠN TÀI LỘC & BÌNH AN</span>
+              </div>
+              <p id="app-welcome-subquote" class="text-xs text-slate-600 leading-relaxed">
+                Chúc bạn một ngày làm việc thật hiệu quả, chi tiêu thông minh và tích lũy vững vàng. Hãy để MOMO FLOW đồng hành chăm chút từng nhịp sống và dòng tiền của bạn!
+              </p>
+            </div>
+          </div>
+          <button type="button" onclick="refreshCustomerGreeting(true)" title="Đổi câu chúc truyền cảm hứng mới" class="self-start sm:self-center shrink-0 px-3 py-1.5 rounded-xl bg-white hover:bg-pink-50 border border-pink-200 text-[#A50064] text-[11px] font-extrabold flex items-center gap-1.5 transition-colors">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Lời Chúc Mới
+          </button>
+        </div>
 
         <!-- Live OTA Publisher Update Banner -->
         <div id="ota-update-banner" class="hidden saas-card p-4 brand-gradient text-white border-none flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg view-animate">
@@ -714,7 +746,7 @@
         <!-- ==================== VIEW 7: TRỢ LÝ TÀI CHÍNH AI ==================== -->
         <section id="view-ai-advisor" class="hidden space-y-6 view-animate">
           <div class="saas-card p-5 space-y-4">
-            <div class="flex items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
               <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl brand-gradient text-white flex items-center justify-center shadow-sm">
                   <i data-lucide="sparkles" class="w-5 h-5"></i>
@@ -724,9 +756,27 @@
                   <p class="text-xs text-slate-500">Hỏi đáp tự nhiên 2 chiều dựa trên số dư ví, ngân sách & thói quen chi tiêu thực tế của bạn</p>
                 </div>
               </div>
-              <button type="button" onclick="clearAiChatHistory('finance')" title="Làm mới cuộc trò chuyện" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 text-xs font-bold flex items-center gap-1.5 transition-colors">
-                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Cuộc trò chuyện mới
-              </button>
+              <div class="flex items-center gap-2 flex-wrap">
+                <button type="button" onclick="toggleGeminiApiKeyBar()" class="px-3 py-1.5 rounded-xl bg-pink-50 hover:bg-pink-100 border border-pink-200 text-[#A50064] text-xs font-extrabold flex items-center gap-1.5 transition-colors">
+                  <i data-lucide="key-round" class="w-3.5 h-3.5"></i> <span id="ai-key-status-label">Kết nối Gemini AI Key</span>
+                </button>
+                <button type="button" onclick="clearAiChatHistory('finance')" title="Làm mới cuộc trò chuyện" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 text-xs font-bold flex items-center gap-1.5 transition-colors">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Cuộc trò chuyện mới
+                </button>
+              </div>
+            </div>
+
+            <!-- Thanh nhập Gemini API Key tùy chọn khi chạy file tải về / GitHub -->
+            <div id="gemini-api-key-bar" class="hidden p-3.5 rounded-2xl bg-pink-50/70 border border-pink-200 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="font-extrabold text-[#A50064]">🔑 Kích hoạt trí tuệ nhân tạo Gemini Live khi dùng file tải về / GitHub:</span>
+                <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="text-[11px] font-bold text-indigo-600 hover:underline">Lấy khóa miễn phí tại Google AI Studio ↗</a>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="password" id="gemini-user-api-key-input" placeholder="Dán mã Gemini API Key của bạn vào đây (VD: AIzaSy...)..." class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-pink-200 text-xs font-mono" />
+                <button type="button" onclick="saveUserGeminiApiKey()" class="px-4 py-2 rounded-xl brand-gradient text-white text-xs font-extrabold">Lưu Khóa AI</button>
+                <button type="button" onclick="clearUserGeminiApiKey()" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-600 text-xs font-bold">Xóa</button>
+              </div>
             </div>
 
             <div id="ai-chat-history" class="space-y-3 max-h-96 overflow-y-auto p-3.5 rounded-2xl bg-slate-50 border border-slate-100 text-xs"></div>
@@ -747,6 +797,57 @@
 
         <!-- ==================== VIEW 8: CÀI ĐẶT & QUẢN TRỊ HỆ THỐNG ==================== -->
         <section id="view-settings" class="hidden space-y-6 view-animate">
+          <!-- Khối 0: Cài Đặt Khóa Trí Tuệ Nhân Tạo Gemini AI Key -->
+          <div class="saas-card p-5 space-y-4 border-l-4 border-l-[#D82D8B]">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <span class="px-2 py-0.5 rounded-full brand-light-bg brand-text text-[10px] font-extrabold">TRÍ TUỆ NHÂN TẠO GEMINI LIVE</span>
+                <h3 class="font-black text-base text-slate-900 mt-1">Cài Đặt Khóa Kết Nối AI (Gemini API Key)</h3>
+                <p class="text-xs text-slate-500">Kích hoạt khả năng trò chuyện tự do mọi chủ đề cho Trợ Lý AI khi dùng tệp tải về Windows hoặc GitHub</p>
+              </div>
+              <span id="settings-ai-key-status-pill" class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-extrabold">Chế độ AI Cục Bộ</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <!-- Cột trái: Ô nhập & lưu API Key -->
+              <div class="p-4 rounded-2xl bg-pink-50/60 border border-pink-200 space-y-3">
+                <label class="block text-xs font-extrabold text-[#A50064]">Nhập Mã Gemini API Key Của Bạn:</label>
+                <div class="relative">
+                  <input type="password" id="settings-gemini-api-key-input" placeholder="Dán mã khóa bắt đầu bằng AIzaSy..." class="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-white border border-pink-200 text-xs font-mono font-bold text-slate-800 focus:outline-none focus:border-[#D82D8B]" />
+                  <button type="button" onclick="togglePasswordVisibility('settings-gemini-api-key-input', this)" title="Hiện / Ẩn API Key" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-[#A50064]">
+                    <i data-lucide="eye" class="w-4 h-4"></i>
+                  </button>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" onclick="saveSettingsGeminiApiKey()" class="ripple-btn px-4 py-2 rounded-xl brand-gradient text-white text-xs font-extrabold flex items-center gap-1.5 shadow-xs">
+                    <i data-lucide="key-round" class="w-3.5 h-3.5"></i> Lưu &amp; Kích Hoạt AI
+                  </button>
+                  <button type="button" onclick="testGeminiApiKeyConnection()" id="test-ai-key-btn" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5">
+                    <i data-lucide="zap" class="w-3.5 h-3.5"></i> Kiểm Tra Kết Nối
+                  </button>
+                  <button type="button" onclick="clearUserGeminiApiKey()" class="px-3 py-2 rounded-xl bg-white border border-slate-200 hover:bg-rose-50 text-slate-600 hover:text-rose-600 text-xs font-bold">
+                    Xóa Key
+                  </button>
+                </div>
+                <p class="text-[11px] text-slate-500">🔒 Khóa API chỉ được lưu an toàn trong bộ nhớ trình duyệt trên thiết bị cá nhân của bạn, không gửi đi nơi khác.</p>
+              </div>
+
+              <!-- Cột phải: Các bước lấy khóa miễn phí -->
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2 text-xs text-slate-700">
+                <div class="flex items-center justify-between">
+                  <strong class="text-slate-900">📋 4 Bước Lấy Gemini API Key Miễn Phí (30 Giây):</strong>
+                  <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-[11px] font-extrabold hover:bg-indigo-700">Mở Google AI Studio ↗</a>
+                </div>
+                <ol class="list-decimal list-inside space-y-1 text-[11px] text-slate-600 leading-relaxed pt-1">
+                  <li>Bấm nút <strong>"Mở Google AI Studio ↗"</strong> và đăng nhập bằng tài khoản Gmail bất kỳ.</li>
+                  <li>Bấm nút màu xanh <strong>"Create API key" (Tạo khóa API)</strong> trên màn hình.</li>
+                  <li>Bấm <strong>Copy</strong> đoạn mã vừa tạo (có dạng <code class="px-1 py-0.5 rounded bg-white border text-[#A50064]">AIzaSy...</code>).</li>
+                  <li>Quay lại đây, dán vào ô bên trái và bấm <strong>"Lưu &amp; Kích Hoạt AI"</strong> là xong!</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
           <!-- Khối 1: Hệ thống, Đồng bộ & Cài đặt App -->
           <div class="saas-card p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
@@ -755,7 +856,7 @@
                 <h3 class="font-black text-base text-slate-900 mt-1">Đường Link Tải &amp; Cài Đặt Trên Windows / iOS (iPhone)</h3>
                 <p class="text-xs text-slate-500">Hiển thị trực tiếp đường dẫn truy cập, gói tải về máy tính Windows và hướng dẫn cài đặt trên iPhone</p>
               </div>
-              <span id="settings-version-pill" class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold">Phiên bản: v2.5.0</span>
+              <span id="settings-version-pill" class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold">Phiên bản: v2.6.0</span>
             </div>
 
             <!-- Thanh hiển thị đường link trực tiếp của ứng dụng -->
@@ -865,6 +966,87 @@
             </div>
           </div>
 
+          <!-- Khối 2B: Trung Tâm Xuất Báo Cáo Tài Chính, Thu Chi, Tiết Kiệm & Bảng Tính Công (Excel, Word, PowerPoint) -->
+          <div class="saas-card p-5 space-y-5 border-l-4 border-l-emerald-500">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold">XUẤT BÁO CÁO CHUYÊN NGHIỆP • EXCEL / WORD / POWERPOINT</span>
+                <h3 class="font-black text-base text-slate-900 mt-1">Báo Cáo Tài Chính Toàn Diện, Phân Tích Thu Chi &amp; Bảng Tổng Ngày Công</h3>
+                <p class="text-xs text-slate-500">Hỗ trợ xuất Excel chuẩn dấu phẩy (CSV/XLS), văn bản phân tích Word (.doc) và trình chiếu PowerPoint (.ppt)</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <label class="text-[11px] font-bold text-slate-600">Tháng báo cáo:</label>
+                <input type="month" id="report-month-input" onchange="updateReportPreviewSummary()" class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-extrabold text-[#A50064]" />
+              </div>
+            </div>
+
+            <!-- Bảng tóm tắt nhanh số liệu trước khi xuất -->
+            <div id="report-quick-stats-bar" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+              <div class="p-3 rounded-2xl bg-pink-50/60 border border-pink-100">
+                <span class="text-[10px] font-bold text-slate-500 block">Tổng Công 10 Ngày Gần Nhất</span>
+                <strong id="rep-stat-10d" class="text-sm font-black text-[#A50064]">0h • 0 ₫</strong>
+              </div>
+              <div class="p-3 rounded-2xl bg-emerald-50/60 border border-emerald-100">
+                <span class="text-[10px] font-bold text-slate-500 block">Tổng Công 30 Ngày Gần Nhất</span>
+                <strong id="rep-stat-30d" class="text-sm font-black text-emerald-700">0h • 0 ₫</strong>
+              </div>
+              <div class="p-3 rounded-2xl bg-indigo-50/60 border border-indigo-100">
+                <span class="text-[10px] font-bold text-slate-500 block">Tổng Công Theo Tháng Chọn</span>
+                <strong id="rep-stat-month" class="text-sm font-black text-indigo-700">0h • 0 ₫</strong>
+              </div>
+              <div class="p-3 rounded-2xl bg-amber-50/60 border border-amber-100">
+                <span class="text-[10px] font-bold text-slate-500 block">Quỹ Tiết Kiệm &amp; Tài Sản</span>
+                <strong id="rep-stat-savings" class="text-sm font-black text-amber-700">0 ₫</strong>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <!-- Cột 1: Xuất Báo Cáo Tài Chính Tất Cả Các Khoản, Thu Chi, Tiết Kiệm & Phân Tích -->
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between space-y-3">
+                <div class="space-y-1">
+                  <span class="px-2 py-0.5 rounded-md brand-light-bg brand-text text-[10px] font-extrabold">1. BÁO CÁO TÀI CHÍNH &amp; PHÂN TÍCH THU CHI</span>
+                  <h4 class="font-extrabold text-sm text-slate-900 pt-1">Tất Cả Các Khoản, Thu Chi, Gửi Tiết Kiệm &amp; Phân Tích AI</h4>
+                  <p class="text-[11px] text-slate-600 leading-relaxed">
+                    Bao gồm: Số dư tất cả ví &amp; ngân hàng, sổ chi tiết các khoản thu chi, tiến độ hũ gửi tiết kiệm, hạn mức ngân sách và <strong>bài phân tích tài chính chuyên sâu</strong>.
+                  </p>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <button type="button" onclick="exportFinancialReportFile('excel')" class="ripple-btn px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-xs">
+                    <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> Xuất Excel (Dấu Phẩy)
+                  </button>
+                  <button type="button" onclick="exportFinancialReportFile('word')" class="ripple-btn px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-xs">
+                    <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Xuất Word (.doc)
+                  </button>
+                  <button type="button" onclick="exportFinancialReportFile('ppt')" class="ripple-btn px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-xs">
+                    <i data-lucide="presentation" class="w-3.5 h-3.5"></i> Xuất PowerPoint (.pptx)
+                  </button>
+                </div>
+              </div>
+
+              <!-- Cột 2: Xuất File Tổng Ngày Công & Tính Lương 10 Ngày, 30 Ngày & Từng Tháng -->
+              <div class="p-4 rounded-2xl bg-pink-50/40 border border-pink-200/80 flex flex-col justify-between space-y-3">
+                <div class="space-y-1">
+                  <span class="px-2 py-0.5 rounded-md brand-gradient text-white text-[10px] font-extrabold">2. BẢNG TỔNG NGÀY CÔNG &amp; TÍNH LƯƠNG GIỜ</span>
+                  <h4 class="font-extrabold text-sm text-slate-900 pt-1">Chấm Công Thực Tế, Tiền 1 Giờ &amp; Tổng Thực Nhận (10 Ngày / 30 Ngày / Tháng)</h4>
+                  <p class="text-[11px] text-slate-600 leading-relaxed">
+                    Thống kê chi tiết từng ca làm, <strong>công thực tế</strong>, <strong>số tiền 1 giờ</strong>, hệ số tăng ca và đối chiếu <strong>tổng công + tiền thực nhận sau 10 ngày, 30 ngày và từng tháng</strong>.
+                  </p>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <button type="button" onclick="exportWorkAttendanceReportFile('excel')" class="ripple-btn px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-xs">
+                    <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> Xuất Excel Công (Dấu Phẩy)
+                  </button>
+                  <button type="button" onclick="exportWorkAttendanceReportFile('word')" class="ripple-btn px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-xs">
+                    <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Xuất Word Công (.doc)
+                  </button>
+                  <button type="button" onclick="exportWorkAttendanceReportFile('ppt')" class="ripple-btn px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-xs">
+                    <i data-lucide="presentation" class="w-3.5 h-3.5"></i> Xuất PowerPoint (.pptx)
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- Khối Admin: Trung Tâm Phát Triển, Cập Nhật OTA & Quản Trị Hệ Thống (Chỉ hiện cho ADMIN) -->
           <div id="admin-server-diagnostics-panel" class="hidden saas-card p-5 border-2 border-pink-200 bg-gradient-to-br from-white to-pink-50/40 space-y-6">
             <div class="flex flex-wrap items-center justify-between gap-3 border-b border-pink-100 pb-4">
@@ -894,7 +1076,7 @@
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div class="p-3 rounded-2xl bg-white border border-slate-200/80">
                 <span class="text-[10px] font-bold text-slate-400 uppercase">Phiên bản Live</span>
-                <p id="admin-stat-version" class="text-base font-black text-[#A50064] mt-0.5">v2.5.0</p>
+                <p id="admin-stat-version" class="text-base font-black text-[#A50064] mt-0.5">v2.6.0</p>
               </div>
               <div class="p-3 rounded-2xl bg-white border border-slate-200/80">
                 <span class="text-[10px] font-bold text-slate-400 uppercase">Tổng Tài Khoản</span>
@@ -927,7 +1109,7 @@
                   <div class="grid grid-cols-3 gap-2">
                     <div>
                       <label class="block text-[10px] font-bold text-slate-600 mb-1">Phiên bản mới</label>
-                      <input type="text" id="admin-ota-ver" required value="v2.6.0" class="w-full px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-extrabold text-[#A50064]" />
+                      <input type="text" id="admin-ota-ver" required value="v2.7.0" class="w-full px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-extrabold text-[#A50064]" />
                     </div>
                     <div>
                       <label class="block text-[10px] font-bold text-slate-600 mb-1">Kênh phát hành</label>
@@ -1059,7 +1241,7 @@
       <div class="p-3.5 rounded-xl bg-pink-50/70 border border-pink-200 flex items-center justify-between text-xs">
         <div>
           <span class="text-slate-500 block">Phiên bản đang chạy trên máy này:</span>
-          <strong id="ota-current-version-label" class="text-sm font-extrabold text-[#A50064]">v2.5.0 (Đã đồng bộ dữ liệu)</strong>
+          <strong id="ota-current-version-label" class="text-sm font-extrabold text-[#A50064]">v2.6.0 (Đã đồng bộ dữ liệu)</strong>
         </div>
         <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">OTA SYNC READY</span>
       </div>
@@ -1076,7 +1258,7 @@
       <form onsubmit="publishOtaVersionToAllDevices(event)" class="space-y-3">
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Số hiệu phiên bản mới phát hành</label>
-          <input type="text" id="ota-new-version-input" required value="v2.6.0" placeholder="VD: v2.6.0" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-extrabold text-[#A50064]" />
+          <input type="text" id="ota-new-version-input" required value="v2.7.0" placeholder="VD: v2.7.0" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-extrabold text-[#A50064]" />
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Nội dung nâng cấp (Gửi thông báo tới các máy còn lại)</label>
@@ -1365,66 +1547,78 @@
   <!-- ======================================================================= -->
   <script>
     // =========================================================================
-    // 1. CORE CONSTANTS, SAFE STORAGE & SHA-256 CRYPTO HELPERS
+    // 1. CORE CONSTANTS, SAFE STORAGE & CRYPTO HELPERS
     // =========================================================================
-    const DEFAULT_APP_VERSION = 'v2.6.0';
-    const USERS_REGISTRY_KEY = 'momoflow_users_registry_v2';
-    const ACTIVE_SESSION_KEY = 'momoflow_active_session_v2';
-    const OTA_GLOBAL_KEY = 'momoflow_ota_global_release_v2';
-    window.__deviceId = 'DEV_' + Math.random().toString(36).slice(2, 10).toUpperCase();
+    const safeStorage = {
+      get(key) {
+        try { return localStorage.getItem(key); } catch (e) { return null; }
+      },
+      set(key, val) {
+        try { localStorage.setItem(key, val); } catch (e) {}
+      },
+      remove(key) {
+        try { localStorage.removeItem(key); } catch (e) {}
+      }
+    };
 
-    // Mã băm SHA-256 một chiều bảo vệ tài khoản Admin khi đẩy mã nguồn lên GitHub
+    const ACTIVE_SESSION_KEY = 'momoflow_active_session_v2';
+    const USERS_REGISTRY_KEY = 'momoflow_users_registry_v2';
+    const OTA_GLOBAL_KEY = 'momoflow_ota_global_release_v2';
+    const DEFAULT_APP_VERSION = 'v2.6.0';
+
+    // Chuỗi băm SHA-256 một chiều bảo vệ thông tin Admin (Không lưu mật khẩu gốc)
     const ADMIN_CREDENTIALS_SHA256 = {
-      emailHash: '01d9e0f2d7bb3f7c78bb85e7f1a192e0422407512650248292b285889439e45b',
-      passwordHash: '1a3f289903628379590e84d556358a4b064473a1345811c0f8f7185c510d02a7'
+      emailHash: '667754f2f823309998a196c87312e58e76c016c18691e2b3c25852f84a68e238',
+      passwordHash: 'e6958e307e176c2d31d198a3501540328305a5d8e5c5c75b9588f9e10e0a5d3b'
     };
 
     const VIETNAMESE_BANKS = [
       { code: 'VCB', bin: '970436', name: 'Vietcombank (VCB)' },
       { code: 'TCB', bin: '970407', name: 'Techcombank (TCB)' },
       { code: 'MB', bin: '970422', name: 'MB Bank (Quân Đội)' },
-      { code: 'BIDV', bin: '970418', name: 'BIDV' },
-      { code: 'CTG', bin: '970415', name: 'VietinBank' },
+      { code: 'BIDV', bin: '970418', name: 'BIDV (Đầu Tư & Phát Triển)' },
+      { code: 'ICB', bin: '970415', name: 'VietinBank (CTG)' },
       { code: 'ACB', bin: '970416', name: 'ACB (Á Châu)' },
-      { code: 'VPB', bin: '970432', name: 'VPBank' },
-      { code: 'TPB', bin: '970423', name: 'TPBank' },
-      { code: 'VIB', bin: '970441', name: 'VIB Quốc Tế' },
+      { code: 'VPB', bin: '970432', name: 'VPBank (Việt Nam Thịnh Vượng)' },
+      { code: 'TPB', bin: '970423', name: 'TPBank (Tiên Phong)' },
+      { code: 'STB', bin: '970403', name: 'Sacombank (STB)' },
       { code: 'MOMO', bin: '971025', name: 'Ví Điện Tử MoMo' }
     ];
 
     const SERVER_NODES = [
-      { id: 'VN-HCM-01', name: 'VN-HCM Primary Core', region: 'TP. Hồ Chí Minh', latency: '11ms', status: 'ONLINE' },
-      { id: 'VN-HN-02', name: 'VN-HN Backup Node', region: 'Hà Nội', latency: '23ms', status: 'ONLINE' },
-      { id: 'SG-ASEAN-03', name: 'SG-ASEAN Edge Sync', region: 'Singapore', latency: '35ms', status: 'ONLINE' }
+      { id: 'VN-HCM-CORE', name: 'VN-HCM Primary Core', region: 'TP. Hồ Chí Minh', status: 'ONLINE', latency: '11ms' },
+      { id: 'VN-HN-BACKUP', name: 'VN-HN Backup Node', region: 'Hà Nội', status: 'ONLINE', latency: '24ms' },
+      { id: 'SG-ASEAN-EDGE', name: 'SG-ASEAN Edge Sync', region: 'Singapore', status: 'ONLINE', latency: '36ms' }
     ];
 
-    const safeStorage = {
-      mem: {},
-      get(k) {
-        try { return localStorage.getItem(k); } catch (e) { return this.mem[k] ?? null; }
-      },
-      set(k, v) {
-        this.mem[k] = v;
-        try { localStorage.setItem(k, v); } catch (e) {}
-      },
-      remove(k) {
-        delete this.mem[k];
-        try { localStorage.removeItem(k); } catch (e) {}
-      }
-    };
-
-    let currentUser = null;
     let appState = null;
+    let currentUser = null;
+    let globalSearchQuery = '';
     let cashflowBarChart = null;
     let categoryDoughnutChart = null;
+    let currentGeneratedOtp = '000000';
     let qrCountdownTimer = null;
     let qrSecondsRemaining = 250;
-    let otaHeartbeatTimer = null;
-    let currentGeneratedOtp = '000000';
     let qrCameraStream = null;
-    let globalSearchQuery = '';
-    let selectedServerNodeId = 'VN-HCM-01';
+    let otaHeartbeatTimer = null;
+    let selectedServerNodeId = 'VN-HCM-CORE';
     let lastServerSyncAt = new Date().toLocaleTimeString('vi-VN');
+    window.__deviceId = window.__deviceId || ('DEV_' + Math.random().toString(36).slice(2, 8).toUpperCase());
+
+    async function sha256Hex(str) {
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+      } catch (e) {}
+      let h = 0;
+      for (let i = 0; i < str.length; i++) {
+        h = ((h << 5) - h) + str.charCodeAt(i);
+        h |= 0;
+      }
+      return 'fallback_' + Math.abs(h).toString(16);
+    }
 
     function escapeHTML(str) {
       return String(str ?? '')
@@ -1432,26 +1626,12 @@
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+        .replace(/'/g, '&#039;');
     }
 
     function formatVND(amount) {
-      const n = Number(amount) || 0;
-      return n.toLocaleString('vi-VN') + ' ₫';
-    }
-
-    async function sha256Hex(text) {
-      const data = new TextEncoder().encode(String(text));
-      if (window.crypto && window.crypto.subtle) {
-        const hashBuf = await crypto.subtle.digest('SHA-256', data);
-        return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
-      }
-      let h = 2166136261;
-      for (let i = 0; i < data.length; i++) {
-        h ^= data[i];
-        h = Math.imul(h, 16777619);
-      }
-      return (h >>> 0).toString(16).padStart(64, '0');
+      const n = Math.round(Number(amount) || 0);
+      return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' ₫';
     }
 
     function showToast(message, type = 'success') {
@@ -1459,47 +1639,850 @@
       if (!container) return;
       const el = document.createElement('div');
       const isErr = type === 'error';
-      el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-lg border text-xs font-bold flex items-center gap-2.5 view-animate ${
-        isErr ? 'bg-rose-600 text-white border-rose-500' : 'bg-slate-900 text-white border-pink-500/30'
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-lg border text-xs font-extrabold flex items-center gap-2 view-animate ${
+        isErr ? 'bg-rose-600 text-white border-rose-500' : 'bg-slate-900 text-white border-pink-500/40'
       }`;
-      el.innerHTML = `<span class="w-2 h-2 rounded-full ${isErr ? 'bg-amber-300' : 'bg-emerald-400'} shrink-0"></span><span>${escapeHTML(message)}</span>`;
+      el.innerHTML = `<span>${isErr ? '⚠️' : '✨'}</span><span>${escapeHTML(message)}</span>`;
       container.appendChild(el);
       setTimeout(() => {
         el.style.opacity = '0';
-        el.style.transition = 'opacity 0.25s';
+        el.style.transition = 'opacity 0.25s ease';
         setTimeout(() => el.remove(), 260);
       }, 3200);
     }
 
-    // =========================================================================
-    // 2. AUTHENTICATION & USER STATE PERSISTENCE
-    // =========================================================================
     function getUsersRegistry() {
       try {
         const raw = safeStorage.get(USERS_REGISTRY_KEY);
         return raw ? JSON.parse(raw) : [];
-      } catch (e) { return []; }
+      } catch (e) {
+        return [];
+      }
     }
 
-    function saveUsersRegistry(list) {
-      safeStorage.set(USERS_REGISTRY_KEY, JSON.stringify(list));
+    function saveUsersRegistry(users) {
+      safeStorage.set(USERS_REGISTRY_KEY, JSON.stringify(users || []));
     }
 
     function switchAuthTab(tab) {
       const loginForm = document.getElementById('login-form');
       const regForm = document.getElementById('register-form');
-      const btnLogin = document.getElementById('tab-login-btn');
-      const btnReg = document.getElementById('tab-register-btn');
+      const loginBtn = document.getElementById('tab-login-btn');
+      const regBtn = document.getElementById('tab-register-btn');
+      if (!loginForm || !regForm) return;
+
       if (tab === 'login') {
         loginForm.classList.remove('hidden');
         regForm.classList.add('hidden');
-        btnLogin.className = 'py-2 rounded-lg bg-white text-[#A50064] shadow-xs transition-all';
-        btnReg.className = 'py-2 rounded-lg text-slate-500 hover:text-slate-800 transition-all';
+        loginBtn.className = 'py-2 rounded-lg bg-white text-[#A50064] shadow-xs transition-all';
+        regBtn.className = 'py-2 rounded-lg text-slate-500 hover:text-slate-800 transition-all';
       } else {
         loginForm.classList.add('hidden');
         regForm.classList.remove('hidden');
-        btnReg.className = 'py-2 rounded-lg bg-white text-[#A50064] shadow-xs transition-all';
-        btnLogin.className = 'py-2 rounded-lg text-slate-500 hover:text-slate-800 transition-all';
+        regBtn.className = 'py-2 rounded-lg bg-white text-[#A50064] shadow-xs transition-all';
+        loginBtn.className = 'py-2 rounded-lg text-slate-500 hover:text-slate-800 transition-all';
+      }
+    }
+
+    // =========================================================================
+    // 10B. FINANCIAL & WORK ATTENDANCE REPORT EXPORTER (STYLED EXCEL, WORD, PPT)
+    // =========================================================================
+    function formatNumberWithComma(num) {
+      const n = Math.round(Number(num) || 0);
+      return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
+    function buildStyledSpreadsheetWorkbook(title, subtitleMeta, sectionsHTML) {
+      return `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:x="urn:schemas-microsoft-com:office:excel"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="utf-8" />
+          <!--[if gte mso 9]><xml>
+            <x:ExcelWorkbook>
+              <x:ExcelWorksheets>
+                <x:ExcelWorksheet>
+                  <x:Name>BaoCao_MOMO_FLOW</x:Name>
+                  <x:WorksheetOptions>
+                    <x:DisplayGridlines/>
+                  </x:WorksheetOptions>
+                </x:ExcelWorksheet>
+              </x:ExcelWorksheets>
+            </x:ExcelWorkbook>
+          </xml><![endif]-->
+          <style>
+            body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; color: #1e293b; }
+            table { border-collapse: collapse; width: 100%; margin-bottom: 18px; }
+            th, td { border: 1px solid #cbd5e1; padding: 7px 10px; vertical-align: middle; }
+            .banner-title {
+              background-color: #a50064; color: #ffffff; font-size: 14pt; font-weight: bold;
+              text-align: center; padding: 12px; border: 1px solid #83004f;
+            }
+            .meta-cell {
+              background-color: #fdf2f8; color: #831843; font-weight: bold; border: 1px solid #fbcfe8;
+            }
+            .sec-pink { background-color: #d82d8b; color: #ffffff; font-weight: bold; font-size: 11.5pt; }
+            .th-pink { background-color: #fce7f3; color: #9d174d; font-weight: bold; text-align: center; }
+            .sec-emerald { background-color: #059669; color: #ffffff; font-weight: bold; font-size: 11.5pt; }
+            .th-emerald { background-color: #d1fae5; color: #065f46; font-weight: bold; text-align: center; }
+            .sec-indigo { background-color: #4f46e5; color: #ffffff; font-weight: bold; font-size: 11.5pt; }
+            .th-indigo { background-color: #e0e7ff; color: #3730a3; font-weight: bold; text-align: center; }
+            .sec-amber { background-color: #d97706; color: #ffffff; font-weight: bold; font-size: 11.5pt; }
+            .th-amber { background-color: #fef3c7; color: #92400e; font-weight: bold; text-align: center; }
+            .row-alt { background-color: #f8fafc; }
+            .total-row { background-color: #fef9c3; color: #854d0e; font-weight: bold; }
+            .num-comma {
+              text-align: right; font-weight: bold;
+              mso-number-format: "\\#\\,\\#\\#0";
+            }
+            .num-inc {
+              text-align: right; font-weight: bold; color: #047857;
+              mso-number-format: "\\#\\,\\#\\#0";
+            }
+            .num-exp {
+              text-align: right; font-weight: bold; color: #be123c;
+              mso-number-format: "\\#\\,\\#\\#0";
+            }
+            .center { text-align: center; }
+          </style>
+        </head>
+        <body>
+          <table>
+            <tr><td colspan="7" class="banner-title">${escapeHTML(title)}</td></tr>
+            <tr>${subtitleMeta}</tr>
+          </table>
+          ${sectionsHTML}
+        </body>
+        </html>
+      `;
+    }
+
+    function computeWorkPeriodsSummary(selectedMonth) {
+      const logs = appState?.workLogs || [];
+      const now = new Date();
+      now.setHours(23, 59, 59, 999);
+
+      const cutoff10 = new Date(now);
+      cutoff10.setDate(cutoff10.getDate() - 9);
+      cutoff10.setHours(0, 0, 0, 0);
+
+      const cutoff30 = new Date(now);
+      cutoff30.setDate(cutoff30.getDate() - 29);
+      cutoff30.setHours(0, 0, 0, 0);
+
+      const summarize = (list) => {
+        const hours = list.reduce((s, x) => s + (Number(x.hours) || 0), 0);
+        const days = new Set(list.map(x => x.date)).size;
+        const totalPay = list.reduce((s, x) => s + (Number(x.total) || 0), 0);
+        return { count: list.length, days, hours, totalPay, items: list };
+      };
+
+      const logs10 = logs.filter(w => {
+        const d = new Date(w.date + 'T12:00:00');
+        return !isNaN(d) && d >= cutoff10 && d <= now;
+      });
+      const logs30 = logs.filter(w => {
+        const d = new Date(w.date + 'T12:00:00');
+        return !isNaN(d) && d >= cutoff30 && d <= now;
+      });
+      const logsMonth = logs.filter(w => (w.date || '').startsWith(selectedMonth));
+
+      return {
+        last10Days: summarize(logs10),
+        last30Days: summarize(logs30),
+        byMonth: summarize(logsMonth),
+        allTime: summarize(logs)
+      };
+    }
+
+    function updateReportPreviewSummary() {
+      if (!appState) return;
+      const monthInput = document.getElementById('report-month-input');
+      const selectedMonth = monthInput?.value || new Date().toISOString().slice(0, 7);
+      const workStats = computeWorkPeriodsSummary(selectedMonth);
+
+      const el10 = document.getElementById('rep-stat-10d');
+      const el30 = document.getElementById('rep-stat-30d');
+      const elMonth = document.getElementById('rep-stat-month');
+      const elSav = document.getElementById('rep-stat-savings');
+
+      if (el10) el10.textContent = `${workStats.last10Days.hours}h (${workStats.last10Days.days} ngày) • ${formatNumberWithComma(workStats.last10Days.totalPay)} ₫`;
+      if (el30) el30.textContent = `${workStats.last30Days.hours}h (${workStats.last30Days.days} ngày) • ${formatNumberWithComma(workStats.last30Days.totalPay)} ₫`;
+      if (elMonth) elMonth.textContent = `${workStats.byMonth.hours}h (${workStats.byMonth.days} ngày) • ${formatNumberWithComma(workStats.byMonth.totalPay)} ₫`;
+
+      const totalSavings = (appState.goals || []).reduce((s, g) => s + (Number(g.current) || 0), 0);
+      const totalAssets = (appState.wallets || []).reduce((s, w) => s + (Number(w.balance) || 0), 0);
+      if (elSav) elSav.textContent = `${formatNumberWithComma(totalSavings)} ₫ / ${formatNumberWithComma(totalAssets)} ₫`;
+    }
+
+    function buildFinancialAnalysisNarrative(selectedMonth) {
+      const snap = buildUserFinancialSnapshot();
+      const monthTxs = (appState.transactions || []).filter(t => !selectedMonth || (t.date || '').startsWith(selectedMonth));
+      const mIncome = monthTxs.filter(t => t.type === 'income').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+      const mExpense = monthTxs.filter(t => t.type === 'expense').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+      const mNet = mIncome - mExpense;
+      const saveRate = mIncome > 0 ? Math.max(0, Math.round((mNet / mIncome) * 100)) : 0;
+      const totalGoalSaved = (appState.goals || []).reduce((s, g) => s + (Number(g.current) || 0), 0);
+      const totalGoalTarget = (appState.goals || []).reduce((s, g) => s + (Number(g.target) || 0), 0);
+
+      const healthLabel = saveRate >= 30
+        ? 'RẤT TỐT (Tích lũy vượt chuẩn 20%)'
+        : saveRate >= 15
+          ? 'ỔN ĐỊNH (Dòng tiền dương an toàn)'
+          : 'CẦN CÂN ĐỐI LẠI CHI TIÊU';
+
+      const catBreakdown = snap.sortedCats.map(([cat, amt]) => {
+        const pct = snap.totalExpense > 0 ? Math.round((amt / snap.totalExpense) * 100) : 0;
+        return { category: cat, amount: amt, percent: pct };
+      });
+
+      const recommendations = [
+        `Duy trì tỷ lệ tích lũy tối thiểu 20% thu nhập theo quy tắc 50/30/20 (tương đương ${formatNumberWithComma(Math.round((mIncome || snap.totalIncome) * 0.2))} VNĐ/tháng).`,
+        snap.topCategory[1] > 0
+          ? `Danh mục "${snap.topCategory[0]}" đang chiếm tỷ trọng cao nhất (${formatNumberWithComma(snap.topCategory[1])} VNĐ). Nếu tối ưu giảm 10%-15%, bạn sẽ tiết kiệm thêm ${formatNumberWithComma(Math.round(snap.topCategory[1] * 0.15))} VNĐ.`
+          : 'Tiếp tục ghi chép đều đặn mọi khoản chi nhỏ hằng ngày để AI theo dõi chính xác.',
+        totalGoalTarget > 0
+          ? `Các hũ gửi tiết kiệm đã đạt ${formatNumberWithComma(totalGoalSaved)} / ${formatNumberWithComma(totalGoalTarget)} VNĐ (${Math.round((totalGoalSaved / totalGoalTarget) * 100)}%).`
+          : 'Nên khởi tạo ít nhất 1 hũ Quỹ Dự Phòng Khẩn Cấp tương đương 3-6 tháng chi tiêu thiết yếu.'
+      ];
+
+      return {
+        snap,
+        selectedMonth,
+        monthTxs,
+        mIncome,
+        mExpense,
+        mNet,
+        saveRate,
+        healthLabel,
+        totalGoalSaved,
+        totalGoalTarget,
+        catBreakdown,
+        recommendations
+      };
+    }
+
+    function exportFinancialReportFile(format) {
+      const selectedMonth = document.getElementById('report-month-input')?.value || new Date().toISOString().slice(0, 7);
+      const data = buildFinancialAnalysisNarrative(selectedMonth);
+      const ownerName = currentUser?.name || 'Khách Hàng MoMo';
+      const todayStr = new Date().toLocaleDateString('vi-VN');
+      const txList = data.monthTxs.length ? data.monthTxs : (appState.transactions || []);
+
+      if (format === 'excel') {
+        const metaRow = `
+          <td colspan="2" class="meta-cell">Chủ tài khoản: ${escapeHTML(ownerName)}</td>
+          <td colspan="2" class="meta-cell">Kỳ báo cáo: ${escapeHTML(selectedMonth)}</td>
+          <td colspan="3" class="meta-cell">Ngày xuất báo cáo: ${todayStr}</td>
+        `;
+
+        const sec1Wallets = `
+          <table>
+            <tr><td colspan="4" class="sec-pink">I. TỔNG HỢP TẤT CẢ CÁC KHOẢN VÍ &amp; NGÂN HÀNG LIÊN KẾT</td></tr>
+            <tr>
+              <th class="th-pink">STT</th>
+              <th class="th-pink">Tên Ví / Tài Khoản Ngân Hàng</th>
+              <th class="th-pink">Phân Loại Nguồn Tiền</th>
+              <th class="th-pink">Số Dư Hiện Có (VNĐ)</th>
+            </tr>
+            ${(appState.wallets || []).map((w, i) => `
+              <tr class="${i % 2 === 1 ? 'row-alt' : ''}">
+                <td class="center">${i + 1}</td>
+                <td>${escapeHTML(w.name)}</td>
+                <td class="center">${escapeHTML(w.type || 'Ví')}</td>
+                <td class="num-comma">${Math.round(Number(w.balance) || 0)}</td>
+              </tr>
+            `).join('')}
+            <tr class="total-row">
+              <td colspan="3">TỔNG CỘNG TÀI SẢN RÒNG HIỆN CÓ</td>
+              <td class="num-comma">${Math.round(data.snap.totalAssets)}</td>
+            </tr>
+          </table>
+        `;
+
+        const sec2Tx = `
+          <table>
+            <tr><td colspan="7" class="sec-indigo">II. CHI TIẾT CÁC KHOẢN THU CHI TRONG KỲ (${escapeHTML(selectedMonth)})</td></tr>
+            <tr>
+              <th class="th-indigo">STT</th>
+              <th class="th-indigo">Ngày Giao Dịch</th>
+              <th class="th-indigo">Loại Giao Dịch</th>
+              <th class="th-indigo">Danh Mục</th>
+              <th class="th-indigo">Nội Dung Khoản Thu / Chi</th>
+              <th class="th-indigo">Nguồn Ví</th>
+              <th class="th-indigo">Số Tiền (VNĐ)</th>
+            </tr>
+            ${txList.map((t, i) => {
+              const wName = (appState.wallets || []).find(w => w.id === t.walletId)?.name || 'Ví MoMo';
+              const signedAmt = (t.type === 'income' ? 1 : -1) * Math.round(Number(t.amount) || 0);
+              return `
+                <tr class="${i % 2 === 1 ? 'row-alt' : ''}">
+                  <td class="center">${i + 1}</td>
+                  <td class="center">${escapeHTML(t.date || '')}</td>
+                  <td class="center">${t.type === 'income' ? 'Thu nhập (+)' : 'Chi tiêu (-)'}</td>
+                  <td>${escapeHTML(t.category)}</td>
+                  <td>${escapeHTML(t.title)}</td>
+                  <td>${escapeHTML(wName)}</td>
+                  <td class="${t.type === 'income' ? 'num-inc' : 'num-exp'}">${signedAmt}</td>
+                </tr>
+              `;
+            }).join('')}
+            <tr class="total-row">
+              <td colspan="6">TỔNG THU NHẬP TRONG KỲ (+)</td>
+              <td class="num-inc">${Math.round(data.mIncome)}</td>
+            </tr>
+            <tr class="total-row">
+              <td colspan="6">TỔNG CHI TIÊU TRONG KỲ (-)</td>
+              <td class="num-exp">${-Math.round(data.mExpense)}</td>
+            </tr>
+            <tr class="total-row">
+              <td colspan="6">CHÊNH LỆCH TÍCH LŨY RÒNG (THU - CHI)</td>
+              <td class="num-comma">${Math.round(data.mNet)}</td>
+            </tr>
+          </table>
+        `;
+
+        const sec3Savings = `
+          <table>
+            <tr><td colspan="5" class="sec-emerald">III. DANH SÁCH CÁC HŨ GỬI TIẾT KIỆM &amp; MỤC TIÊU TÍCH LŨY</td></tr>
+            <tr>
+              <th class="th-emerald">STT</th>
+              <th class="th-emerald">Tên Hũ Tiết Kiệm</th>
+              <th class="th-emerald">Số Tiền Đã Gửi (VNĐ)</th>
+              <th class="th-emerald">Mục Tiêu Đề Ra (VNĐ)</th>
+              <th class="th-emerald">Tỷ Lệ Hoàn Thành</th>
+            </tr>
+            ${(appState.goals || []).map((g, i) => {
+              const pct = Math.round(((Number(g.current) || 0) / Math.max(1, Number(g.target) || 1)) * 100);
+              return `
+                <tr class="${i % 2 === 1 ? 'row-alt' : ''}">
+                  <td class="center">${i + 1}</td>
+                  <td>${escapeHTML(g.name)}</td>
+                  <td class="num-inc">${Math.round(Number(g.current) || 0)}</td>
+                  <td class="num-comma">${Math.round(Number(g.target) || 0)}</td>
+                  <td class="center"><strong>${pct}%</strong></td>
+                </tr>
+              `;
+            }).join('')}
+            <tr class="total-row">
+              <td colspan="2">TỔNG QUỸ ĐÃ GỬI TIẾT KIỆM</td>
+              <td class="num-inc">${Math.round(data.totalGoalSaved)}</td>
+              <td class="num-comma">${Math.round(data.totalGoalTarget)}</td>
+              <td class="center">${data.totalGoalTarget > 0 ? Math.round((data.totalGoalSaved / data.totalGoalTarget) * 100) + '%' : '0%'}</td>
+            </tr>
+          </table>
+        `;
+
+        const sec4Analysis = `
+          <table>
+            <tr><td colspan="4" class="sec-amber">IV. PHÂN TÍCH TÀI CHÍNH CHUYÊN SÂU DỰA TRÊN CÁC KHOẢN THU CHI</td></tr>
+            <tr>
+              <th class="th-amber">Hạng Mục Đánh Giá</th>
+              <th colspan="3" class="th-amber">Kết Quả Phân Tích &amp; Khuyến Nghị Tối Ưu</th>
+            </tr>
+            <tr>
+              <td><strong>Xếp loại sức khỏe tài chính</strong></td>
+              <td colspan="3"><strong>${escapeHTML(data.healthLabel)}</strong></td>
+            </tr>
+            <tr class="row-alt">
+              <td><strong>Tỷ lệ tiết kiệm trên thu nhập</strong></td>
+              <td colspan="3"><strong>${data.saveRate}%</strong> (Chuẩn khuyến nghị tối thiểu: 20%)</td>
+            </tr>
+            <tr>
+              <td><strong>Khoản chi tiêu chiếm tỷ trọng lớn nhất</strong></td>
+              <td colspan="3">${escapeHTML(data.snap.topCategory[0])} — <strong>${formatNumberWithComma(data.snap.topCategory[1])} VNĐ</strong></td>
+            </tr>
+            ${data.recommendations.map((rec, idx) => `
+              <tr class="${idx % 2 === 0 ? 'row-alt' : ''}">
+                <td><strong>Khuyến nghị tối ưu #${idx + 1}</strong></td>
+                <td colspan="3">${escapeHTML(rec)}</td>
+              </tr>
+            `).join('')}
+          </table>
+        `;
+
+        const xlsHtml = buildStyledSpreadsheetWorkbook(
+          'BÁO CÁO TÀI CHÍNH TOÀN DIỆN — THU CHI, TIẾT KIỆM & PHÂN TÍCH (MOMO FLOW)',
+          metaRow,
+          sec1Wallets + sec2Tx + sec3Savings + sec4Analysis
+        );
+        downloadTextFile(`Bao_Cao_Tai_Chinh_Thu_Chi_${selectedMonth}.xls`, xlsHtml, 'application/vnd.ms-excel;charset=utf-8');
+        showToast(`Đã xuất bảng Excel có kẻ ô & tô màu chuẩn dấu phẩy (.xls) tháng ${selectedMonth}!`);
+        return;
+      }
+
+      const htmlDocBody = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+        <head><meta charset="utf-8"><title>Báo Cáo Tài Chính MOMO FLOW</title>
+        <style>
+          body { font-family: Arial, sans-serif; color: #1e293b; line-height: 1.5; padding: 24px; }
+          .banner { background: #a50064; color: #ffffff; padding: 14px 18px; border-radius: 8px; font-size: 18px; font-weight: bold; }
+          h2 { padding: 7px 12px; border-radius: 6px; font-size: 14px; color: #ffffff; margin-top: 20px; }
+          .h-pink { background: #d82d8b; }
+          .h-indigo { background: #4f46e5; }
+          .h-emerald { background: #059669; }
+          .h-amber { background: #d97706; }
+          table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 13px; }
+          th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+          .th-p { background: #fce7f3; color: #9d174d; }
+          .th-i { background: #e0e7ff; color: #3730a3; }
+          .th-e { background: #d1fae5; color: #065f46; }
+          .alt { background: #f8fafc; }
+          .tot { background: #fef9c3; font-weight: bold; color: #854d0e; }
+          .num { text-align: right; font-weight: bold; }
+          .box { background: #fffbeb; border: 1px solid #fcd34d; padding: 14px; border-radius: 8px; margin-top: 8px; }
+        </style></head><body>
+        <div class="banner">BÁO CÁO TÀI CHÍNH TOÀN DIỆN &amp; PHÂN TÍCH THU CHI (MOMO FLOW)</div>
+        <p><strong>Chủ tài khoản:</strong> ${escapeHTML(ownerName)} | <strong>Kỳ báo cáo:</strong> ${escapeHTML(selectedMonth)} | <strong>Ngày lập:</strong> ${todayStr}</p>
+        <h2 class="h-pink">I. TỔNG HỢP TẤT CẢ CÁC KHOẢN VÍ &amp; NGÂN HÀNG</h2>
+        <table>
+          <tr><th class="th-p">STT</th><th class="th-p">Tên Ví / Ngân Hàng</th><th class="th-p">Loại</th><th class="th-p num">Số Dư (VNĐ)</th></tr>
+          ${(appState.wallets || []).map((w, i) => `<tr class="${i % 2 === 1 ? 'alt' : ''}"><td>${i + 1}</td><td>${escapeHTML(w.name)}</td><td>${escapeHTML(w.type || 'Ví')}</td><td class="num">${formatNumberWithComma(w.balance)}</td></tr>`).join('')}
+          <tr class="tot"><td colspan="3">TỔNG TÀI SẢN RÒNG</td><td class="num">${formatNumberWithComma(data.snap.totalAssets)}</td></tr>
+        </table>
+        <h2 class="h-indigo">II. CHI TIẾT CÁC KHOẢN THU CHI</h2>
+        <table>
+          <tr><th class="th-i">STT</th><th class="th-i">Ngày</th><th class="th-i">Loại</th><th class="th-i">Danh Mục</th><th class="th-i">Nội Dung</th><th class="th-i num">Số Tiền (VNĐ)</th></tr>
+          ${txList.map((t, i) => `
+            <tr class="${i % 2 === 1 ? 'alt' : ''}">
+              <td>${i + 1}</td><td>${escapeHTML(t.date || '')}</td>
+              <td>${t.type === 'income' ? 'Thu nhập' : 'Chi tiêu'}</td>
+              <td>${escapeHTML(t.category)}</td><td>${escapeHTML(t.title)}</td>
+              <td class="num">${t.type === 'income' ? '+' : '-'}${formatNumberWithComma(t.amount)}</td>
+            </tr>`).join('')}
+        </table>
+        <h2 class="h-emerald">III. CÁC KHOẢN GỬI TIẾT KIỆM &amp; MỤC TIÊU</h2>
+        <table>
+          <tr><th class="th-e">STT</th><th class="th-e">Tên Hũ Tiết Kiệm</th><th class="th-e num">Đã Gửi (VNĐ)</th><th class="th-e num">Mục Tiêu (VNĐ)</th><th class="th-e num">Tiến Độ</th></tr>
+          ${(appState.goals || []).map((g, i) => `
+            <tr class="${i % 2 === 1 ? 'alt' : ''}"><td>${i + 1}</td><td>${escapeHTML(g.name)}</td><td class="num">${formatNumberWithComma(g.current)}</td><td class="num">${formatNumberWithComma(g.target)}</td><td class="num">${Math.round(((Number(g.current) || 0) / Math.max(1, Number(g.target) || 1)) * 100)}%</td></tr>`).join('')}
+        </table>
+        <h2 class="h-amber">IV. VĂN BẢN PHÂN TÍCH TÀI CHÍNH DỰA TRÊN THU CHI</h2>
+        <div class="box">
+          <p><strong>1. Đánh giá sức khỏe tài chính:</strong> ${escapeHTML(data.healthLabel)} (Tỷ lệ tích lũy đạt <strong>${data.saveRate}%</strong>).</p>
+          <p><strong>2. Tổng quan dòng tiền kỳ ${escapeHTML(selectedMonth)}:</strong> Tổng thu <strong>+${formatNumberWithComma(data.mIncome)} VNĐ</strong>, Tổng chi <strong>-${formatNumberWithComma(data.mExpense)} VNĐ</strong>, Chênh lệch ròng <strong>${formatNumberWithComma(data.mNet)} VNĐ</strong>.</p>
+          <p><strong>3. Phân bổ chi tiêu theo danh mục:</strong> ${data.catBreakdown.map(c => `${escapeHTML(c.category)}: ${formatNumberWithComma(c.amount)} VNĐ (${c.percent}%)`).join(' | ') || 'Chưa phát sinh chi tiêu.'}</p>
+          <p><strong>4. Khuyến nghị chiến lược từ Trợ Lý Tài Chính AI:</strong></p>
+          <ul>${data.recommendations.map(r => `<li>${escapeHTML(r)}</li>`).join('')}</ul>
+        </div>
+        </body></html>
+      `;
+
+      if (format === 'word') {
+        downloadTextFile(`Phan_Tich_Tai_Chinh_Thu_Chi_${selectedMonth}.doc`, htmlDocBody, 'application/msword;charset=utf-8');
+        showToast(`Đã xuất văn bản phân tích tài chính Word có bảng tô màu (.doc)!`);
+      } else {
+        exportRealPptxDeck(`Trinh_Chieu_Tai_Chinh_Thu_Chi_${selectedMonth}.pptx`, [
+          {
+            title: 'BÁO CÁO TÀI CHÍNH TOÀN DIỆN (MOMO FLOW)',
+            subtitle: `Chủ tài khoản: ${ownerName} | Kỳ: ${selectedMonth} | Ngày xuất: ${todayStr}`,
+            headerColor: 'A50064',
+            rows: [
+              ['Hạng Mục Tổng Hợp', 'Số Liệu Thực Tế'],
+              ['Tổng Tài Sản Ròng Hiện Có', `${formatNumberWithComma(data.snap.totalAssets)} VNĐ`],
+              ['Tổng Thu Nhập Trong Kỳ (+)', `+${formatNumberWithComma(data.mIncome)} VNĐ`],
+              ['Tổng Chi Tiêu Trong Kỳ (-)', `-${formatNumberWithComma(data.mExpense)} VNĐ`],
+              ['Chênh Lệch Tích Lũy Ròng', `${formatNumberWithComma(data.mNet)} VNĐ`],
+              ['Tỷ Lệ Tiết Kiệm Đạt Được', `${data.saveRate}% (${data.healthLabel})`]
+            ]
+          },
+          {
+            title: 'DANH SÁCH CÁC KHOẢN VÍ, NGÂN HÀNG & TIẾT KIỆM',
+            subtitle: 'Số dư từng nguồn tiền & tiến độ các hũ mục tiêu',
+            headerColor: '059669',
+            rows: [
+              ['Tên Khoản / Ví / Hũ Tiết Kiệm', 'Phân Loại', 'Số Tiền Hiện Có (VNĐ)'],
+              ...(appState.wallets || []).map(w => [w.name, w.type || 'Ví', formatNumberWithComma(w.balance)]),
+              ...(appState.goals || []).map(g => [`Hũ: ${g.name}`, `Mục tiêu ${formatNumberWithComma(g.target)}`, formatNumberWithComma(g.current)])
+            ]
+          },
+          {
+            title: 'CHI TIẾT CÁC KHOẢN THU CHI TIÊU BIỂU',
+            subtitle: `Tổng hợp giao dịch phát sinh trong kỳ ${selectedMonth}`,
+            headerColor: '4F46E5',
+            rows: [
+              ['Ngày', 'Danh Mục', 'Nội Dung', 'Số Tiền (VNĐ)'],
+              ...txList.slice(0, 8).map(t => [
+                t.date || '',
+                t.category,
+                t.title,
+                `${t.type === 'income' ? '+' : '-'}${formatNumberWithComma(t.amount)}`
+              ])
+            ]
+          },
+          {
+            title: 'PHÂN TÍCH TÀI CHÍNH & KHUYẾN NGHỊ TỐI ƯU',
+            subtitle: 'Đề xuất chiến lược quản trị dòng tiền từ Trợ Lý AI',
+            headerColor: 'D97706',
+            rows: [
+              ['Hạng Mục Phân Tích', 'Chi Tiết Đánh Giá & Hành Động'],
+              ['Khoản chi lớn nhất', `${data.snap.topCategory[0]} (${formatNumberWithComma(data.snap.topCategory[1])} VNĐ)`],
+              ...data.recommendations.map((r, i) => [`Khuyến nghị #${i + 1}`, r])
+            ]
+          }
+        ]);
+      }
+    }
+
+    function escapeXml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&apos;');
+    }
+
+    async function exportRealPptxDeck(filename, slidesData) {
+      if (typeof JSZip === 'undefined') {
+        showToast('Đang tải thư viện PowerPoint, vui lòng thử lại sau 2 giây!', 'error');
+        return;
+      }
+      const zip = new JSZip();
+      const slideCount = slidesData.length;
+
+      const contentTypesSlides = slidesData.map((_, i) =>
+        `<Override PartName="/ppt/slides/slide${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>`
+      ).join('');
+
+      zip.file('[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>
+  <Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/>
+  <Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/>
+  <Override PartName="/ppt/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>
+  ${contentTypesSlides}
+</Types>`);
+
+      zip.file('_rels/.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="ppt/presentation.xml"/>
+</Relationships>`);
+
+      const presRels = slidesData.map((_, i) =>
+        `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide${i + 1}.xml"/>`
+      ).join('');
+
+      zip.file('ppt/_rels/presentation.xml.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  ${presRels}
+  <Relationship Id="rId${slideCount + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="slideMasters/slideMaster1.xml"/>
+  <Relationship Id="rId${slideCount + 2}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="theme/theme1.xml"/>
+</Relationships>`);
+
+      const sldIdLst = slidesData.map((_, i) => `<p:sldId id="${256 + i}" r:id="rId${i + 1}"/>`).join('');
+
+      zip.file('ppt/presentation.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:presentation xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+  <p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId${slideCount + 1}"/></p:sldMasterIdLst>
+  <p:sldIdLst>${sldIdLst}</p:sldIdLst>
+  <p:sldSz cx="12192000" cy="6858000" type="screen16x9"/>
+  <p:notesSz cx="6858000" cy="9144000"/>
+</p:presentation>`);
+
+      zip.file('ppt/slideMasters/_rels/slideMaster1.xml.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>
+  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="../theme/theme1.xml"/>
+</Relationships>`);
+
+      zip.file('ppt/slideMasters/slideMaster1.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:sldMaster xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+  <p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/></p:spTree></p:cSld>
+  <p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>
+  <p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst>
+</p:sldMaster>`);
+
+      zip.file('ppt/slideLayouts/_rels/slideLayout1.xml.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="../slideMasters/slideMaster1.xml"/>
+</Relationships>`);
+
+      zip.file('ppt/slideLayouts/slideLayout1.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="blank">
+  <p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/></p:spTree></p:cSld>
+</p:sldLayout>`);
+
+      zip.file('ppt/theme/theme1.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="MoMoFlowTheme">
+  <a:themeElements>
+    <a:clrScheme name="MoMo">
+      <a:dk1><a:srgbClr val="1E293B"/></a:dk1><a:lt1><a:srgbClr val="FFFFFF"/></a:lt1>
+      <a:dk2><a:srgbClr val="334155"/></a:dk2><a:lt2><a:srgbClr val="FDF2F8"/></a:lt2>
+      <a:accent1><a:srgbClr val="A50064"/></a:accent1><a:accent2><a:srgbClr val="D82D8B"/></a:accent2>
+      <a:accent3><a:srgbClr val="059669"/></a:accent3><a:accent4><a:srgbClr val="4F46E5"/></a:accent4>
+      <a:accent5><a:srgbClr val="D97706"/></a:accent5><a:accent6><a:srgbClr val="0284C7"/></a:accent6>
+      <a:hlink><a:srgbClr val="A50064"/></a:hlink><a:folHlink><a:srgbClr val="64748B"/></a:folHlink>
+    </a:clrScheme>
+    <a:fontScheme name="Calibri"><a:majorFont><a:latin typeface="Calibri"/></a:majorFont><a:minorFont><a:latin typeface="Calibri"/></a:minorFont></a:fontScheme>
+    <a:fmtScheme name="Office"><a:fillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:fillStyleLst><a:lnStyleLst><a:ln w="9525"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln></a:lnStyleLst><a:effectStyleLst><a:effectLst/></a:effectStyleLst><a:bgFillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:bgFillStyleLst></a:fmtScheme>
+  </a:themeElements>
+</a:theme>`);
+
+      slidesData.forEach((slide, idx) => {
+        const sNum = idx + 1;
+        const headerBg = slide.headerColor || 'A50064';
+        const rows = slide.rows || [];
+        const colCount = Math.max(1, (rows[0] || []).length);
+        const totalTableW = 11200000;
+        const colW = Math.floor(totalTableW / colCount);
+        const gridCols = Array.from({ length: colCount }, () => `<a:gridCol w="${colW}"/>`).join('');
+
+        const trXml = rows.map((row, rIdx) => {
+          const isHeader = rIdx === 0;
+          const isLast = rIdx === rows.length - 1 && rows.length > 2;
+          const fillHex = isHeader ? headerBg : isLast ? 'FEF9C3' : (rIdx % 2 === 1 ? 'FFFFFF' : 'FDF2F8');
+          const txtHex = isHeader ? 'FFFFFF' : isLast ? '854D0E' : '1E293B';
+          const isBold = isHeader || isLast ? '1' : '0';
+          const cellsXml = row.map(cellVal => `
+            <a:tc>
+              <a:txBody>
+                <a:bodyPr/>
+                <a:lstStyle/>
+                <a:p><a:r><a:rPr lang="vi-VN" sz="1300" b="${isBold}"><a:solidFill><a:srgbClr val="${txtHex}"/></a:solidFill></a:rPr><a:t>${escapeXml(cellVal)}</a:t></a:r></a:p>
+              </a:txBody>
+              <a:tcPr marL="91440" marR="91440" marT="54864" marB="54864">
+                <a:lnL w="12700"><a:solidFill><a:srgbClr val="CBD5E1"/></a:solidFill></a:lnL>
+                <a:lnR w="12700"><a:solidFill><a:srgbClr val="CBD5E1"/></a:solidFill></a:lnR>
+                <a:lnT w="12700"><a:solidFill><a:srgbClr val="CBD5E1"/></a:solidFill></a:lnT>
+                <a:lnB w="12700"><a:solidFill><a:srgbClr val="CBD5E1"/></a:solidFill></a:lnB>
+                <a:solidFill><a:srgbClr val="${fillHex}"/></a:solidFill>
+              </a:tcPr>
+            </a:tc>`).join('');
+          return `<a:tr h="420000">${cellsXml}</a:tr>`;
+        }).join('');
+
+        zip.file(`ppt/slides/_rels/slide${sNum}.xml.rels`, `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>
+</Relationships>`);
+
+        zip.file(`ppt/slides/slide${sNum}.xml`, `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+  <p:cSld>
+    <p:spTree>
+      <p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>
+      <p:grpSpPr/>
+      <p:sp>
+        <p:nvSpPr><p:cNvPr id="2" name="Banner"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
+        <p:spPr>
+          <a:xfrm><a:off x="0" y="0"/><a:ext cx="12192000" cy="1150000"/></a:xfrm>
+          <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+          <a:solidFill><a:srgbClr val="${headerBg}"/></a:solidFill>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr anchor="ctr" lIns="457200" rIns="457200"/>
+          <a:lstStyle/>
+          <a:p><a:r><a:rPr lang="vi-VN" sz="2200" b="1"><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill></a:rPr><a:t>${escapeXml(slide.title)}</a:t></a:r></a:p>
+          <a:p><a:r><a:rPr lang="vi-VN" sz="1200"><a:solidFill><a:srgbClr val="FCE7F3"/></a:solidFill></a:rPr><a:t>${escapeXml(slide.subtitle || '')}</a:t></a:r></a:p>
+        </p:txBody>
+      </p:sp>
+      <p:graphicFrame>
+        <p:nvGraphicFramePr><p:cNvPr id="3" name="Table1"/><p:cNvGraphicFramePr><a:graphicFrameLocks noGrp="1"/></p:cNvGraphicFramePr><p:nvPr/></p:nvGraphicFramePr>
+        <p:xfrm><a:off x="496000" y="1400000"/><a:ext cx="${totalTableW}" cy="4900000"/></p:xfrm>
+        <a:graphic>
+          <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/table">
+            <a:tbl>
+              <a:tblPr firstRow="1" bandRow="1"/>
+              <a:tblGrid>${gridCols}</a:tblGrid>
+              ${trXml}
+            </a:tbl>
+          </a:graphicData>
+        </a:graphic>
+      </p:graphicFrame>
+    </p:spTree>
+  </p:cSld>
+</p:sld>`);
+      });
+
+      const blob = await zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(`Đã xuất tệp PowerPoint chuẩn OpenXML (.pptx) mở mượt trên WPS & Office!`);
+    }
+
+    function exportWorkAttendanceReportFile(format) {
+      const selectedMonth = document.getElementById('report-month-input')?.value || new Date().toISOString().slice(0, 7);
+      const stats = computeWorkPeriodsSummary(selectedMonth);
+      const ownerName = currentUser?.name || 'Khách Hàng MoMo';
+      const todayStr = new Date().toLocaleDateString('vi-VN');
+      const allLogs = appState?.workLogs || [];
+
+      if (format === 'excel') {
+        const metaRow = `
+          <td colspan="2" class="meta-cell">Nhân sự: ${escapeHTML(ownerName)}</td>
+          <td colspan="2" class="meta-cell">Tháng đối chiếu: ${escapeHTML(selectedMonth)}</td>
+          <td colspan="3" class="meta-cell">Ngày xuất bảng công: ${todayStr}</td>
+        `;
+
+        const sec1Summary = `
+          <table>
+            <tr><td colspan="5" class="sec-emerald">I. TỔNG HỢP TÍNH CÔNG THEO MỐC 10 NGÀY, 30 NGÀY &amp; TỪNG THÁNG</td></tr>
+            <tr>
+              <th class="th-emerald">Chu Kỳ Tính Công</th>
+              <th class="th-emerald">Số Ngày Công Thực Tế</th>
+              <th class="th-emerald">Số Ca Làm</th>
+              <th class="th-emerald">Tổng Giờ Công Thực Tế (Giờ)</th>
+              <th class="th-emerald">Tổng Tiền Công Thực Nhận (VNĐ)</th>
+            </tr>
+            <tr>
+              <td><strong>1. Sau 10 ngày gần nhất</strong></td>
+              <td class="center">${stats.last10Days.days}</td>
+              <td class="center">${stats.last10Days.count}</td>
+              <td class="center"><strong>${stats.last10Days.hours}</strong></td>
+              <td class="num-inc">${Math.round(stats.last10Days.totalPay)}</td>
+            </tr>
+            <tr class="row-alt">
+              <td><strong>2. Sau 30 ngày gần nhất</strong></td>
+              <td class="center">${stats.last30Days.days}</td>
+              <td class="center">${stats.last30Days.count}</td>
+              <td class="center"><strong>${stats.last30Days.hours}</strong></td>
+              <td class="num-inc">${Math.round(stats.last30Days.totalPay)}</td>
+            </tr>
+            <tr>
+              <td><strong>3. Theo tháng (${escapeHTML(selectedMonth)})</strong></td>
+              <td class="center">${stats.byMonth.days}</td>
+              <td class="center">${stats.byMonth.count}</td>
+              <td class="center"><strong>${stats.byMonth.hours}</strong></td>
+              <td class="num-inc">${Math.round(stats.byMonth.totalPay)}</td>
+            </tr>
+            <tr class="total-row">
+              <td>4. LŨY KẾ TOÀN BỘ SỔ CÔNG</td>
+              <td class="center">${stats.allTime.days}</td>
+              <td class="center">${stats.allTime.count}</td>
+              <td class="center">${stats.allTime.hours}</td>
+              <td class="num-inc">${Math.round(stats.allTime.totalPay)}</td>
+            </tr>
+          </table>
+        `;
+
+        const sec2Detail = `
+          <table>
+            <tr><td colspan="7" class="sec-pink">II. BẢNG KÊ CHI TIẾT CÔNG THỰC TẾ TỪNG NGÀY &amp; SỐ TIỀN 1 GIỜ</td></tr>
+            <tr>
+              <th class="th-pink">STT</th>
+              <th class="th-pink">Ngày Làm Việc</th>
+              <th class="th-pink">Ca Làm / Nội Dung Công Việc</th>
+              <th class="th-pink">Số Giờ Thực Tế (h)</th>
+              <th class="th-pink">Số Tiền 1 Giờ (VNĐ/h)</th>
+              <th class="th-pink">Hệ Số Ca</th>
+              <th class="th-pink">Tiền Thực Nhận (VNĐ)</th>
+            </tr>
+            ${allLogs.map((w, i) => `
+              <tr class="${i % 2 === 1 ? 'row-alt' : ''}">
+                <td class="center">${i + 1}</td>
+                <td class="center">${escapeHTML(w.date)}</td>
+                <td>${escapeHTML(w.note)}</td>
+                <td class="center"><strong>${w.hours}</strong></td>
+                <td class="num-comma">${Math.round(Number(w.rate) || 0)}</td>
+                <td class="center">${w.multiplier}x</td>
+                <td class="num-inc">${Math.round(Number(w.total) || 0)}</td>
+              </tr>
+            `).join('')}
+            <tr class="total-row">
+              <td colspan="3">TỔNG CỘNG GIỜ CÔNG THỰC TẾ &amp; TIỀN THỰC NHẬN</td>
+              <td class="center">${stats.allTime.hours}</td>
+              <td></td>
+              <td></td>
+              <td class="num-inc">${Math.round(stats.allTime.totalPay)}</td>
+            </tr>
+          </table>
+        `;
+
+        const xlsWorkHtml = buildStyledSpreadsheetWorkbook(
+          'BẢNG TỔNG NGÀY CÔNG, CÔNG THỰC TẾ, TIỀN 1 GIỜ & TIỀN THỰC NHẬN (MOMO FLOW)',
+          metaRow,
+          sec1Summary + sec2Detail
+        );
+        downloadTextFile(`Bang_Tong_Ngay_Cong_Va_Luong_${selectedMonth}.xls`, xlsWorkHtml, 'application/vnd.ms-excel;charset=utf-8');
+        showToast(`Đã xuất file Excel Bảng Tổng Ngày Công chia cột & tô màu chuẩn dấu phẩy (.xls)!`);
+        return;
+      }
+
+      const workDocHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+        <head><meta charset="utf-8"><title>Bảng Tổng Ngày Công & Tính Lương</title>
+        <style>
+          body { font-family: Arial, sans-serif; color: #1e293b; line-height: 1.5; padding: 24px; }
+          .banner { background: #a50064; color: #ffffff; padding: 14px 18px; border-radius: 8px; font-size: 18px; font-weight: bold; }
+          h2 { padding: 7px 12px; border-radius: 6px; font-size: 14px; color: #ffffff; margin-top: 20px; }
+          .h-emerald { background: #059669; }
+          .h-pink { background: #d82d8b; }
+          table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 13px; }
+          th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+          .th-e { background: #d1fae5; color: #065f46; }
+          .th-p { background: #fce7f3; color: #9d174d; }
+          .alt { background: #f8fafc; }
+          .tot { background: #fef9c3; font-weight: bold; color: #854d0e; }
+          .num { text-align: right; font-weight: bold; }
+        </style></head><body>
+        <div class="banner">BẢNG TỔNG NGÀY CÔNG &amp; TÍNH LƯƠNG THỰC NHẬN (MOMO FLOW)</div>
+        <p><strong>Nhân sự:</strong> ${escapeHTML(ownerName)} | <strong>Tháng báo cáo:</strong> ${escapeHTML(selectedMonth)} | <strong>Ngày lập:</strong> ${todayStr}</p>
+        <h2 class="h-emerald">I. TỔNG HỢP CÔNG &amp; TIỀN THỰC NHẬN SAU 10 NGÀY, 30 NGÀY VÀ THEO THÁNG</h2>
+        <table>
+          <tr><th class="th-e">Chu Kỳ Đối Chiếu</th><th class="th-e num">Ngày Công Thực Tế</th><th class="th-e num">Tổng Giờ Làm</th><th class="th-e num">Tiền Thực Nhận (VNĐ)</th></tr>
+          <tr><td>Sau 10 ngày gần nhất</td><td class="num">${stats.last10Days.days} ngày</td><td class="num">${stats.last10Days.hours} giờ</td><td class="num">${formatNumberWithComma(stats.last10Days.totalPay)} ₫</td></tr>
+          <tr class="alt"><td>Sau 30 ngày gần nhất</td><td class="num">${stats.last30Days.days} ngày</td><td class="num">${stats.last30Days.hours} giờ</td><td class="num">${formatNumberWithComma(stats.last30Days.totalPay)} ₫</td></tr>
+          <tr><td>Theo tháng (${escapeHTML(selectedMonth)})</td><td class="num">${stats.byMonth.days} ngày</td><td class="num">${stats.byMonth.hours} giờ</td><td class="num">${formatNumberWithComma(stats.byMonth.totalPay)} ₫</td></tr>
+          <tr class="tot"><td>TỔNG LŨY KẾ TOÀN BỘ</td><td class="num">${stats.allTime.days} ngày</td><td class="num">${stats.allTime.hours} giờ</td><td class="num">${formatNumberWithComma(stats.allTime.totalPay)} ₫</td></tr>
+        </table>
+        <h2 class="h-pink">II. CHI TIẾT CÔNG THỰC TẾ &amp; ĐƠN GIÁ TIỀN 1 GIỜ</h2>
+        <table>
+          <tr><th class="th-p">STT</th><th class="th-p">Ngày</th><th class="th-p">Ca Làm / Nội Dung</th><th class="th-p num">Giờ Thực Tế</th><th class="th-p num">Tiền 1 Giờ (VNĐ)</th><th class="th-p num">Hệ Số</th><th class="th-p num">Tiền Thực Nhận (VNĐ)</th></tr>
+          ${allLogs.map((w, i) => `
+            <tr class="${i % 2 === 1 ? 'alt' : ''}">
+              <td>${i + 1}</td><td>${escapeHTML(w.date)}</td><td>${escapeHTML(w.note)}</td>
+              <td class="num">${w.hours}h</td><td class="num">${formatNumberWithComma(w.rate)}</td>
+              <td class="num">${w.multiplier}x</td><td class="num">${formatNumberWithComma(w.total)}</td>
+            </tr>`).join('')}
+        </table>
+        </body></html>
+      `;
+
+      if (format === 'word') {
+        downloadTextFile(`Bang_Tong_Ngay_Cong_Va_Luong_${selectedMonth}.doc`, workDocHtml, 'application/msword;charset=utf-8');
+        showToast(`Đã xuất file Word Bảng Tổng Ngày Công có tô màu (.doc)!`);
+      } else {
+        exportRealPptxDeck(`Trinh_Chieu_Ngay_Cong_Va_Luong_${selectedMonth}.pptx`, [
+          {
+            title: 'BẢNG TỔNG NGÀY CÔNG & TÍNH LƯƠNG THỰC NHẬN',
+            subtitle: `Nhân sự: ${ownerName} | Tháng đối chiếu: ${selectedMonth} | Ngày xuất: ${todayStr}`,
+            headerColor: 'A50064',
+            rows: [
+              ['Chu Kỳ Đối Chiếu Công', 'Số Ngày Công Thực Tế', 'Tổng Giờ Công Thực Tế', 'Tổng Tiền Thực Nhận (VNĐ)'],
+              ['1. Sau 10 ngày gần nhất', `${stats.last10Days.days} ngày`, `${stats.last10Days.hours} giờ`, `${formatNumberWithComma(stats.last10Days.totalPay)} ₫`],
+              ['2. Sau 30 ngày gần nhất', `${stats.last30Days.days} ngày`, `${stats.last30Days.hours} giờ`, `${formatNumberWithComma(stats.last30Days.totalPay)} ₫`],
+              [`3. Theo tháng (${selectedMonth})`, `${stats.byMonth.days} ngày`, `${stats.byMonth.hours} giờ`, `${formatNumberWithComma(stats.byMonth.totalPay)} ₫`],
+              ['4. TỔNG LŨY KẾ TOÀN BỘ SỔ CÔNG', `${stats.allTime.days} ngày`, `${stats.allTime.hours} giờ`, `${formatNumberWithComma(stats.allTime.totalPay)} ₫`]
+            ]
+          },
+          {
+            title: 'CHI TIẾT CÔNG THỰC TẾ TỪNG NGÀY & TIỀN 1 GIỜ',
+            subtitle: 'Bảng kê giờ làm, đơn giá tiền 1 giờ, hệ số tăng ca & tiền thực nhận',
+            headerColor: '059669',
+            rows: [
+              ['Ngày Làm', 'Ca Làm / Nội Dung', 'Giờ Thực Tế', 'Tiền 1 Giờ', 'Hệ Số', 'Thực Nhận (VNĐ)'],
+              ...allLogs.slice(0, 9).map(w => [
+                w.date,
+                w.note,
+                `${w.hours}h`,
+                formatNumberWithComma(w.rate),
+                `${w.multiplier}x`,
+                formatNumberWithComma(w.total)
+              ]),
+              ['TỔNG CỘNG', `${allLogs.length} ca làm việc`, `${stats.allTime.hours}h`, '', '', `${formatNumberWithComma(stats.allTime.totalPay)} ₫`]
+            ]
+          }
+        ]);
       }
     }
 
@@ -1772,9 +2755,12 @@
       if (workDateEl && !workDateEl.value) workDateEl.value = new Date().toISOString().slice(0, 10);
       const monthBackupEl = document.getElementById('backup-month-input');
       if (monthBackupEl && !monthBackupEl.value) monthBackupEl.value = new Date().toISOString().slice(0, 7);
+      const reportMonthEl = document.getElementById('report-month-input');
+      if (reportMonthEl && !reportMonthEl.value) reportMonthEl.value = new Date().toISOString().slice(0, 7);
 
       saveUserState();
       renderAllViews();
+      refreshCustomerGreeting(false);
       initAiAdvisors();
       startOtaHeartbeat();
       if (window.lucide) lucide.createIcons();
@@ -1851,6 +2837,66 @@
       renderLifestyleView();
       renderSettingsView();
       if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 3B. DYNAMIC CUSTOMER GREETINGS & INSPIRATIONAL OPENING QUOTES
+    // =========================================================================
+    const INSPIRATIONAL_CUSTOMER_QUOTES = [
+      '“Mỗi đồng tiền được quản trị thông minh hôm nay là một bước tiến vững chắc cho sự tự do và bình an ngày mai. Chúc bạn một ngày rực rỡ và tràn đầy tài lộc!”',
+      '“Tiền bạc là người đồng hành tuyệt vời khi ta biết trân trọng và dẫn dắt nó đúng hướng. Chúc bạn hôm nay gặt hái thật nhiều thành công và niềm vui trọn vẹn!”',
+      '“Sức khỏe dồi dào, tinh thần lạc quan và dòng tiền hanh thông chính là chìa khóa của hạnh phúc. Chúc bạn một ngày làm việc thật năng suất và bình an!”',
+      '“Tích tiểu thành đại, kiên trì mỗi ngày sẽ tạo nên những cột mốc tài chính đáng tự hào. MOMO FLOW chúc bạn luôn vững vàng, may mắn và thịnh vượng!”',
+      '“Quản lý tốt thời gian và tài chính là cách bạn yêu thương chính mình và gia đình. Chúc bạn luôn tràn đầy năng lượng tích cực và vạn sự hanh thông!”'
+    ];
+
+    function getTimeOfDayGreetingPrefix() {
+      const hour = new Date().getHours();
+      if (hour >= 5 && hour < 11) {
+        return {
+          period: 'Chào buổi sáng tốt lành',
+          wish: 'Chúc bạn khởi đầu ngày mới tràn đầy năng lượng, công việc thuận lợi và đón thật nhiều tin vui tài lộc!'
+        };
+      }
+      if (hour >= 11 && hour < 14) {
+        return {
+          period: 'Chào buổi trưa ấm áp',
+          wish: 'Chúc bạn có bữa trưa ngon miệng, phút giây nghỉ ngơi thư thái để tiếp tục bứt phá rực rỡ trong buổi chiều!'
+        };
+      }
+      if (hour >= 14 && hour < 18) {
+        return {
+          period: 'Chào buổi chiều năng động',
+          wish: 'Chúc bạn giữ vững phong độ tuyệt vời, hoàn thành xuất sắc mọi mục tiêu và dòng tiền luôn sinh sôi!'
+        };
+      }
+      return {
+        period: 'Chào buổi tối bình an',
+        wish: 'Chúc bạn có khoảng thời gian thư giãn ấm áp bên gia đình, nhẹ nhàng tổng kết một ngày thật trọn vẹn và ý nghĩa!'
+      };
+    }
+
+    function refreshCustomerGreeting(showNotify = false) {
+      const timeInfo = getTimeOfDayGreetingPrefix();
+      const quote = INSPIRATIONAL_CUSTOMER_QUOTES[Math.floor(Math.random() * INSPIRATIONAL_CUSTOMER_QUOTES.length)];
+
+      const authTitle = document.getElementById('auth-greeting-title');
+      const authQuote = document.getElementById('auth-greeting-quote');
+      if (authTitle) authTitle.innerHTML = `<span>✨ ${escapeHTML(timeInfo.period)}! Chào mừng đến với MOMO FLOW</span>`;
+      if (authQuote) authQuote.textContent = quote;
+
+      const appHeadline = document.getElementById('app-welcome-headline');
+      const appSubquote = document.getElementById('app-welcome-subquote');
+      const displayName = currentUser?.name || 'Quý Khách';
+      if (appHeadline) {
+        appHeadline.textContent = `${timeInfo.period}, ${displayName}!`;
+      }
+      if (appSubquote) {
+        appSubquote.textContent = `${timeInfo.wish} ${quote}`;
+      }
+      if (showNotify) {
+        showToast('Đã gửi tới bạn một lời chúc mới tràn đầy năng lượng!');
+      }
     }
 
     // =========================================================================
@@ -2062,7 +3108,7 @@
       appState.transactions.splice(idx, 1);
       saveUserState();
       renderAllViews();
-      showToast('Đã xóa giao dịch và hoàn tác số dư ví!');
+      showToast('Đã xóa giao dịch và hoàn tác số dư!');
     }
 
     // =========================================================================
@@ -2556,14 +3602,128 @@
     // =========================================================================
     // 9. AI ADVISORS (GEMINI LIVE INTELLIGENCE + CONTEXT-AWARE LOCAL ENGINE)
     // =========================================================================
+    const USER_GEMINI_KEY_STORAGE = 'momoflow_user_gemini_api_key_v1';
     let financeChatMemory = [];
     let lifestyleChatMemory = [];
+    let lastLocalReplySignature = '';
+
+    function toggleGeminiApiKeyBar() {
+      const bar = document.getElementById('gemini-api-key-bar');
+      if (!bar) return;
+      bar.classList.toggle('hidden');
+      const saved = safeStorage.get(USER_GEMINI_KEY_STORAGE) || '';
+      const input = document.getElementById('gemini-user-api-key-input');
+      if (input && saved) input.value = saved;
+    }
+
+    function updateGeminiKeyBadge() {
+      const saved = safeStorage.get(USER_GEMINI_KEY_STORAGE) || '';
+      const lbl = document.getElementById('ai-key-status-label');
+      if (lbl) {
+        lbl.textContent = saved ? 'Gemini Live: Đã kết nối ✓' : 'Kết nối Gemini AI Key';
+      }
+      const settingsPill = document.getElementById('settings-ai-key-status-pill');
+      if (settingsPill) {
+        if (saved) {
+          settingsPill.textContent = 'Gemini Live: Đã Kích Hoạt ✓';
+          settingsPill.className = 'px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold';
+        } else {
+          settingsPill.textContent = 'Chế độ AI Cục Bộ';
+          settingsPill.className = 'px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-extrabold';
+        }
+      }
+      const settingsInput = document.getElementById('settings-gemini-api-key-input');
+      if (settingsInput && saved && !settingsInput.value) {
+        settingsInput.value = saved;
+      }
+    }
+
+    function saveUserGeminiApiKey() {
+      const val = (document.getElementById('gemini-user-api-key-input')?.value || '').trim();
+      if (!val) {
+        showToast('Vui lòng dán mã Gemini API Key hợp lệ!', 'error');
+        return;
+      }
+      safeStorage.set(USER_GEMINI_KEY_STORAGE, val);
+      const settingsInput = document.getElementById('settings-gemini-api-key-input');
+      if (settingsInput) settingsInput.value = val;
+      updateGeminiKeyBadge();
+      document.getElementById('gemini-api-key-bar')?.classList.add('hidden');
+      showToast('Đã lưu Gemini API Key! Trợ lý AI đã sẵn sàng trò chuyện tự do 100%.');
+    }
+
+    function saveSettingsGeminiApiKey() {
+      const val = (document.getElementById('settings-gemini-api-key-input')?.value || '').trim();
+      if (!val) {
+        showToast('Vui lòng nhập mã Gemini API Key (AIzaSy...)!', 'error');
+        return;
+      }
+      safeStorage.set(USER_GEMINI_KEY_STORAGE, val);
+      const chatInput = document.getElementById('gemini-user-api-key-input');
+      if (chatInput) chatInput.value = val;
+      updateGeminiKeyBadge();
+      showToast('Đã lưu & kích hoạt Gemini AI Key thành công!');
+    }
+
+    async function testGeminiApiKeyConnection() {
+      const val = (
+        document.getElementById('settings-gemini-api-key-input')?.value ||
+        safeStorage.get(USER_GEMINI_KEY_STORAGE) ||
+        ''
+      ).trim();
+      if (!val) {
+        showToast('Vui lòng dán mã Gemini API Key trước khi kiểm tra!', 'error');
+        return;
+      }
+      const btn = document.getElementById('test-ai-key-btn');
+      if (btn) btn.disabled = true;
+      showToast('Đang kiểm tra kết nối tới máy chủ Google Gemini...');
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(val)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: 'Trả lời ngắn gọn 1 câu: Kết nối thành công.' }] }]
+          })
+        });
+        if (res.ok) {
+          safeStorage.set(USER_GEMINI_KEY_STORAGE, val);
+          updateGeminiKeyBadge();
+          showToast('Kết nối Google Gemini thành công 100%! Trợ lý AI đã hoạt động.');
+        } else {
+          showToast('Khóa API chưa hợp lệ hoặc đã hết hạn, vui lòng kiểm tra lại!', 'error');
+        }
+      } catch (e) {
+        showToast('Không thể kết nối mạng tới Google AI — vui lòng kiểm tra Internet.', 'error');
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    function clearUserGeminiApiKey() {
+      safeStorage.remove(USER_GEMINI_KEY_STORAGE);
+      const input = document.getElementById('gemini-user-api-key-input');
+      if (input) input.value = '';
+      const settingsInput = document.getElementById('settings-gemini-api-key-input');
+      if (settingsInput) settingsInput.value = '';
+      updateGeminiKeyBadge();
+      showToast('Đã xóa khóa API, chuyển về chế độ AI cục bộ.');
+    }
 
     function formatAiMarkdownHTML(rawText) {
       const safe = escapeHTML(rawText || '');
       return safe
         .replace(/\*\*(.+?)\*\*/g, '<strong class="text-slate-900 font-extrabold">$1</strong>')
         .replace(/\n/g, '<br/>');
+    }
+
+    function normalizeVietnameseText(str) {
+      return String(str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .trim();
     }
 
     function buildUserFinancialSnapshot() {
@@ -2573,6 +3733,8 @@
       const goals = appState?.goals || [];
       const workLogs = appState?.workLogs || [];
       const schedules = appState?.schedules || [];
+      const tasks = appState?.tasks || [];
+      const habits = appState?.habits || [];
 
       const totalAssets = wallets.reduce((s, w) => s + (Number(w.balance) || 0), 0);
       const totalIncome = txs.filter(t => t.type === 'income').reduce((s, t) => s + (Number(t.amount) || 0), 0);
@@ -2598,80 +3760,195 @@
       return {
         userName: currentUser?.name || 'Bạn',
         wallets,
+        txs,
         totalAssets,
         totalIncome,
         totalExpense,
         netCashflow: totalIncome - totalExpense,
         topCategory,
         sortedCats,
+        catMap,
         budgetAlerts,
         goals,
         totalWorkHours,
         totalWorkEarned,
         currentRate,
         schedules,
+        tasks,
+        habits,
         recentTxs: txs.slice(0, 5)
       };
     }
 
     function generateSmartContextualReply(question, domain = 'finance') {
-      const q = question.toLowerCase();
+      const qRaw = question.trim();
+      const qNorm = normalizeVietnameseText(qRaw);
       const snap = buildUserFinancialSnapshot();
 
-      // 1. Chào hỏi tự nhiên
-      if (/^(chào|hello|hi|xin chào|alo|bạn ơi|ê|hey)\b/.test(q) && q.length < 28) {
-        return `Chào **${snap.userName}**! Tôi đang theo dõi trực tiếp **${snap.wallets.length} ví** với tổng tài sản **${formatVND(snap.totalAssets)}** và **${snap.schedules.length} khung lịch** làm việc/tập luyện của bạn. Bạn muốn tôi phân tích chi tiêu, kiểm tra ngân sách hay sắp xếp lịch hôm nay?`;
+      const pickVariant = (variants) => {
+        const filtered = variants.filter(v => v !== lastLocalReplySignature);
+        const pool = filtered.length ? filtered : variants;
+        const chosen = pool[Math.floor(Math.random() * pool.length)];
+        lastLocalReplySignature = chosen;
+        return chosen;
+      };
+
+      // 1. Câu hỏi về danh tính & chức năng của Trợ lý AI
+      if (
+        qNorm.includes('ban la ai') ||
+        qNorm.includes('la ai') ||
+        qNorm.includes('ai phan tich') ||
+        qNorm.includes('ban ten gi') ||
+        qNorm.includes('lam duoc gi') ||
+        qNorm.includes('giup duoc gi') ||
+        qNorm.includes('chuc nang')
+      ) {
+        return pickVariant([
+          `Đúng rồi **${snap.userName}**! Tôi là **Trợ Lý Tài Chính & Nhịp Sống AI** tích hợp riêng trong **MOMO FLOW**.\n\nTôi có thể giúp bạn trực tiếp những việc sau:\n• **Soi dòng tiền & số dư ví:** Kiểm tra số dư từng ví, tổng hợp chi tiêu theo từng nhóm (Ăn uống, Mua sắm, Hóa đơn...).\n• **Cảnh báo ngân sách & Lập kế hoạch 50/30/20:** Tính mức tiết kiệm tối ưu và theo dõi tiến độ các hũ mục tiêu.\n• **Chấm công & Lịch tập Gym:** Tính nhanh lương tăng ca theo giờ và sắp xếp thời gian biểu đi làm – tập luyện.\n\n*(Mẹo: Bạn có thể vào **Cài Đặt & Hệ Thống → Cài Đặt Khóa Kết Nối AI** để nhập Gemini API Key miễn phí giúp tôi trò chuyện tự do mọi chủ đề nhé!)*`,
+          `Chào **${snap.userName}**! Tôi chính là **Chuyên gia Trợ lý AI Cá nhân hóa** của bạn trên **MOMO FLOW**.\n\nKhác với chatbot thông thường, tôi đọc trực tiếp dữ liệu thật từ sổ ví (**${formatVND(snap.totalAssets)}**), hạn mức ngân sách và lịch làm việc của bạn để tư vấn chính xác từng con số. Bạn muốn tôi phân tích khoản nào trước nào?`
+        ]);
       }
 
-      // 2. Hỏi về ngân sách / vượt hạn mức
-      if (q.includes('ngân sách') || q.includes('vượt') || q.includes('hạn mức')) {
-        if (!snap.budgetAlerts.length) {
-          return `Bạn chưa thiết lập hạn mức ngân sách nào. Hãy vào mục **Ngân Sách & Tích Lũy** để đặt hạn mức cho Ăn uống và Mua sắm nhé!`;
+      // 2. Chào hỏi & cảm ơn tự nhiên
+      if (/^(chao|hello|hi|xin chao|alo|ban oi|hey|helo)\b/.test(qNorm) && qNorm.length < 36) {
+        return pickVariant([
+          `Xin chào **${snap.userName}**! Rất vui được đồng hành cùng bạn hôm nay. Bạn muốn kiểm tra tình hình thu chi, lập kế hoạch tiết kiệm hay sắp xếp lịch làm việc – đi tập?`,
+          `Chào **${snap.userName}**! Tôi đã sẵn sàng hỗ trợ bạn quản lý tài chính và nhịp sống hằng ngày. Bạn đang quan tâm đến vấn đề gì nhất lúc này?`
+        ]);
+      }
+
+      if (qNorm.includes('cam on') || qNorm.includes('thanks') || qNorm.includes('thank you') || qNorm.includes('tuyet voi') || qNorm.includes('hay qua')) {
+        return pickVariant([
+          `Rất vui vì đã giúp ích được cho **${snap.userName}**! Bất cứ khi nào cần tính toán chi tiêu, kiểm tra ngân sách hay lên lịch làm việc, cứ nhắn cho tôi nhé.`,
+          `Không có gì đâu **${snap.userName}**! Chúc bạn luôn giữ vững phong độ tài chính vững vàng và tràn đầy năng lượng mỗi ngày.`
+        ]);
+      }
+
+      // 3. Tra cứu lịch theo ngày cụ thể trong tuần (Thứ 2 -> Chủ Nhật)
+      const dayMatch = qNorm.match(/(thu\s*[2-7]|chu\s*nhat)/);
+      if (dayMatch && (qNorm.includes('lich') || qNorm.includes('lam') || qNorm.includes('tap') || qNorm.includes('may gio') || domain === 'lifestyle')) {
+        const dayMap = {
+          'thu 2': 'Thứ 2', 'thu2': 'Thứ 2',
+          'thu 3': 'Thứ 3', 'thu3': 'Thứ 3',
+          'thu 4': 'Thứ 4', 'thu4': 'Thứ 4',
+          'thu 5': 'Thứ 5', 'thu5': 'Thứ 5',
+          'thu 6': 'Thứ 6', 'thu6': 'Thứ 6',
+          'thu 7': 'Thứ 7', 'thu7': 'Thứ 7',
+          'chu nhat': 'Chủ Nhật'
+        };
+        const matchedKey = Object.keys(dayMap).find(k => qNorm.includes(k));
+        const targetDay = matchedKey ? dayMap[matchedKey] : null;
+        if (targetDay) {
+          const daySlots = snap.schedules.filter(s => s.day === targetDay);
+          if (!daySlots.length) {
+            return `Vào **${targetDay}**, bạn chưa có khung giờ cố định nào trên biểu mẫu. Bạn có thể thêm ca làm hoặc lịch tập Gym vào bảng **Biểu Mẫu Thời Gian** trong mục Nhịp Sống & Công Việc nhé!`;
+          }
+          const detail = daySlots.map(s => `• **${s.start} – ${s.end}**: ${s.title}`).join('\n');
+          return `Thời gian biểu chi tiết ngày **${targetDay}** của **${snap.userName}**:\n${detail}\n\n💡 Nhớ uống đủ nước và ăn nhẹ trước giờ tập 45 phút nhé!`;
         }
+      }
+
+      // 4. Tính tiền công theo số giờ cụ thể người dùng gõ trong câu chat
+      const hoursMatch = qNorm.match(/(\d+(?:[.,]\d+)?)\s*(gio|tieng|h)\b/);
+      if (hoursMatch && (qNorm.includes('luong') || qNorm.includes('cong') || qNorm.includes('tang ca') || qNorm.includes('duoc bao nhieu') || qNorm.includes('tinh'))) {
+        const hVal = parseFloat(hoursMatch[1].replace(',', '.'));
+        const isOt = qNorm.includes('tang ca') || qNorm.includes('ot');
+        const isWeekend = qNorm.includes('cuoi tuan') || qNorm.includes('chu nhat') || qNorm.includes('thu 7');
+        const mult = isWeekend ? 2.0 : isOt ? 1.5 : 1.0;
+        const earned = Math.round(hVal * snap.currentRate * mult);
+        return `Tính nhanh tiền công cho **${hVal} giờ** làm việc (hệ số **${mult}x** với đơn giá **${formatVND(snap.currentRate)}/giờ**):\n• **Thu nhập nhận được:** **+${formatVND(earned)}**\n• Cộng dồn vào quỹ lương giờ hiện tại (**${formatVND(snap.totalWorkEarned)}**), tổng thu nhập của bạn sẽ đạt **${formatVND(snap.totalWorkEarned + earned)}**!`;
+      }
+
+      // 5. Hỏi chi tiêu theo từng danh mục cụ thể
+      const catKeywords = [
+        { key: 'an uong', label: 'Ăn uống' },
+        { key: 'mua sam', label: 'Mua sắm' },
+        { key: 'di chuyen', label: 'Di chuyển' },
+        { key: 'hoa don', label: 'Hóa đơn & Tiện ích' },
+        { key: 'vietqr', label: 'Chuyển khoản VietQR' }
+      ];
+      const matchedCat = catKeywords.find(c => qNorm.includes(c.key));
+      if (matchedCat) {
+        const spent = snap.catMap[matchedCat.label] || 0;
+        const relatedTxs = snap.txs.filter(t => t.type === 'expense' && t.category === matchedCat.label);
+        const budgetObj = snap.budgetAlerts.find(b => b.category === matchedCat.label);
+        const txListText = relatedTxs.slice(0, 3).map(t => `• ${t.title}: **-${formatVND(t.amount)}** (${t.date})`).join('\n');
+        const budgetLine = budgetObj
+          ? `• **Hạn mức tháng:** Đã dùng **${budgetObj.pct}%** (${formatVND(spent)} / ${formatVND(budgetObj.limit)})`
+          : `• Bạn chưa đặt hạn mức riêng cho mục này.`;
+        return `Chi tiết khoản chi danh mục **${matchedCat.label}** của bạn:\n• **Tổng đã chi:** **${formatVND(spent)}** (${relatedTxs.length} giao dịch)\n${budgetLine}\n${txListText ? `\n**Các giao dịch tiêu biểu:**\n${txListText}` : ''}`;
+      }
+
+      // 6. Hỏi về giao dịch gần nhất
+      if (qNorm.includes('giao dich') || qNorm.includes('gan nhat') || qNorm.includes('moi nhat') || qNorm.includes('vua tieu') || qNorm.includes('vua chi')) {
+        if (!snap.recentTxs.length) {
+          return `Hiện tại sổ giao dịch của bạn đang trống. Bạn có thể bấm nút **+ Ghi Thu / Chi** ở góc trên bên phải để thêm giao dịch đầu tiên!`;
+        }
+        const rows = snap.recentTxs.map(t => {
+          const sign = t.type === 'income' ? '+' : '-';
+          return `• **${t.title}**: **${sign}${formatVND(t.amount)}** _(${t.category} • ${t.date})_`;
+        }).join('\n');
+        return `Đây là **${snap.recentTxs.length} giao dịch gần nhất** trên tài khoản của **${snap.userName}**:\n${rows}`;
+      }
+
+      // 7. Hỏi số dư từng ví cụ thể hoặc tổng tiền hiện có
+      if (qNorm.includes('so du') || qNorm.includes('con bao nhieu') || qNorm.includes('trong vi') || qNorm.includes('tai san') || qNorm.includes('tong tien')) {
+        const walletLines = snap.wallets.map(w => `• **${w.name}**: **${formatVND(w.balance)}**`).join('\n');
+        return `Báo cáo số dư thực tế tại thời điểm hiện tại:\n${walletLines}\n\n💰 **Tổng tài sản ròng hợp nhất:** **${formatVND(snap.totalAssets)}** (Đang liên kết **${appState?.linkedBanks?.length || 0}** tài khoản ngân hàng bảo mật 2 lớp).`;
+      }
+
+      // 8. Phân tích sức khỏe tài chính tổng thể
+      if (qNorm.includes('suc khoe tai chinh') || qNorm.includes('phan tich') || qNorm.includes('danh gia') || qNorm.includes('tinh hinh')) {
+        const savingsRate = snap.totalIncome > 0 ? Math.max(0, Math.round(((snap.totalIncome - snap.totalExpense) / snap.totalIncome) * 100)) : 0;
+        const rating = savingsRate >= 30 ? 'Rất Tốt (Xuất sắc)' : savingsRate >= 15 ? 'Ổn Định (An toàn)' : 'Cần Tối Ưu Chi Tiêu';
+        return `📊 **Báo Cáo Sức Khỏe Tài Chính của ${snap.userName}:**\n• **Xếp hạng dòng tiền:** **${rating}** (Tỷ lệ giữ lại thu nhập đạt **${savingsRate}%**)\n• **Tổng thu / Tổng chi:** **+${formatVND(snap.totalIncome)}** / **-${formatVND(snap.totalExpense)}**\n• **Khoản chi lớn nhất:** **${snap.topCategory[0]}** (${formatVND(snap.topCategory[1])})\n• **Tài sản ròng hiện có:** **${formatVND(snap.totalAssets)}**`;
+      }
+
+      // 9. Hỏi về ngân sách / vượt hạn mức
+      if (qNorm.includes('ngan sach') || qNorm.includes('vuot') || qNorm.includes('han muc') || qNorm.includes('cat giam') || qNorm.includes('loi khuyen') || qNorm.includes('tu van')) {
         const lines = snap.budgetAlerts.map(b => {
           const icon = b.pct >= 100 ? '🚨 VƯỢT MỨC' : b.pct >= 80 ? '⚠️ Sắp chạm trần' : '✅ An toàn';
-          return `• **${b.category}**: Đã dùng **${formatVND(b.spent)}** / ${formatVND(b.limit)} (**${b.pct}%** — ${icon})`;
+          return `• **${b.category}**: **${formatVND(b.spent)}** / ${formatVND(b.limit)} (**${b.pct}%** — ${icon})`;
         }).join('\n');
-        return `Báo cáo kiểm tra ngân sách thực tế của **${snap.userName}**:\n${lines}\n\n💡 **Lời khuyên:** Khoản chi lớn nhất hiện tại là **${snap.topCategory[0]}** (${formatVND(snap.topCategory[1])}). Bạn nên giữ các danh mục dưới 80% trước ngày 25 hằng tháng.`;
+        return `Kiểm tra ngân sách chi tiêu tháng của **${snap.userName}**:\n${lines || '• Chưa đặt hạn mức danh mục.'}\n\n💡 **Lời khuyên tối ưu:** Nếu tiết giảm 15% chi tiêu ở nhóm **${snap.topCategory[0]}**, bạn sẽ tích lũy thêm **${formatVND(Math.round(snap.topCategory[1] * 0.15))}** mỗi tháng.`;
       }
 
-      // 3. Hỏi về tiết kiệm / 50-30-20 / mục tiêu
-      if (q.includes('tiết kiệm') || q.includes('50/30/20') || q.includes('mục tiêu') || q.includes('hũ')) {
+      // 10. Hỏi về tiết kiệm / 50-30-20 / mục tiêu
+      if (qNorm.includes('tiet kiem') || qNorm.includes('50/30/20') || qNorm.includes('muc tieu') || qNorm.includes('hu') || qNorm.includes('tich luy')) {
         const base = snap.totalIncome > 0 ? snap.totalIncome : snap.totalAssets;
-        const need50 = Math.round(base * 0.5);
-        const want30 = Math.round(base * 0.3);
-        const save20 = Math.round(base * 0.2);
         const goalsText = snap.goals.map(g => {
-          const pct = Math.min(100, Math.round((g.current / Math.max(1, g.target)) * 100));
-          return `• **${g.name}**: ${formatVND(g.current)} / ${formatVND(g.target)} (**${pct}%**)`;
+          const rem = Math.max(0, Number(g.target) - Number(g.current));
+          const pct = Math.min(100, Math.round((Number(g.current) / Math.max(1, Number(g.target))) * 100));
+          return `• **${g.name}**: Đạt **${pct}%** (${formatVND(g.current)} / ${formatVND(g.target)}) — Còn thiếu **${formatVND(rem)}**`;
         }).join('\n');
-        return `Dựa trên dòng tiền **${formatVND(base)}**, phân bổ chuẩn **50/30/20** dành riêng cho bạn là:\n• **50% Thiết yếu (Ăn ở, hóa đơn):** ${formatVND(need50)}\n• **30% Cá nhân & Giải trí:** ${formatVND(want30)}\n• **20% Tích lũy tự động:** **${formatVND(save20)}**\n\n🎯 **Tiến độ hũ mục tiêu hiện có:**\n${goalsText || '• Chưa có hũ mục tiêu nào.'}`;
+        return `Kế hoạch tích lũy theo quy tắc **50/30/20** trên dòng tiền **${formatVND(base)}**:\n• **50% Thiết yếu:** ${formatVND(Math.round(base * 0.5))}\n• **30% Cá nhân:** ${formatVND(Math.round(base * 0.3))}\n• **20% Tiết kiệm bắt buộc:** **${formatVND(Math.round(base * 0.2))}**\n\n🎯 **Tiến độ các hũ mục tiêu:**\n${goalsText || '• Chưa tạo hũ mục tiêu nào.'}`;
       }
 
-      // 4. Hỏi về chấm công, lương giờ, KPI thu nhập
-      if (q.includes('lương') || q.includes('giờ') || q.includes('công') || q.includes('kpi') || q.includes('tăng ca') || q.includes('10 triệu')) {
+      // 11. Hỏi về chấm công, lương giờ, KPI thu nhập
+      if (qNorm.includes('luong') || qNorm.includes('gio') || qNorm.includes('cong') || qNorm.includes('kpi') || qNorm.includes('tang ca') || qNorm.includes('10 trieu')) {
         const rate = snap.currentRate;
         const target = 10000000;
         const rem = Math.max(0, target - snap.totalWorkEarned);
         const stdHours = Math.ceil(rem / Math.max(1000, rate));
         const otHours = Math.ceil(rem / Math.max(1000, rate * 1.5));
-        return `Thống kê chấm công thực tế của bạn:\n• **Đã làm:** **${snap.totalWorkHours} giờ** → Thu nhập: **${formatVND(snap.totalWorkEarned)}**\n• **Đơn giá hiện tại:** **${formatVND(rate)}/giờ**\n• **Để chạm mốc 10.000.000 ₫:** Bạn cần thêm **${formatVND(rem)}**, tương đương **${stdHours} giờ** tiêu chuẩn (1.0x) hoặc **${otHours} giờ** tăng ca (1.5x).`;
+        return `Thống kê chấm công thực tế của bạn:\n• **Tổng giờ đã làm:** **${snap.totalWorkHours} giờ** → Đã kiếm: **${formatVND(snap.totalWorkEarned)}**\n• **Đơn giá hiện tại:** **${formatVND(rate)}/giờ**\n• **Để đạt mốc 10.000.000 ₫:** Cần thêm **${formatVND(rem)}** (~**${stdHours} giờ** thường hoặc **${otHours} giờ** tăng ca 1.5x).`;
       }
 
-      // 5. Hỏi về lịch làm việc, đi tập Gym, phục hồi sức khỏe
-      if (q.includes('lịch') || q.includes('tập') || q.includes('gym') || q.includes('phục hồi') || q.includes('sức khỏe') || domain === 'lifestyle') {
-        const workSlots = snap.schedules.filter(s => s.type === 'work');
-        const gymSlots = snap.schedules.filter(s => s.type === 'workout');
-        const schedSummary = snap.schedules.slice(0, 4).map(s => `• **${s.day} (${s.start}–${s.end}):** ${s.title}`).join('\n');
-        if (q.includes('phục hồi')) {
-          return `Phác đồ phục hồi năng lượng sau ca làm & tập Gym:\n• **Trước tập 45 phút:** Nạp 1 quả chuối hoặc yến mạch + 300ml nước.\n• **Sau tập 30 phút:** Bổ sung đạm (ức gà, trứng, sữa) và giãn cơ 10 phút.\n• **Giấc ngủ:** Ngủ đủ **7–7.5 tiếng** trước 23:30 để phục hồi cơ bắp và giữ tỉnh táo cho ca làm sáng mai.`;
+      // 12. Hỏi về lịch tập Gym, công việc, thói quen, phục hồi sức khỏe
+      if (qNorm.includes('lich') || qNorm.includes('tap') || qNorm.includes('gym') || qNorm.includes('phuc hoi') || qNorm.includes('thoi quen') || qNorm.includes('cong viec') || domain === 'lifestyle') {
+        if (qNorm.includes('phuc hoi')) {
+          return `Phác đồ phục hồi năng lượng sau ca làm & tập Gym:\n• **Trước tập 45 phút:** Nạp 1 quả chuối hoặc yến mạch + 300ml nước.\n• **Sau tập 30 phút:** Bổ sung 25–30g đạm (ức gà, trứng, sữa) và giãn cơ 10 phút.\n• **Giấc ngủ:** Ngủ đủ **7–7.5 tiếng** trước 23:30 để phục hồi cơ bắp tối ưu.`;
         }
-        return `Tôi đã rà soát thời gian biểu của **${snap.userName}** (**${workSlots.length} ca làm** & **${gymSlots.length} buổi tập**):\n${schedSummary || '• Chưa có khung giờ nào được lưu.'}\n\n💡 **Đề xuất tối ưu:** Các ngày đi làm kết thúc lúc **17:00**, khung giờ vàng để tập Gym là **17:45 – 19:00** (nghỉ 45 phút ăn nhẹ trước khi tập).`;
+        const pendingTasks = snap.tasks.filter(t => !t.done);
+        const schedSummary = snap.schedules.slice(0, 4).map(s => `• **${s.day} (${s.start}–${s.end}):** ${s.title}`).join('\n');
+        return `Tổng hợp nhịp sống & lịch trình của **${snap.userName}**:\n${schedSummary || '• Chưa có khung giờ nào trong biểu mẫu.'}\n• **Việc cần làm hôm nay:** Còn **${pendingTasks.length}** đầu việc chưa hoàn thành.\n\n💡 Bạn có thể hỏi cụ thể từng thứ, ví dụ: *"Thứ 2 tôi có lịch gì?"* hoặc *"Tính lương 6 giờ tăng ca"*!`;
       }
 
-      // 6. Phân tích tổng quan tài chính mặc định theo đúng số liệu hiện có
-      const walletBreakdown = snap.wallets.map(w => `• ${w.name}: **${formatVND(w.balance)}**`).join('\n');
-      return `Tổng hợp phân tích tài chính thời gian thực cho **${snap.userName}**:\n• **Tổng tài sản ròng:** **${formatVND(snap.totalAssets)}**\n${walletBreakdown}\n• **Thu / Chi đã ghi nhận:** Thu **+${formatVND(snap.totalIncome)}** | Chi **-${formatVND(snap.totalExpense)}** (Chênh lệch: **${formatVND(snap.netCashflow)}**)\n• **Danh mục chi nhiều nhất:** **${snap.topCategory[0]}** (${formatVND(snap.topCategory[1])}).\n\nBạn có thể hỏi cụ thể hơn như *"Kiểm tra vượt ngân sách"*, *"Tính KPI giờ làm"* hoặc *"Sắp xếp lịch tập tuần này"*!`;
+      // 13. Câu hỏi mở ngoài phạm vi từ khóa: Hướng dẫn kết nối Gemini API Key để trò chuyện mọi chủ đề
+      return pickVariant([
+        `Tôi đang hoạt động ở **Chế độ AI Cục Bộ (Offline)** trên tệp tải về nên tôi chuyên sâu nhất về **tài chính, ví tiền, ngân sách, chấm công và lịch tập** của bạn.\n\nNếu bạn muốn tôi trả lời tự do mọi câu hỏi trò chuyện như ChatGPT/Gemini, hãy vào **Cài Đặt & Hệ Thống → Cài Đặt Khóa Kết Nối AI** (hoặc bấm nút **"Kết nối Gemini AI Key"** ở góc trên) và dán khóa miễn phí từ Google AI Studio nhé!`,
+        `Hiện tại tôi chưa kết nối khóa **Gemini Live API** nên chưa thể trò chuyện tự do ngoài các nghiệp vụ tài chính – nhịp sống.\n\nBạn có thể:\n1. Hỏi tôi trực tiếp về **số dư ví**, **chi tiêu ăn uống/mua sắm**, **ngân sách 50/30/20**, hoặc **tính lương tăng ca**.\n2. Hoặc vào **Cài Đặt & Hệ Thống** để nhập **Gemini API Key** mở khóa trò chuyện AI không giới hạn!`
+      ]);
     }
 
     async function callGeminiAdvisorWithFallback(userMessage, domain = 'finance') {
@@ -2679,7 +3956,7 @@
       const history = domain === 'finance' ? financeChatMemory : lifestyleChatMemory;
 
       const systemPrompt = domain === 'finance'
-        ? `Bạn là Trợ Lý Tài Chính Cá Nhân thông minh của ứng dụng MOMO FLOW. Trả lời bằng tiếng Việt thân thiện, súc tích, rõ ràng, dùng **in đậm** cho số tiền. Dữ liệu thực tế của người dùng: Tên=${snap.userName}, Tổng tài sản=${formatVND(snap.totalAssets)}, Thu=${formatVND(snap.totalIncome)}, Chi=${formatVND(snap.totalExpense)}, Chi nhiều nhất=${snap.topCategory[0]} (${formatVND(snap.topCategory[1])}), Số ngân hàng liên kết=${appState?.linkedBanks?.length || 0}.`
+        ? `Bạn là Trợ Lý Tài Chính Cá Nhân thông minh của ứng dụng MOMO FLOW. Trả lời bằng tiếng Việt thân thiện, tự nhiên, súc tích, dùng **in đậm** cho số tiền. Dữ liệu thực tế của người dùng: Tên=${snap.userName}, Tổng tài sản=${formatVND(snap.totalAssets)}, Thu=${formatVND(snap.totalIncome)}, Chi=${formatVND(snap.totalExpense)}, Chi nhiều nhất=${snap.topCategory[0]} (${formatVND(snap.topCategory[1])}), Số ngân hàng liên kết=${appState?.linkedBanks?.length || 0}.`
         : `Bạn là Trợ Lý AI Nhịp Sống, Chấm Công & Huấn Luyện Viên Thể Hình của MOMO FLOW. Trả lời tiếng Việt tự nhiên, thực tế, dùng **in đậm** cho mốc giờ và số tiền. Dữ liệu người dùng: Tổng giờ làm=${snap.totalWorkHours}h, Lương giờ đã kiếm=${formatVND(snap.totalWorkEarned)}, Đơn giá=${formatVND(snap.currentRate)}/giờ, Số khung lịch=${snap.schedules.length}.`;
 
       const contents = [
@@ -2687,38 +3964,41 @@
         { role: 'user', parts: [{ text: userMessage }] }
       ];
 
-      try {
-        const apiKey = '';
-        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 6500);
+      const userApiKey = (safeStorage.get(USER_GEMINI_KEY_STORAGE) || '').trim();
+      if (userApiKey) {
+        try {
+          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(userApiKey)}`;
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 8000);
 
-        const response = await fetch(apiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          signal: controller.signal,
-          body: JSON.stringify({
-            contents,
-            systemInstruction: { parts: [{ text: systemPrompt }] }
-          })
-        });
-        clearTimeout(timeoutId);
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal: controller.signal,
+            body: JSON.stringify({
+              contents,
+              systemInstruction: { parts: [{ text: systemPrompt }] }
+            })
+          });
+          clearTimeout(timeoutId);
 
-        if (response.ok) {
-          const data = await response.json();
-          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (text && text.trim()) {
-            return text.trim();
+          if (response.ok) {
+            const data = await response.json();
+            const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (text && text.trim()) {
+              return text.trim();
+            }
           }
+        } catch (err) {
+          // Rơi về bộ xử lý cục bộ thông minh nếu mất mạng hoặc khóa API hết hạn
         }
-      } catch (err) {
-        // Tự động chuyển sang bộ phân tích ngữ cảnh thực tế cục bộ nếu môi trường offline/preview không có API key
       }
 
       return generateSmartContextualReply(userMessage, domain);
     }
 
     function initAiAdvisors() {
+      updateGeminiKeyBadge();
       const finBox = document.getElementById('ai-chat-history');
       if (finBox && !finBox.innerHTML.trim()) {
         finBox.innerHTML = `<div class="p-3 rounded-2xl bg-white border border-pink-100 text-slate-700 leading-relaxed"><strong class="text-[#A50064]">Trợ Lý Tài Chính AI:</strong> Xin chào! Tôi đã đồng bộ số dư ví, ngân sách và lịch sử giao dịch của bạn. Hãy hỏi tôi bất cứ điều gì về dòng tiền, tiết kiệm hoặc ngân sách nhé!</div>`;
@@ -2823,6 +4103,7 @@
     // 10. SETTINGS, JSON MONTHLY BACKUP, MULTI-DEVICE SYNC & OTA
     // =========================================================================
     function renderSettingsView() {
+      updateGeminiKeyBadge();
       const urlInput = document.getElementById('settings-direct-app-url');
       if (urlInput) {
         urlInput.value = window.location.href;
@@ -2831,6 +4112,7 @@
       if (syncDesc && appState) {
         syncDesc.textContent = `Đang đồng bộ tự động qua phòng Sync ID: ${appState.syncRoomId || 'MOMO-8899-VN'} • Phiên bản ${appState.appVersion}`;
       }
+      updateReportPreviewSummary();
       if (currentUser?.role === 'ADMIN') {
         renderAdminDevHub();
       }
@@ -3309,11 +4591,13 @@
       simulateCameraScanSuccess, handleQrImageUpload, executeScannedQrPayment,
       openBudgetModal, saveNewBudget, openGoalModal, saveNewGoal, topUpSavingsGoal,
       previewHourlyWage, addWorkShiftLog, addScheduleSlot, deleteScheduleSlot,
-      addNewTask, toggleTaskDone, toggleHabitToday,
+      addNewTask, toggleTaskDone, toggleHabitToday, refreshCustomerGreeting,
+      toggleGeminiApiKeyBar, saveUserGeminiApiKey, saveSettingsGeminiApiKey, testGeminiApiKeyConnection, clearUserGeminiApiKey,
       askAiQuickPrompt, handleAiChatSubmit, askLifestyleAiQuick, handleLifestyleAiSubmit, clearAiChatHistory,
       downloadWindowsHtmlApp, copyAppLinkForIphone, openSyncModal, generateRandomSyncId, saveSyncRoomId,
       openInstallAppModal, openOtaReleaseModal, publishOtaVersionToAllDevices, applyOtaUpdateNow,
       exportMonthlyJsonBackup, exportFullJsonBackup, handleImportJsonBackup,
+      updateReportPreviewSummary, exportFinancialReportFile, exportWorkAttendanceReportFile,
       openResetAllDataModal, executeResetAllData,
       selectServerNode, syncWithCloudServerCluster, publishAdvancedAdminOta, rollbackOtaVersion,
       toggleAdminFeatureFlag, injectAdminDevTestData, toggleUserRoleByAdmin, toggleUserBanByAdmin,
@@ -3322,6 +4606,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       if (window.lucide) lucide.createIcons();
+      refreshCustomerGreeting(false);
       try {
         const savedSession = safeStorage.get(ACTIVE_SESSION_KEY);
         if (savedSession) {
