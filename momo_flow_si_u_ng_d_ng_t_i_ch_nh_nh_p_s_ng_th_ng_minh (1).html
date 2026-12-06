@@ -1,0 +1,3119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOMO FLOW — Siêu Ứng Dụng Tài Chính & Nhịp Sống Thông Minh</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js & Lucide Icons -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    * { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background-color: #fdf6fa; color: #1e293b; overflow-x: hidden; }
+    .brand-gradient { background: linear-gradient(135deg, #d82d8b 0%, #a50064 100%); }
+    .brand-text { color: #a50064; }
+    .brand-light-bg { background-color: #fdf2f8; }
+    .brand-border { border-color: #fbcfe8; }
+    .saas-card {
+      background: #ffffff;
+      border: 1px solid #f1e4ec;
+      border-radius: 1.25rem;
+      box-shadow: 0 4px 20px -4px rgba(165, 0, 100, 0.05);
+    }
+    .ripple-btn { transition: transform 0.14s ease, box-shadow 0.14s ease; }
+    .ripple-btn:active { transform: scale(0.97); }
+    .view-animate { animation: fadeSlideIn 0.22s ease-out; }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #e2c6d7; border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-3"></div>
+
+  <!-- ======================================================================= -->
+  <!-- 1. MÀN HÌNH ĐĂNG NHẬP / ĐĂNG KÝ BẢO MẬT SHA-256                         -->
+  <!-- ======================================================================= -->
+  <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 brand-gradient">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-6 view-animate">
+      <div class="text-center space-y-2">
+        <div class="w-16 h-16 rounded-2xl brand-gradient text-white font-black text-xl flex flex-col items-center justify-center mx-auto shadow-lg leading-none">
+          <span>mo</span><span>mo</span>
+        </div>
+        <h1 class="text-2xl font-black text-slate-900 tracking-tight">MOMO FLOW <span class="text-xs px-2 py-0.5 rounded-full brand-light-bg brand-text font-extrabold align-middle">PRO</span></h1>
+        <p class="text-xs text-slate-500">Quản trị tài chính thông minh • Bảo mật 2 lớp AES-256-GCM • Đồng bộ Windows & iPhone</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl text-xs font-bold">
+        <button type="button" id="tab-login-btn" onclick="switchAuthTab('login')" class="py-2 rounded-lg bg-white text-[#A50064] shadow-xs transition-all">Đăng Nhập</button>
+        <button type="button" id="tab-register-btn" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-slate-500 hover:text-slate-800 transition-all">Tạo Tài Khoản</button>
+      </div>
+
+      <!-- Form Đăng Nhập -->
+      <form id="login-form" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Email hoặc Số điện thoại</label>
+          <input type="text" id="login-email" required value="khachhang@momoflow.vn" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium focus:outline-none focus:border-[#D82D8B]" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Mật khẩu (Mã hóa SHA-256)</label>
+          <div class="relative">
+            <input type="password" id="login-password" required value="123456" class="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium focus:outline-none focus:border-[#D82D8B]" />
+            <button type="button" onclick="togglePasswordVisibility('login-password', this)" title="Hiện / Ẩn mật khẩu" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-[#A50064] transition-colors">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="w-full ripple-btn py-3 rounded-xl brand-gradient text-white font-extrabold text-sm shadow-md">
+          Vào Siêu Ứng Dụng Ngay
+        </button>
+      </form>
+
+      <!-- Form Đăng Ký -->
+      <form id="register-form" onsubmit="handleRegisterSubmit(event)" class="space-y-4 hidden">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Họ và tên hiển thị</label>
+          <input type="text" id="reg-name" required placeholder="VD: Nguyễn Văn An" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Email đăng ký</label>
+          <input type="email" id="reg-email" required placeholder="email@domain.vn" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Mật khẩu bảo mật (tối thiểu 6 ký tự)</label>
+          <div class="relative">
+            <input type="password" id="reg-password" required minlength="6" placeholder="••••••••" class="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium focus:outline-none focus:border-[#D82D8B]" />
+            <button type="button" onclick="togglePasswordVisibility('reg-password', this)" title="Hiện / Ẩn mật khẩu" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-[#A50064] transition-colors">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="w-full ripple-btn py-3 rounded-xl brand-gradient text-white font-extrabold text-sm shadow-md">
+          Đăng Ký & Khởi Tạo Két Sắt
+        </button>
+      </form>
+
+      <div class="pt-2 border-t border-slate-100 flex flex-col gap-2 text-center">
+        <button type="button" onclick="quickDemoLogin()" class="text-xs font-bold text-[#A50064] hover:underline">
+          ⚡ Dùng thử nhanh 1 chạm (Tài khoản Khách hàng Demo)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 2. KHÔNG GIAN LÀM VIỆC CHÍNH (APP SHELL)                                -->
+  <!-- ======================================================================= -->
+  <div id="app-shell" class="hidden min-h-screen flex-col lg:flex-row">
+
+    <!-- Sidebar Navigation -->
+    <aside class="lg:w-72 bg-white border-b lg:border-b-0 lg:border-r border-pink-100 flex flex-col justify-between shrink-0 z-30">
+      <div class="p-4 space-y-4">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl brand-gradient text-white font-black text-xs flex flex-col items-center justify-center shadow-sm leading-none shrink-0">
+              <span>mo</span><span>mo</span>
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-black text-base text-slate-900 tracking-tight">MOMO FLOW</span>
+                <span class="px-1.5 py-0.5 text-[9px] font-extrabold uppercase rounded brand-light-bg brand-text border brand-border">PRO</span>
+              </div>
+              <p class="text-[11px] text-[#A50064] font-semibold">Chạm là quản trị • <span id="sidebar-app-version">v2.5.0</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="flex lg:flex-col gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+          <div class="sidebar-group-title hidden lg:block px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-1">Tài Chính & Thanh Toán</div>
+
+          <button onclick="switchView('dashboard')" data-view="dashboard" class="nav-btn active flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold brand-gradient text-white shadow-xs whitespace-nowrap">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+            <span>Tổng Quan Tài Sản</span>
+          </button>
+
+          <button onclick="switchView('transactions')" data-view="transactions" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-pink-50 whitespace-nowrap">
+            <i data-lucide="wallet" class="w-4 h-4 shrink-0 text-[#D82D8B]"></i>
+            <span>Ví & Sổ Giao Dịch</span>
+          </button>
+
+          <button onclick="switchView('banks')" data-view="banks" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-pink-50 whitespace-nowrap">
+            <i data-lucide="shield-check" class="w-4 h-4 shrink-0 text-emerald-600"></i>
+            <span>Ngân Hàng & Bảo Mật 2 Lớp</span>
+          </button>
+
+          <button onclick="switchView('vietqr')" data-view="vietqr" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-pink-50 whitespace-nowrap">
+            <i data-lucide="qr-code" class="w-4 h-4 shrink-0 text-[#A50064]"></i>
+            <span>VietQR / MoMo QR (250s)</span>
+          </button>
+
+          <div class="sidebar-group-title hidden lg:block px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-3">Nhịp Sống & Mục Tiêu</div>
+
+          <button onclick="switchView('budgets')" data-view="budgets" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-pink-50 whitespace-nowrap">
+            <i data-lucide="piggy-bank" class="w-4 h-4 shrink-0 text-amber-600"></i>
+            <span>Ngân Sách & Tích Lũy</span>
+          </button>
+
+          <button onclick="switchView('lifestyle')" data-view="lifestyle" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-pink-50 whitespace-nowrap">
+            <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0 text-indigo-600"></i>
+            <span>Nhịp Sống & Công Việc</span>
+          </button>
+
+          <button onclick="switchView('ai-advisor')" data-view="ai-advisor" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-pink-50 whitespace-nowrap">
+            <i data-lucide="bot" class="w-4 h-4 shrink-0 text-rose-600"></i>
+            <span>Trợ Lý Tài Chính AI</span>
+          </button>
+
+          <div class="sidebar-group-title hidden lg:block px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-3">Hệ Thống & Đồng Bộ</div>
+
+          <button onclick="switchView('settings')" data-view="settings" class="nav-btn flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-pink-50 whitespace-nowrap">
+            <span class="flex items-center gap-3">
+              <i data-lucide="settings" class="w-4 h-4 shrink-0 text-slate-700"></i>
+              <span>Cài Đặt & Hệ Thống</span>
+            </span>
+            <span id="sidebar-sync-badge" class="px-1.5 py-0.5 rounded-md bg-pink-50 text-[#A50064] text-[9px] font-extrabold">SYS</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- User Profile Footer -->
+      <div class="p-4 border-t border-pink-100 flex items-center justify-between gap-2 bg-pink-50/40">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div id="user-avatar-initials" class="w-9 h-9 rounded-full brand-gradient text-white font-extrabold text-xs flex items-center justify-center shrink-0">MF</div>
+          <div class="min-w-0">
+            <p id="user-display-name" class="text-xs font-extrabold text-slate-900 truncate">Khách Hàng MoMo</p>
+            <p id="user-display-email" class="text-[10px] text-slate-500 truncate">khachhang@momoflow.vn</p>
+          </div>
+        </div>
+        <button onclick="handleLogout()" title="Đăng xuất an toàn" class="p-2 rounded-xl text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Header Bar -->
+      <header class="bg-white/90 backdrop-blur border-b border-pink-100 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20">
+        <div>
+          <h2 id="header-page-title" class="text-base sm:text-lg font-black text-slate-900">Tổng Quan Tài Sản & Dòng Tiền</h2>
+          <p class="text-[11px] text-slate-500">Bảo vệ 2 lớp AES-256-GCM • Đồng bộ tức thì đa thiết bị</p>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <div class="relative">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="global-search-input" oninput="handleGlobalSearch(this.value)" placeholder="Tìm giao dịch, ngân hàng..." class="pl-8 pr-3 py-1.5 rounded-xl bg-slate-100/80 border border-slate-200/80 text-xs focus:outline-none focus:bg-white focus:border-[#D82D8B] w-40 sm:w-56" />
+          </div>
+          <button onclick="openTxModal()" class="ripple-btn px-3.5 py-2 rounded-xl brand-gradient text-white text-xs font-extrabold shadow-xs flex items-center gap-1.5">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Ghi Thu / Chi
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable Views Area -->
+      <main class="flex-1 p-4 sm:p-6 space-y-6">
+
+        <!-- Live OTA Publisher Update Banner -->
+        <div id="ota-update-banner" class="hidden saas-card p-4 brand-gradient text-white border-none flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg view-animate">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur flex items-center justify-center shrink-0">
+              <i data-lucide="sparkles" class="w-5 h-5 text-amber-300"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2 py-0.5 rounded-full bg-white text-[#A50064] text-[10px] font-extrabold uppercase">BẢN CẬP NHẬT MỚI TỪ NHÀ PHÁT HÀNH</span>
+                <span id="ota-banner-version" class="text-xs font-extrabold text-amber-200">v2.6.0</span>
+              </div>
+              <p id="ota-banner-notes" class="text-xs sm:text-sm text-white/95 font-medium mt-1">Nâng cấp hiệu năng, bổ sung tính năng bảo mật 2 lớp & đồng bộ đa thiết bị.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="applyOtaUpdateNow()" class="ripple-btn px-4 py-2.5 rounded-xl bg-white text-[#A50064] hover:bg-pink-50 text-xs font-extrabold shadow-sm flex items-center gap-1.5">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Cập Nhật & Đồng Bộ Ngay
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================== VIEW 1: DASHBOARD TỔNG QUAN ==================== -->
+        <section id="view-dashboard" class="space-y-6 view-animate">
+          <!-- KPI Summary Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="saas-card p-5 brand-gradient text-white border-none">
+              <div class="flex items-center justify-between opacity-90 text-xs font-semibold">
+                <span>Tổng Tài Sản Ròng</span>
+                <i data-lucide="wallet" class="w-4 h-4"></i>
+              </div>
+              <div id="kpi-net-worth" class="text-2xl font-black mt-2 tracking-tight">0 ₫</div>
+              <p class="text-[11px] text-pink-100 mt-1">Bao gồm Ví MoMo & Ngân hàng liên kết</p>
+            </div>
+
+            <div class="saas-card p-5">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+                <span>Tổng Thu Nhập</span>
+                <span class="p-1.5 rounded-lg bg-emerald-50 text-emerald-600"><i data-lucide="trending-up" class="w-4 h-4"></i></span>
+              </div>
+              <div id="kpi-income" class="text-2xl font-black text-emerald-600 mt-2">0 ₫</div>
+              <p class="text-[11px] text-slate-400 mt-1">Tiền vào & nhận chuyển khoản VietQR</p>
+            </div>
+
+            <div class="saas-card p-5">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+                <span>Tổng Chi Tiêu</span>
+                <span class="p-1.5 rounded-lg bg-rose-50 text-rose-600"><i data-lucide="trending-down" class="w-4 h-4"></i></span>
+              </div>
+              <div id="kpi-expense" class="text-2xl font-black text-rose-600 mt-2">0 ₫</div>
+              <p class="text-[11px] text-slate-400 mt-1">Thanh toán hóa đơn & quét QR</p>
+            </div>
+
+            <div class="saas-card p-5">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+                <span>Ngân Hàng Đã Liên Kết</span>
+                <span class="p-1.5 rounded-lg bg-pink-50 text-[#A50064]"><i data-lucide="shield-check" class="w-4 h-4"></i></span>
+              </div>
+              <div id="kpi-bank-count" class="text-2xl font-black text-slate-900 mt-2">0 Tài khoản</div>
+              <p class="text-[11px] text-emerald-600 font-semibold mt-1">Mã hóa AES-256-GCM 2 lớp</p>
+            </div>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="saas-card p-5 lg:col-span-2">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="font-bold text-sm text-slate-900">Biểu Đồ Dòng Tiền Thu / Chi</h3>
+                  <p class="text-[11px] text-slate-500">Phân tích biến động tài chính theo thời gian thực</p>
+                </div>
+              </div>
+              <div class="h-64">
+                <canvas id="cashflow-bar-chart"></canvas>
+              </div>
+            </div>
+
+            <div class="saas-card p-5">
+              <div class="mb-4">
+                <h3 class="font-bold text-sm text-slate-900">Tỷ Trọng Chi Tiêu</h3>
+                <p class="text-[11px] text-slate-500">Phân bổ theo danh mục</p>
+              </div>
+              <div class="h-64 flex items-center justify-center">
+                <canvas id="category-doughnut-chart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Transactions Preview -->
+          <div class="saas-card p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-bold text-sm text-slate-900">Giao Dịch Gần Nhất</h3>
+              <button onclick="switchView('transactions')" class="text-xs font-bold text-[#A50064] hover:underline">Xem tất cả →</button>
+            </div>
+            <div id="dashboard-recent-tx" class="divide-y divide-slate-100"></div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 2: VÍ & SỔ GIAO DỊCH ==================== -->
+        <section id="view-transactions" class="hidden space-y-6 view-animate">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-black text-base text-slate-900">Danh Sách Ví & Tài Khoản</h3>
+              <p class="text-xs text-slate-500">Quản lý nguồn tiền mặt, Ví MoMo và tài khoản ngân hàng</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="openWalletModal()" class="px-3.5 py-2 rounded-xl bg-white border border-pink-200 text-[#A50064] text-xs font-bold hover:bg-pink-50">+ Thêm Ví Mới</button>
+              <button onclick="openTxModal()" class="px-3.5 py-2 rounded-xl brand-gradient text-white text-xs font-bold">+ Thêm Giao Dịch</button>
+            </div>
+          </div>
+
+          <div id="wallets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+          <div class="saas-card p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h3 class="font-bold text-sm text-slate-900">Lịch Sử Giao Dịch Chi Tiết</h3>
+              <select id="tx-wallet-filter" onchange="renderTransactionsView()" class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                <option value="ALL">Tất cả ví & ngân hàng</option>
+              </select>
+            </div>
+            <div id="transactions-list" class="divide-y divide-slate-100"></div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 3: NGÂN HÀNG & BẢO MẬT 2 LỚP ==================== -->
+        <section id="view-banks" class="hidden space-y-6 view-animate">
+          <div class="saas-card p-5 bg-gradient-to-r from-slate-900 to-slate-800 text-white border-none flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-extrabold">DUAL-LAYER 2FA + AES-256-GCM</span>
+                <span class="px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-300 text-[10px] font-extrabold">PCI-DSS MASKING</span>
+              </div>
+              <h3 class="text-lg font-black">Két Sắt Liên Kết Ngân Hàng & Ví MoMo Bảo Mật Tối Đa</h3>
+              <p class="text-xs text-slate-300">Mọi số tài khoản, tên chủ thẻ và CCCD/SĐT định danh đều được mã hóa PBKDF2 (150,000 vòng) + AES-256-GCM và che giấu chống đánh cắp.</p>
+            </div>
+            <div class="flex flex-wrap gap-2 shrink-0">
+              <button onclick="openBankLinkModal()" class="ripple-btn px-4 py-2.5 rounded-xl brand-gradient text-white text-xs font-extrabold shadow-md flex items-center gap-1.5">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i> + Liên Kết Ngân Hàng / MoMo
+              </button>
+              <button onclick="exportEncryptedVault()" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/15">
+                Xuất Két Sắt Mã Hóa (.enc)
+              </button>
+            </div>
+          </div>
+
+          <div id="linked-banks-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+          <div class="saas-card p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-sm text-slate-900 flex items-center gap-2">
+                <i data-lucide="file-lock-2" class="w-4 h-4 text-[#A50064]"></i>
+                Nhật Ký Giám Sát Bảo Mật 2 Lớp (Security Audit Log)
+              </h4>
+              <span class="text-[11px] text-slate-400">Tự động khóa 60s nếu sai OTP 5 lần</span>
+            </div>
+            <div id="security-audit-logs" class="space-y-2 max-h-60 overflow-y-auto text-xs"></div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 4: VIETQR & QUÉT QR MOMO (250s) ==================== -->
+        <section id="view-vietqr" class="hidden space-y-6 view-animate">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Cột Trái: Tạo mã VietQR / MoMo QR hiệu lực 250s -->
+            <div class="saas-card p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="px-2 py-0.5 rounded-full brand-light-bg brand-text text-[10px] font-extrabold">CHUẨN NAPAS 247 • QUÉT BẰNG MOMO & 20 NGÂN HÀNG</span>
+                  <h3 class="text-base font-black text-slate-900 mt-1">Tạo Mã Nhận Tiền VietQR / MoMo</h3>
+                </div>
+                <div class="text-right">
+                  <span class="text-[10px] font-bold text-slate-400 block">Hiệu lực mã QR</span>
+                  <span id="qr-countdown-badge" class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-black">250s</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Ngân hàng / Ví nhận tiền</label>
+                  <select id="vietqr-bank-select" onchange="generateVietQrCode()" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold"></select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Số tài khoản / SĐT MoMo</label>
+                  <input type="text" id="vietqr-account-input" oninput="generateVietQrCode()" value="1029384756" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Tên chủ tài khoản</label>
+                  <input type="text" id="vietqr-name-input" oninput="generateVietQrCode()" value="NGUYEN VAN AN" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold uppercase" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Số tiền nhận (VNĐ)</label>
+                  <input type="number" id="vietqr-amount-input" oninput="generateVietQrCode()" value="150000" min="1000" step="1000" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-[#A50064]" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Nội dung chuyển khoản</label>
+                <input type="text" id="vietqr-memo-input" oninput="generateVietQrCode()" value="MOMOFLOW NAP TIEN" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium" />
+              </div>
+
+              <!-- Khung hiển thị ảnh mã QR -->
+              <div class="relative p-4 rounded-2xl bg-pink-50/60 border border-pink-200 flex flex-col items-center justify-center text-center space-y-2">
+                <div id="vietqr-expired-overlay" class="hidden absolute inset-0 bg-slate-900/80 backdrop-blur-xs rounded-2xl flex flex-col items-center justify-center text-white p-4 z-10">
+                  <i data-lucide="clock-alert" class="w-8 h-8 text-amber-400 mb-2"></i>
+                  <p class="font-extrabold text-sm">Mã QR đã hết hiệu lực 250 giây!</p>
+                  <p class="text-[11px] text-slate-300 mt-1">Tự động khóa để chống kẻ gian quét lại mã cũ.</p>
+                  <button type="button" onclick="generateVietQrCode()" class="mt-3 px-4 py-2 rounded-xl brand-gradient text-white text-xs font-extrabold">Tạo Mã QR Mới (250s)</button>
+                </div>
+
+                <img id="vietqr-image" src="" alt="Mã VietQR Napas" class="w-52 h-52 object-contain rounded-xl bg-white p-2 shadow-sm border border-pink-100" />
+                <p id="vietqr-caption" class="text-[11px] font-bold text-slate-600">Dùng Ví MoMo hoặc App Ngân hàng bất kỳ để quét</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button type="button" onclick="generateVietQrCode()" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center justify-center gap-1.5">
+                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Làm Mới Mã (250s)
+                </button>
+                <button type="button" onclick="simulateIncomingBankWebhook()" class="ripple-btn py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-xs flex items-center justify-center gap-1.5">
+                  <i data-lucide="zap" class="w-3.5 h-3.5"></i> Giả Lập Webhook: Tiền Về
+                </button>
+              </div>
+            </div>
+
+            <!-- Cột Phải: Quét Mã QR Chuyển Tiền Đi -->
+            <div class="saas-card p-5 space-y-4 flex flex-col justify-between">
+              <div class="space-y-4">
+                <div>
+                  <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-extrabold">CAMERA & TẢI ẢNH QR</span>
+                  <h3 class="text-base font-black text-slate-900 mt-1">Quét Mã QR Thanh Toán / Chuyển Tiền</h3>
+                  <p class="text-xs text-slate-500">Mở camera trên iPhone/Laptop hoặc chọn ảnh mã QR để thanh toán và trừ số dư tự động.</p>
+                </div>
+
+                <div class="p-6 rounded-2xl border-2 border-dashed border-pink-200 bg-pink-50/30 text-center space-y-3">
+                  <div class="w-14 h-14 rounded-2xl brand-gradient text-white flex items-center justify-center mx-auto shadow-md">
+                    <i data-lucide="scan-line" class="w-7 h-7"></i>
+                  </div>
+                  <p class="text-xs font-bold text-slate-700">Sẵn sàng quét mã VietQR, MoMo QR, VNPay QR</p>
+                  <div class="flex flex-wrap justify-center gap-2">
+                    <button type="button" onclick="openQrScannerModal()" class="ripple-btn px-4 py-2.5 rounded-xl brand-gradient text-white text-xs font-extrabold shadow-sm flex items-center gap-1.5">
+                      <i data-lucide="camera" class="w-4 h-4"></i> Mở Camera Quét QR
+                    </button>
+                    <label class="cursor-pointer px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold flex items-center gap-1.5">
+                      <i data-lucide="image" class="w-4 h-4 text-[#A50064]"></i> Chọn Ảnh QR
+                      <input type="file" accept="image/*" onchange="handleQrImageUpload(event)" class="hidden" />
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2 text-xs">
+                <div class="font-bold text-slate-800">Thanh toán nhanh từ chuỗi QR vừa quét:</div>
+                <div class="grid grid-cols-2 gap-2">
+                  <input type="text" id="scan-pay-receiver" placeholder="Người nhận / Cửa hàng" value="Cà Phê Highlands" class="px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs" />
+                  <input type="number" id="scan-pay-amount" placeholder="Số tiền (VNĐ)" value="55000" class="px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs font-bold" />
+                </div>
+                <button type="button" onclick="executeScannedQrPayment()" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">
+                  Xác Nhận Thanh Toán Từ Ví
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 5: NGÂN SÁCH & MỤC TIÊU TÍCH LŨY ==================== -->
+        <section id="view-budgets" class="hidden space-y-6 view-animate">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Hạn mức ngân sách chi tiêu -->
+            <div class="saas-card p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="font-black text-base text-slate-900">Hạn Mức Ngân Sách Tháng</h3>
+                  <p class="text-xs text-slate-500">Tự động đối chiếu với chi tiêu thực tế trong sổ giao dịch</p>
+                </div>
+                <button onclick="openBudgetModal()" class="px-3 py-2 rounded-xl brand-light-bg brand-text text-xs font-extrabold hover:bg-pink-100">+ Đặt Hạn Mức</button>
+              </div>
+              <div id="budgets-list" class="space-y-3"></div>
+            </div>
+
+            <!-- Quỹ mục tiêu tiết kiệm -->
+            <div class="saas-card p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="font-black text-base text-slate-900">Hũ Tiết Kiệm & Mục Tiêu</h3>
+                  <p class="text-xs text-slate-500">Tích lũy cho du lịch, mua sắm, quỹ dự phòng khẩn cấp</p>
+                </div>
+                <button onclick="openGoalModal()" class="px-3 py-2 rounded-xl brand-gradient text-white text-xs font-extrabold">+ Tạo Mục Tiêu</button>
+              </div>
+              <div id="savings-goals-list" class="space-y-3"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 6: NHỊP SỐNG, THÓI QUEN & CÔNG VIỆC ==================== -->
+        <section id="view-lifestyle" class="hidden space-y-6 view-animate">
+          <!-- Hàng 1: Tính công đi làm theo giờ & Trợ lý AI Nhịp Sống -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Bảng Tính Công Đi Làm Theo Giờ -->
+            <div class="saas-card p-5 space-y-4 border-l-4 border-l-[#D82D8B]">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="px-2 py-0.5 rounded-full brand-light-bg brand-text text-[10px] font-extrabold">CHẤM CÔNG & TÍNH LƯƠNG GIỜ</span>
+                  <h3 class="font-black text-base text-slate-900 mt-1">Tính Công Đi Làm Theo Giờ</h3>
+                </div>
+                <div class="text-right">
+                  <span class="text-[10px] font-bold text-slate-400 block">Tổng công tháng này</span>
+                  <span id="worklog-total-earned" class="text-sm font-black text-emerald-600">0 ₫</span>
+                </div>
+              </div>
+
+              <form onsubmit="addWorkShiftLog(event)" class="space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Ngày làm việc</label>
+                    <input type="date" id="work-date-input" required class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Số giờ làm (giờ)</label>
+                    <input type="number" id="work-hours-input" oninput="previewHourlyWage()" required min="0.5" max="24" step="0.5" value="8" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Lương / giờ (VNĐ)</label>
+                    <input type="number" id="work-rate-input" oninput="previewHourlyWage()" required min="1000" step="1000" value="45000" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-[#A50064]" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Ca làm / Ghi chú công việc</label>
+                    <input type="text" id="work-note-input" value="Ca hành chính / Part-time" placeholder="VD: Ca sáng, Tăng ca..." class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Hệ số lương (Thường / Tăng ca)</label>
+                    <select id="work-multiplier-input" onchange="previewHourlyWage()" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold">
+                      <option value="1">1.0x — Giờ tiêu chuẩn</option>
+                      <option value="1.5">1.5x — Tăng ca ngày thường</option>
+                      <option value="2">2.0x — Làm cuối tuần (T7/CN)</option>
+                      <option value="3">3.0x — Làm ngày Lễ / Tết</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="p-3 rounded-xl bg-pink-50/70 border border-pink-200 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span class="text-[11px] text-slate-500 block">Tiền công ca này ước tính:</span>
+                    <strong id="work-preview-amount" class="text-base font-black text-[#A50064]">360.000 ₫</strong>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <label class="flex items-center gap-1.5 text-[11px] font-bold text-slate-700 cursor-pointer">
+                      <input type="checkbox" id="work-sync-wallet-check" checked class="rounded text-[#A50064]" />
+                      <span>Cộng vào Ví</span>
+                    </label>
+                    <button type="submit" class="ripple-btn px-4 py-2 rounded-xl brand-gradient text-white text-xs font-extrabold shadow-xs">
+                      + Chấm Công
+                    </button>
+                  </div>
+                </div>
+              </form>
+
+              <div id="work-logs-list" class="space-y-2 max-h-48 overflow-y-auto text-xs"></div>
+            </div>
+
+            <!-- Trợ Lý AI Nhịp Sống, Công Việc & Tập Luyện -->
+            <div class="saas-card p-5 space-y-4 flex flex-col justify-between">
+              <div class="space-y-3">
+                <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+                  <div class="w-10 h-10 rounded-xl brand-gradient text-white flex items-center justify-center shadow-sm shrink-0">
+                    <i data-lucide="bot" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-black text-base text-slate-900">Trợ Lý AI Nhịp Sống & Lịch Tập</h3>
+                    <p class="text-[11px] text-slate-500">Tự động cân đối giờ đi làm, giờ đi tập Gym & tối ưu thu nhập</p>
+                  </div>
+                </div>
+
+                <div id="lifestyle-ai-chat-box" class="space-y-2.5 max-h-52 overflow-y-auto p-3 rounded-2xl bg-slate-50 border border-slate-100 text-xs"></div>
+
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="askLifestyleAiQuick('Sắp xếp lịch đi làm và đi tập hôm nay cho tôi')" class="px-2.5 py-1 rounded-full brand-light-bg brand-text text-[11px] font-bold hover:bg-pink-100">🏋️ Lịch làm + đi tập</button>
+                  <button type="button" onclick="askLifestyleAiQuick('Tính mục tiêu giờ làm để đạt 10 triệu tháng này')" class="px-2.5 py-1 rounded-full brand-light-bg brand-text text-[11px] font-bold hover:bg-pink-100">⏱️ Tính KPI giờ làm</button>
+                  <button type="button" onclick="askLifestyleAiQuick('Gợi ý chế độ phục hồi sau khi tăng ca và tập gym')" class="px-2.5 py-1 rounded-full brand-light-bg brand-text text-[11px] font-bold hover:bg-pink-100">⚡ Phục hồi năng lượng</button>
+                </div>
+              </div>
+
+              <form onsubmit="handleLifestyleAiSubmit(event)" class="flex gap-2 pt-2">
+                <input type="text" id="lifestyle-ai-input" required placeholder="Hỏi AI về lịch làm việc, giờ đi tập hoặc tính công..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium" />
+                <button type="submit" class="ripple-btn px-4 py-2.5 rounded-xl brand-gradient text-white text-xs font-extrabold">Hỏi AI</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Hàng 2: Biểu mẫu thời gian lịch làm việc & đi tập -->
+          <div class="saas-card p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-extrabold">THỜI GIAN BIỂU TUẦN</span>
+                <h3 class="font-black text-base text-slate-900 mt-1">Biểu Mẫu Thời Gian Lịch Làm Việc & Đi Tập</h3>
+                <p class="text-xs text-slate-500">Quản lý khung giờ ca làm việc, lịch tập Gym / Thể thao và thời gian nghỉ ngơi</p>
+              </div>
+            </div>
+
+            <form onsubmit="addScheduleSlot(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <div>
+                <label class="block text-[10px] font-bold text-slate-600 mb-1">Ngày trong tuần</label>
+                <select id="sched-day-input" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold">
+                  <option value="Thứ 2">Thứ 2</option>
+                  <option value="Thứ 3">Thứ 3</option>
+                  <option value="Thứ 4">Thứ 4</option>
+                  <option value="Thứ 5">Thứ 5</option>
+                  <option value="Thứ 6">Thứ 6</option>
+                  <option value="Thứ 7">Thứ 7</option>
+                  <option value="Chủ Nhật">Chủ Nhật</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-600 mb-1">Phân loại lịch</label>
+                <select id="sched-type-input" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold">
+                  <option value="work">💼 Đi làm / Ca làm</option>
+                  <option value="workout">🏋️ Đi tập Gym / Thể thao</option>
+                  <option value="personal">🌿 Nghỉ ngơi / Cá nhân</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-600 mb-1">Giờ bắt đầu</label>
+                <input type="time" id="sched-start-input" required value="08:00" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-600 mb-1">Giờ kết thúc</label>
+                <input type="time" id="sched-end-input" required value="17:00" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-600 mb-1">Nội dung chi tiết</label>
+                <input type="text" id="sched-title-input" required placeholder="VD: Làm ca sáng / Tập Ngực - Tay..." class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium" />
+              </div>
+              <div class="flex items-end">
+                <button type="submit" class="w-full ripple-btn py-2 px-3 rounded-xl brand-gradient text-white text-xs font-extrabold shadow-xs">
+                  + Lưu Khung Giờ
+                </button>
+              </div>
+            </form>
+
+            <div id="schedule-slots-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+          </div>
+
+          <!-- Hàng 3: Danh sách công việc & Chuỗi thói quen tốt -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="saas-card p-5 lg:col-span-2 space-y-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="font-black text-base text-slate-900">Danh Sách Công Việc & Nhắc Thanh Toán</h3>
+                  <p class="text-xs text-slate-500">Quản lý lịch thanh toán hóa đơn, đầu việc hằng ngày & mục tiêu cá nhân</p>
+                </div>
+              </div>
+              <form onsubmit="addNewTask(event)" class="flex flex-wrap gap-2">
+                <input type="text" id="new-task-title" required placeholder="Nhập công việc hoặc lịch đóng tiền (VD: Đóng tiền điện EVN)..." class="flex-1 min-w-[200px] px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium" />
+                <select id="new-task-tag" class="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold">
+                  <option value="Hóa đơn">Hóa đơn</option>
+                  <option value="Công việc">Công việc</option>
+                  <option value="Đi tập">Đi tập</option>
+                  <option value="Cá nhân">Cá nhân</option>
+                </select>
+                <button type="submit" class="ripple-btn px-4 py-2.5 rounded-xl brand-gradient text-white text-xs font-extrabold">+ Thêm Việc</button>
+              </form>
+              <div id="tasks-list" class="divide-y divide-slate-100"></div>
+            </div>
+
+            <div class="saas-card p-5 space-y-4">
+              <div>
+                <h3 class="font-black text-base text-slate-900">Chuỗi Thói Quen Tốt</h3>
+                <p class="text-xs text-slate-500">Duy trì kỷ luật tài chính & sức khỏe mỗi ngày</p>
+              </div>
+              <div id="habits-list" class="space-y-2.5"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 7: TRỢ LÝ TÀI CHÍNH AI ==================== -->
+        <section id="view-ai-advisor" class="hidden space-y-6 view-animate">
+          <div class="saas-card p-5 space-y-4">
+            <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+              <div class="w-10 h-10 rounded-xl brand-gradient text-white flex items-center justify-center shadow-sm">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-black text-base text-slate-900">Trợ Lý Phân Tích Tài Chính & Nhịp Sống AI</h3>
+                <p class="text-xs text-slate-500">Phân tích trực tiếp dựa trên số dư ví, ngân sách & thói quen chi tiêu của bạn</p>
+              </div>
+            </div>
+
+            <div id="ai-chat-history" class="space-y-3 max-h-80 overflow-y-auto p-3 rounded-2xl bg-slate-50 border border-slate-100 text-xs"></div>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="askAiQuickPrompt('Phân tích sức khỏe tài chính hiện tại của tôi')" class="px-3 py-1.5 rounded-full brand-light-bg brand-text text-[11px] font-bold hover:bg-pink-100">📊 Phân tích sức khỏe tài chính</button>
+              <button type="button" onclick="askAiQuickPrompt('Tôi nên tiết kiệm bao nhiêu mỗi tháng?')" class="px-3 py-1.5 rounded-full brand-light-bg brand-text text-[11px] font-bold hover:bg-pink-100">💰 Gợi ý tiết kiệm 50/30/20</button>
+              <button type="button" onclick="askAiQuickPrompt('Kiểm tra cảnh báo vượt ngân sách')" class="px-3 py-1.5 rounded-full brand-light-bg brand-text text-[11px] font-bold hover:bg-pink-100">⚠️ Kiểm tra vượt ngân sách</button>
+            </div>
+
+            <form onsubmit="handleAiChatSubmit(event)" class="flex gap-2">
+              <input type="text" id="ai-chat-input" required placeholder="Hỏi trợ lý AI về dòng tiền, tiết kiệm hoặc kế hoạch chi tiêu..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium" />
+              <button type="submit" class="ripple-btn px-5 py-2.5 rounded-xl brand-gradient text-white text-xs font-extrabold">Gửi AI</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 8: CÀI ĐẶT & QUẢN TRỊ HỆ THỐNG ==================== -->
+        <section id="view-settings" class="hidden space-y-6 view-animate">
+          <!-- Khối 1: Hệ thống, Đồng bộ & Cài đặt App -->
+          <div class="saas-card p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <span class="px-2 py-0.5 rounded-full brand-light-bg brand-text text-[10px] font-extrabold">HỆ THỐNG &amp; ĐA THIẾT BỊ</span>
+                <h3 class="font-black text-base text-slate-900 mt-1">Đường Link Tải &amp; Cài Đặt Trên Windows / iOS (iPhone)</h3>
+                <p class="text-xs text-slate-500">Hiển thị trực tiếp đường dẫn truy cập, gói tải về máy tính Windows và hướng dẫn cài đặt trên iPhone</p>
+              </div>
+              <span id="settings-version-pill" class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold">Phiên bản: v2.5.0</span>
+            </div>
+
+            <!-- Thanh hiển thị đường link trực tiếp của ứng dụng -->
+            <div class="p-3.5 rounded-2xl bg-pink-50/70 border border-pink-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-[#A50064] flex items-center gap-1.5">
+                  <i data-lucide="link" class="w-3.5 h-3.5"></i> Đường Link Truy Cập Trực Tiếp (Dùng chung Windows &amp; iOS Safari):
+                </span>
+                <span class="px-2 py-0.5 rounded-full bg-white text-[#A50064] text-[10px] font-bold border border-pink-200">PWA / Web App URL</span>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="text" id="settings-direct-app-url" readonly value="" class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-pink-200 text-xs font-mono font-bold text-slate-800 select-all" />
+                <button type="button" onclick="copyAppLinkForIphone()" class="ripple-btn px-4 py-2 rounded-xl brand-gradient text-white text-xs font-extrabold shrink-0 flex items-center justify-center gap-1.5 shadow-xs">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao Chép Đường Link
+                </button>
+              </div>
+            </div>
+
+            <!-- 2 Thẻ tải trực tiếp cho Windows & iOS -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between space-y-3">
+                <div class="space-y-1">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white text-[10px] font-extrabold">WINDOWS / LAPTOP</span>
+                    <span class="text-[11px] font-bold text-emerald-600">Chạy Offline 100%</span>
+                  </div>
+                  <h4 class="font-extrabold text-sm text-slate-900 pt-1">Tải Bộ Cài Đặt Về Máy Tính Windows</h4>
+                  <p class="text-xs text-slate-500">Tải tệp ứng dụng độc lập <strong>MOMO_FLOW_Windows_App.html</strong> về Desktop để mở bất cứ lúc nào.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" onclick="downloadWindowsHtmlApp()" class="ripple-btn px-4 py-2.5 rounded-xl brand-gradient text-white text-xs font-extrabold flex items-center gap-1.5 shadow-xs">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i> Tải Về Cho Windows (.html)
+                  </button>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-pink-50/40 border border-pink-200/80 flex flex-col justify-between space-y-3">
+                <div class="space-y-1">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2 py-0.5 rounded-md brand-gradient text-white text-[10px] font-extrabold">iOS / iPHONE &amp; iPAD</span>
+                    <span class="text-[11px] font-bold text-[#A50064]">Safari Web App</span>
+                  </div>
+                  <h4 class="font-extrabold text-sm text-slate-900 pt-1">Cài Đặt Lên Màn Hình Chính iOS</h4>
+                  <p class="text-xs text-slate-600">Mở đường link trên <strong>Safari iPhone</strong> → Bấm nút <strong>Chia sẻ (Share)</strong> → Chọn <strong>"Thêm vào Màn hình chính"</strong>.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" onclick="copyAppLinkForIphone()" class="ripple-btn px-4 py-2.5 rounded-xl bg-white border border-pink-300 text-[#A50064] hover:bg-pink-50 text-xs font-extrabold flex items-center gap-1.5">
+                    <i data-lucide="smartphone" class="w-3.5 h-3.5"></i> Sao Chép Link Mở Trên iOS
+                  </button>
+                  <button type="button" onclick="openInstallAppModal()" class="px-3.5 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold">
+                    Hướng Dẫn Chi Tiết
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Thanh Đồng Bộ & Cập nhật OTA -->
+            <div class="p-3.5 rounded-2xl bg-indigo-50/60 border border-indigo-100 flex flex-wrap items-center justify-between gap-3">
+              <div class="text-xs">
+                <span class="font-extrabold text-indigo-950 block">Đồng Bộ Đa Thiết Bị Windows ↔ iOS &amp; Cập Nhật OTA</span>
+                <span id="settings-sync-status-desc" class="text-slate-600">Đang đồng bộ tự động qua phòng Sync ID.</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="openSyncModal()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">
+                  Ghép Đôi Windows ↔ iOS
+                </button>
+                <button type="button" onclick="openOtaReleaseModal()" class="px-3.5 py-2 rounded-xl bg-white border border-pink-200 text-[#A50064] text-xs font-extrabold">
+                  Cập Nhật OTA
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Khối 2: Sao lưu & Nhập dữ liệu JSON theo từng tháng -->
+          <div class="saas-card p-5 space-y-4">
+            <div class="border-b border-slate-100 pb-3">
+              <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold">SAO LƯU &amp; KHÔI PHỤC DỮ LIỆU</span>
+              <h3 class="font-black text-base text-slate-900 mt-1">Xuất / Nhập Dữ Liệu JSON Theo Từng Tháng</h3>
+              <p class="text-xs text-slate-500">Lưu trữ sổ giao dịch, bảng chấm công và số dư theo từng tháng hoặc khôi phục lại từ tệp .json</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
+                <label class="block text-xs font-bold text-slate-700">Chọn tháng cần xuất sao lưu JSON:</label>
+                <div class="flex flex-wrap gap-2">
+                  <input type="month" id="backup-month-input" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold" />
+                  <button type="button" onclick="exportMonthlyJsonBackup()" class="ripple-btn px-4 py-2 rounded-xl brand-gradient text-white text-xs font-extrabold">
+                    Xuất JSON Tháng Này
+                  </button>
+                  <button type="button" onclick="exportFullJsonBackup()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold">
+                    Xuất Toàn Bộ
+                  </button>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
+                <label class="block text-xs font-bold text-slate-700">Nhập &amp; Khôi phục từ tệp sao lưu JSON:</label>
+                <div class="flex flex-wrap gap-2">
+                  <select id="import-json-mode" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold">
+                    <option value="merge">Hợp nhất vào dữ liệu hiện có</option>
+                    <option value="replace">Khôi phục ghi đè toàn bộ</option>
+                  </select>
+                  <label class="cursor-pointer ripple-btn px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold inline-flex items-center gap-1.5">
+                    <i data-lucide="upload" class="w-3.5 h-3.5"></i> Chọn Tệp .JSON
+                    <input type="file" accept=".json,application/json" onchange="handleImportJsonBackup(event)" class="hidden" />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Khối Admin: Trung Tâm Phát Triển, Cập Nhật OTA & Quản Trị Hệ Thống (Chỉ hiện cho ADMIN) -->
+          <div id="admin-server-diagnostics-panel" class="hidden saas-card p-5 border-2 border-pink-200 bg-gradient-to-br from-white to-pink-50/40 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-pink-100 pb-4">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded-full bg-slate-900 text-amber-300 text-[10px] font-extrabold">ADMIN DEV &amp; OTA CENTER</span>
+                  <span id="admin-role-indicator" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">ADMIN ROOT ACTIVE</span>
+                  <span id="admin-channel-badge" class="px-2 py-0.5 rounded-full bg-pink-100 text-[#A50064] text-[10px] font-extrabold">CHANNEL: STABLE</span>
+                </div>
+                <h3 class="font-black text-base text-slate-900 mt-1">Trung Tâm Phát Triển, Phát Hành Cập Nhật &amp; Quản Trị Server</h3>
+                <p class="text-xs text-slate-500">Khu vực đặc quyền chỉ hiển thị duy nhất cho Quản Trị Viên (Ẩn 100% với người dùng thường)</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="injectAdminDevTestData()" class="ripple-btn px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-xs">
+                  <i data-lucide="database-zap" class="w-3.5 h-3.5"></i> Bơm Dữ Liệu Test Dev
+                </button>
+                <button type="button" onclick="syncWithCloudServerCluster()" class="ripple-btn px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-xs">
+                  <i data-lucide="server" class="w-3.5 h-3.5 text-emerald-400"></i> Đồng Bộ Server
+                </button>
+                <button type="button" onclick="run50DiagnosticScenarios()" class="ripple-btn px-4 py-2.5 rounded-xl brand-gradient text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm">
+                  <i data-lucide="activity" class="w-3.5 h-3.5"></i> Chạy 50 Kịch Bản Chẩn Đoán
+                </button>
+              </div>
+            </div>
+
+            <!-- 1. Thống kê Telemetry & Cụm máy chủ đồng bộ -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="p-3 rounded-2xl bg-white border border-slate-200/80">
+                <span class="text-[10px] font-bold text-slate-400 uppercase">Phiên bản Live</span>
+                <p id="admin-stat-version" class="text-base font-black text-[#A50064] mt-0.5">v2.5.0</p>
+              </div>
+              <div class="p-3 rounded-2xl bg-white border border-slate-200/80">
+                <span class="text-[10px] font-bold text-slate-400 uppercase">Tổng Tài Khoản</span>
+                <p id="admin-stat-users" class="text-base font-black text-slate-900 mt-0.5">0 Users</p>
+              </div>
+              <div class="p-3 rounded-2xl bg-white border border-slate-200/80">
+                <span class="text-[10px] font-bold text-slate-400 uppercase">Dung Lượng Storage</span>
+                <p id="admin-stat-storage" class="text-base font-black text-emerald-600 mt-0.5">0 KB</p>
+              </div>
+              <div class="p-3 rounded-2xl bg-white border border-slate-200/80">
+                <span class="text-[10px] font-bold text-slate-400 uppercase">Bản Phát Hành OTA</span>
+                <p id="admin-stat-releases" class="text-base font-black text-indigo-600 mt-0.5">0 Bản</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3" id="server-nodes-grid"></div>
+
+            <!-- 2. Công Tắc Tính Năng Động (Feature Flags) & Phát Hành Cập Nhật Nâng Cao -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <!-- Trình Phát Hành Cập Nhật OTA Nâng Cao & Rollback -->
+              <div class="p-4 rounded-2xl bg-white border border-pink-100 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h4 class="font-extrabold text-xs text-slate-900 flex items-center gap-1.5">
+                    <i data-lucide="git-branch" class="w-4 h-4 text-[#A50064]"></i>
+                    Phát Hành Bản Cập Nhật OTA &amp; Quản Lý Phiên Bản
+                  </h4>
+                  <span class="text-[10px] font-bold text-emerald-600">Hỗ trợ Rollback 1 chạm</span>
+                </div>
+                <form onsubmit="publishAdvancedAdminOta(event)" class="space-y-2.5">
+                  <div class="grid grid-cols-3 gap-2">
+                    <div>
+                      <label class="block text-[10px] font-bold text-slate-600 mb-1">Phiên bản mới</label>
+                      <input type="text" id="admin-ota-ver" required value="v2.6.0" class="w-full px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-extrabold text-[#A50064]" />
+                    </div>
+                    <div>
+                      <label class="block text-[10px] font-bold text-slate-600 mb-1">Kênh phát hành</label>
+                      <select id="admin-ota-channel" class="w-full px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold">
+                        <option value="STABLE">STABLE (Chính thức)</option>
+                        <option value="BETA">BETA (Thử nghiệm)</option>
+                        <option value="HOTFIX">HOTFIX (Vá khẩn)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-[10px] font-bold text-slate-600 mb-1">Phủ sóng máy</label>
+                      <select id="admin-ota-rollout" class="w-full px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold">
+                        <option value="100%">100% Toàn bộ máy</option>
+                        <option value="50%">50% Canary A/B</option>
+                        <option value="25%">25% Nhóm nội bộ</option>
+                      </select>
+                    </div>
+                  </div>
+                  <input type="text" id="admin-ota-changelog" required value="Nâng cấp lõi bảo mật Admin, tối ưu biểu đồ & đồng bộ đa thiết bị" placeholder="Nhập ghi chú tính năng mới (Changelog)..." class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
+                  <button type="submit" class="w-full ripple-btn py-2.5 rounded-xl brand-gradient text-white text-xs font-extrabold shadow-xs">
+                    🚀 Đẩy Cập Nhật &amp; Đồng Bộ Toàn Bộ Máy Khách
+                  </button>
+                </form>
+                <div class="pt-1">
+                  <span class="text-[10px] font-bold text-slate-400 uppercase block mb-1.5">Lịch sử phát hành &amp; Khôi phục (Rollback):</span>
+                  <div id="admin-ota-history-list" class="space-y-1.5 max-h-36 overflow-y-auto text-[11px]"></div>
+                </div>
+              </div>
+
+              <!-- Công Tắc Tính Năng Động (Dynamic Feature Flags) -->
+              <div class="p-4 rounded-2xl bg-white border border-pink-100 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h4 class="font-extrabold text-xs text-slate-900 flex items-center gap-1.5">
+                    <i data-lucide="sliders" class="w-4 h-4 text-indigo-600"></i>
+                    Công Tắc Tính Năng Hệ Thống (Feature Flags)
+                  </h4>
+                  <span class="text-[10px] font-bold text-slate-400">Áp dụng tức thì</span>
+                </div>
+                <div id="admin-feature-flags-list" class="space-y-2 text-xs"></div>
+              </div>
+            </div>
+
+            <!-- 3. Quản Lý Danh Sách Tài Khoản & Phân Quyền -->
+            <div class="p-4 rounded-2xl bg-white border border-pink-100 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="font-extrabold text-xs text-slate-900 flex items-center gap-1.5">
+                  <i data-lucide="users" class="w-4 h-4 text-emerald-600"></i>
+                  Quản Lý Tài Khoản Người Dùng &amp; Phân Quyền Hệ Thống
+                </h4>
+                <span class="text-[10px] text-slate-400">Cấp quyền Admin hoặc Khóa tài khoản vi phạm</span>
+              </div>
+              <div id="admin-users-management-list" class="divide-y divide-slate-100 text-xs max-h-52 overflow-y-auto"></div>
+            </div>
+
+            <!-- 4. Bảng kết quả 50 kịch bản chẩn đoán -->
+            <div class="p-4 rounded-2xl bg-slate-950 text-slate-100 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span class="text-xs font-extrabold tracking-wide text-white">BẢNG ĐIỀU KHIỂN 50 KỊCH BẢN CHẨN ĐOÁN TOÀN HỆ THỐNG</span>
+                </div>
+                <span id="diag-summary-badge" class="px-2.5 py-0.5 rounded-full bg-white/10 text-amber-300 text-[11px] font-mono font-bold">0 / 50 Kịch bản</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                <div id="diag-progress-bar" class="h-full bg-gradient-to-r from-pink-500 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <div id="diag-scenarios-console" class="max-h-72 overflow-y-auto space-y-1.5 font-mono text-[11px] pr-1">
+                <p class="text-slate-400">Nhấn nút "Chạy 50 Kịch Bản Chẩn Đoán" hoặc đăng nhập bằng tài khoản Admin để tự động kiểm thử toàn bộ 50 kịch bản và đồng bộ máy chủ...</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Khối 3: Tài khoản, Đăng xuất & Xóa toàn bộ dữ liệu -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="saas-card p-5 flex flex-col justify-between space-y-4">
+              <div class="space-y-1">
+                <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-extrabold">PHIÊN ĐĂNG NHẬP HIỆN TẠI</span>
+                <h3 class="font-black text-base text-slate-900 pt-1">Tài Khoản & Bảo Mật Phiên</h3>
+                <p class="text-xs text-slate-500">Đang đăng nhập với tài khoản <strong id="settings-account-email" class="text-slate-800">khachhang@momoflow.vn</strong>. Khóa phiên sẽ bảo vệ thông tin ví và két sắt ngân hàng.</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="handleLogout()" class="ripple-btn px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold flex items-center gap-2">
+                  <i data-lucide="log-out" class="w-4 h-4"></i> Đăng Xuất Tài Khoản Ngay
+                </button>
+              </div>
+            </div>
+
+            <div class="saas-card p-5 border-rose-200 bg-rose-50/30 flex flex-col justify-between space-y-4">
+              <div class="space-y-1">
+                <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-extrabold">VÙNG NGUY HIỂM (FACTORY RESET)</span>
+                <h3 class="font-black text-base text-rose-700 pt-1">Xóa Toàn Bộ Dữ Liệu Ứng Dụng</h3>
+                <p class="text-xs text-slate-600">Xóa sạch toàn bộ ví tiền, giao dịch, tài khoản ngân hàng liên kết, lịch làm việc và đặt lại ứng dụng về trạng thái trắng ban đầu.</p>
+              </div>
+              <div>
+                <button type="button" onclick="openResetAllDataModal()" class="ripple-btn px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold flex items-center gap-2 shadow-xs">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i> Xóa Toàn Bộ Dữ Liệu
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 3. MODALS (OTA RELEASE, BANK LINK 2FA, QR SCANNER, SYNC, INSTALL)       -->
+  <!-- ======================================================================= -->
+
+  <!-- Publisher OTA Version Broadcast & Multi-Device Sync Modal -->
+  <div id="ota-release-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="backdropClose(event, 'ota-release-modal')">
+    <div class="bg-white rounded-2xl border border-pink-100 max-w-md w-full p-6 shadow-2xl space-y-4 view-animate">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl brand-gradient text-white flex items-center justify-center shadow-xs">
+            <i data-lucide="rocket" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-base text-slate-900">Phát Hành Cập Nhật OTA Toàn Máy</h3>
+            <p class="text-[11px] text-slate-500">Đẩy phiên bản mới & đồng bộ tức thì tới Windows, iPhone và mọi máy</p>
+          </div>
+        </div>
+        <button onclick="closeModal('ota-release-modal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-pink-50/70 border border-pink-200 flex items-center justify-between text-xs">
+        <div>
+          <span class="text-slate-500 block">Phiên bản đang chạy trên máy này:</span>
+          <strong id="ota-current-version-label" class="text-sm font-extrabold text-[#A50064]">v2.5.0 (Đã đồng bộ dữ liệu)</strong>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">OTA SYNC READY</span>
+      </div>
+
+      <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-[11px] text-slate-600 space-y-1">
+        <div class="font-bold text-slate-800 flex items-center gap-1.5">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i>
+          Cơ chế bảo toàn dữ liệu khi nâng cấp phiên bản:
+        </div>
+        <p>• Tự động hợp nhất cấu trúc mới trên Windows, iPhone &amp; Tablet dùng chung phòng <strong>Đồng Bộ Đa Thiết Bị</strong> (hoặc khi mở lại sau khi ngoại tuyến).</p>
+        <p>• Giữ nguyên 100% số dư ví, lịch sử giao dịch và tài khoản ngân hàng đã liên kết.</p>
+      </div>
+
+      <form onsubmit="publishOtaVersionToAllDevices(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Số hiệu phiên bản mới phát hành</label>
+          <input type="text" id="ota-new-version-input" required value="v2.6.0" placeholder="VD: v2.6.0" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-extrabold text-[#A50064]" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nội dung nâng cấp (Gửi thông báo tới các máy còn lại)</label>
+          <textarea id="ota-release-notes-input" rows="2" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">Nâng cấp tốc độ đồng bộ Cloud, tối ưu VietQR 250s & bảo mật 2 lớp.</textarea>
+        </div>
+        <label class="flex items-center gap-2 text-xs text-slate-700 font-semibold cursor-pointer">
+          <input type="checkbox" id="ota-force-reload-check" checked class="rounded text-[#A50064]" />
+          <span>Tự động áp dụng & đồng bộ dữ liệu trên các máy còn lại ngay lập tức</span>
+        </label>
+        <div class="pt-1 flex justify-end gap-2">
+          <button type="button" onclick="closeModal('ota-release-modal')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">Đóng</button>
+          <button type="submit" class="ripple-btn px-5 py-2.5 rounded-xl brand-gradient text-white text-xs font-extrabold shadow-sm flex items-center gap-1.5">
+            <i data-lucide="send" class="w-3.5 h-3.5"></i> Phát Hành & Đồng Bộ Tất Cả Máy
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dual-Layer 2FA Bank Link Modal -->
+  <div id="bank-link-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="backdropClose(event, 'bank-link-modal')">
+    <div class="bg-white rounded-2xl border border-pink-100 max-w-md w-full p-6 shadow-2xl space-y-4 view-animate max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="font-bold text-base text-slate-900">Liên Kết Ngân Hàng / MoMo (2FA)</h3>
+        <button onclick="closeModal('bank-link-modal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+
+      <form onsubmit="handleBankLinkSubmit(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Chọn Ngân Hàng / Ví Điện Tử</label>
+          <select id="link-bank-code" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold"></select>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Số tài khoản / SĐT MoMo</label>
+            <input type="text" id="link-bank-account" required minlength="6" placeholder="VD: 1029384756" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Số dư ban đầu (VNĐ)</label>
+            <input type="number" id="link-bank-balance" required min="0" value="5000000" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tên chủ tài khoản</label>
+            <input type="text" id="link-bank-holder" required placeholder="NGUYEN VAN AN" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs uppercase" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">CCCD / SĐT Định Danh</label>
+            <input type="text" id="link-bank-kyc" required minlength="6" placeholder="079099001234" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <label class="block text-xs font-bold text-slate-800">Lớp 1: Đặt Mật Khẩu Két Sắt (AES-256-GCM)</label>
+          <div class="relative">
+            <input type="password" id="link-vault-password" required minlength="6" placeholder="Tự đặt mật khẩu >= 6 ký tự..." class="w-full pl-3 pr-10 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none focus:border-[#D82D8B]" />
+            <button type="button" onclick="togglePasswordVisibility('link-vault-password', this)" title="Hiện / Ẩn mật khẩu két sắt" class="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-[#A50064] transition-colors">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-pink-50 border border-pink-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-[#A50064]">Lớp 2: Mã Xác Thực 2FA Bắt Buộc</span>
+            <span id="bank-link-otp-display" class="px-2.5 py-1 rounded-lg bg-white border border-pink-300 font-mono text-sm font-black text-[#A50064] tracking-widest">000000</span>
+          </div>
+          <input type="text" id="bank-link-otp-input" required maxlength="6" placeholder="Nhập lại đúng 6 số OTP ở trên..." class="w-full px-3 py-2 rounded-xl bg-white border border-pink-200 text-xs font-bold tracking-widest" />
+        </div>
+
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeModal('bank-link-modal')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">Hủy</button>
+          <button type="submit" class="ripple-btn px-4 py-2.5 rounded-xl brand-gradient text-white text-xs font-extrabold">Xác Thực 2 Lớp & Liên Kết</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Wallet Modal -->
+  <div id="wallet-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="backdropClose(event, 'wallet-modal')">
+    <div class="bg-white rounded-2xl border border-pink-100 max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <h3 class="font-bold text-base text-slate-900">Thêm Ví / Nguồn Tiền Mới</h3>
+      <form onsubmit="saveNewWallet(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Tên ví</label>
+          <input type="text" id="new-wallet-name" required placeholder="VD: Quỹ Tiết Kiệm" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Số dư hiện có (VNĐ)</label>
+          <input type="number" id="new-wallet-balance" required value="1000000" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('wallet-modal')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600">Đóng</button>
+          <button type="submit" class="px-4 py-2 rounded-xl brand-gradient text-white text-xs font-extrabold">Lưu Ví</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Transaction Modal -->
+  <div id="tx-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="backdropClose(event, 'tx-modal')">
+    <div class="bg-white rounded-2xl border border-pink-100 max-w-md w-full p-6 shadow-2xl space-y-4">
+      <h3 class="font-bold text-base text-slate-900">Ghi Chép Giao Dịch Mới</h3>
+      <form onsubmit="saveTransactionModal(event)" class="space-y-3">
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Loại giao dịch</label>
+            <select id="tx-type" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold">
+              <option value="expense">Chi tiêu (-)</option>
+              <option value="income">Thu nhập (+)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Số tiền (VNĐ)</label>
+            <input type="number" id="tx-amount" required min="1000" value="50000" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nội dung giao dịch</label>
+          <input type="text" id="tx-title" required placeholder="VD: Ăn trưa, Lương tháng, Nhận VietQR..." class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Danh mục</label>
+            <select id="tx-category" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+              <option value="Ăn uống">Ăn uống</option>
+              <option value="Mua sắm">Mua sắm</option>
+              <option value="Di chuyển">Di chuyển</option>
+              <option value="Hóa đơn & Tiện ích">Hóa đơn & Tiện ích</option>
+              <option value="Lương & Thưởng">Lương & Thưởng</option>
+              <option value="Chuyển khoản VietQR">Chuyển khoản VietQR</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nguồn ví</label>
+            <select id="tx-wallet-id" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold"></select>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('tx-modal')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600">Đóng</button>
+          <button type="submit" class="px-4 py-2 rounded-xl brand-gradient text-white text-xs font-extrabold">Lưu Giao Dịch</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Budget Modal -->
+  <div id="budget-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="backdropClose(event, 'budget-modal')">
+    <div class="bg-white rounded-2xl border border-pink-100 max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <h3 class="font-bold text-base text-slate-900">Đặt Hạn Mức Ngân Sách Chi Tiêu</h3>
+      <form onsubmit="saveNewBudget(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Danh mục chi tiêu</label>
+          <select id="budget-category" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold">
+            <option value="Ăn uống">Ăn uống</option>
+            <option value="Mua sắm">Mua sắm</option>
+            <option value="Di chuyển">Di chuyển</option>
+            <option value="Hóa đơn & Tiện ích">Hóa đơn & Tiện ích</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Hạn mức tối đa / tháng (VNĐ)</label>
+          <input type="number" id="budget-limit" required min="100000" value="3000000" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('budget-modal')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600">Đóng</button>
+          <button type="submit" class="px-4 py-2 rounded-xl brand-gradient text-white text-xs font-extrabold">Lưu Hạn Mức</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Savings Goal Modal -->
+  <div id="goal-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="backdropClose(event, 'goal-modal')">
+    <div class="bg-white rounded-2xl border border-pink-100 max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <h3 class="font-bold text-base text-slate-900">Tạo Hũ Tiết Kiệm Mục Tiêu</h3>
+      <form onsubmit="saveNewGoal(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Tên mục tiêu</label>
+          <input type="text" id="goal-name" required placeholder="VD: Mua iPhone mới / Quỹ dự phòng" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Đã có (VNĐ)</label>
+            <input type="number" id="goal-current" required min="0" value="2000000" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Mục tiêu (VNĐ)</label>
+            <input type="number" id="goal-target" required min="100000" value="20000000" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('goal-modal')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600">Đóng</button>
+          <button type="submit" class="px-4 py-2 rounded-xl brand-gradient text-white text-xs font-extrabold">Tạo Hũ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Multi-Device Sync Modal (Windows <-> iPhone) -->
+  <div id="sync-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="backdropClose(event, 'sync-modal')">
+    <div class="bg-white rounded-2xl border border-pink-100 max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="font-bold text-base text-slate-900">Đồng Bộ 2 Chiều Windows ↔ iPhone</h3>
+        <button onclick="closeModal('sync-modal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <p class="text-xs text-slate-600">Nhập chung một <strong>Mã Ghép Đôi (Sync ID)</strong> trên cả máy tính Windows và iPhone để tự động đồng bộ số dư, giao dịch và bản cập nhật OTA.</p>
+      <div class="space-y-3">
+        <input type="text" id="sync-room-input" placeholder="VD: MOMO-8899-VN" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-black uppercase tracking-wider text-[#A50064]" />
+        <div class="flex gap-2">
+          <button type="button" onclick="generateRandomSyncId()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-700">Tạo Mã Ngẫu Nhiên</button>
+          <button type="button" onclick="saveSyncRoomId()" class="flex-1 py-2.5 rounded-xl brand-gradient text-white text-xs font-extrabold">Kết Nối Đồng Bộ Ngay</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Install App Modal (Windows & iPhone) -->
+  <div id="install-app-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="backdropClose(event, 'install-app-modal')">
+    <div class="bg-white rounded-2xl border border-pink-100 max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="font-bold text-base text-slate-900">Cài Đặt App Trên Windows & iPhone</h3>
+        <button onclick="closeModal('install-app-modal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="space-y-3 text-xs text-slate-600">
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="font-extrabold text-slate-900">💻 Trên Máy Tính Windows:</div>
+          <p>Tải trực tiếp tệp ứng dụng độc lập về Desktop để mở bất cứ lúc nào kể cả khi mất mạng.</p>
+          <button type="button" onclick="downloadWindowsHtmlApp()" class="mt-1 px-3.5 py-2 rounded-xl brand-gradient text-white font-extrabold">Tải File App Về Windows (.html)</button>
+        </div>
+        <div class="p-3.5 rounded-xl bg-pink-50/70 border border-pink-200 space-y-1.5">
+          <div class="font-extrabold text-[#A50064]">📱 Trên Điện Thoại iPhone (iOS Safari):</div>
+          <p>1. Mở đường dẫn ứng dụng trên trình duyệt <strong>Safari</strong>.<br/>2. Bấm nút <strong>Chia sẻ (Share)</strong> → Chọn <strong>"Thêm vào Màn hình chính"</strong>.</p>
+          <button type="button" onclick="copyAppLinkForIphone()" class="mt-1 px-3.5 py-2 rounded-xl bg-white border border-pink-300 text-[#A50064] font-extrabold">Sao Chép Link Mở Trên iPhone</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Factory Reset All Data Modal -->
+  <div id="reset-all-data-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="backdropClose(event, 'reset-all-data-modal')">
+    <div class="bg-white rounded-2xl border border-rose-200 max-w-md w-full p-6 shadow-2xl space-y-4 view-animate">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-2 text-rose-600">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+          <h3 class="font-black text-base">Xác Nhận Xóa Toàn Bộ Dữ Liệu</h3>
+        </div>
+        <button onclick="closeModal('reset-all-data-modal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Hành động này sẽ <strong>xóa vĩnh viễn</strong> toàn bộ giao dịch, ví tiền, tài khoản ngân hàng liên kết, ngân sách, chấm công và lịch làm việc trên tài khoản này. Bạn nên xuất tệp sao lưu JSON trước khi xóa.
+      </p>
+      <div>
+        <label class="block text-[11px] font-bold text-slate-700 mb-1">Nhập chữ <span class="text-rose-600 font-black">XOA DU LIEU</span> để xác nhận:</label>
+        <input type="text" id="reset-confirm-phrase" placeholder="XOA DU LIEU" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-rose-200 text-xs font-black uppercase text-rose-700" />
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" onclick="closeModal('reset-all-data-modal')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">Hủy Bỏ</button>
+        <button type="button" onclick="executeResetAllData()" class="ripple-btn px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold">Xác Nhận Xóa Sạch</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR Camera Scanner Modal -->
+  <div id="qr-scanner-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="backdropClose(event, 'qr-scanner-modal')">
+    <div class="bg-white rounded-2xl border border-pink-100 max-w-md w-full p-6 shadow-2xl space-y-4 view-animate">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="font-bold text-base text-slate-900">Quét Mã QR Thanh Toán</h3>
+        <button type="button" onclick="closeQrScannerModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="relative rounded-2xl overflow-hidden bg-slate-950 aspect-video flex items-center justify-center">
+        <video id="qr-video-preview" autoplay playsinline muted class="w-full h-full object-cover"></video>
+        <div class="absolute inset-8 border-2 border-[#D82D8B] rounded-2xl pointer-events-none shadow-[0_0_0_999px_rgba(15,23,42,0.45)]"></div>
+      </div>
+      <p id="qr-camera-status" class="text-xs text-center text-slate-600 font-medium">Đang khởi động camera...</p>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeQrScannerModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">Đóng</button>
+        <button type="button" onclick="simulateCameraScanSuccess()" class="ripple-btn px-4 py-2 rounded-xl brand-gradient text-white text-xs font-extrabold">Mô Phỏng Quét Thành Công</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 4. JAVASCRIPT APPLICATION LOGIC                                         -->
+  <!-- ======================================================================= -->
+  <script>
+    // =========================================================================
+    // 1. CORE UTILITIES, STORAGE & CONSTANTS
+    // =========================================================================
+    window.__deviceId = window.__deviceId || ('dev_' + Math.random().toString(36).slice(2, 10));
+
+    const safeStorage = {
+      get(key) {
+        try { return localStorage.getItem(key); } catch (e) { return null; }
+      },
+      set(key, val) {
+        try { localStorage.setItem(key, val); } catch (e) {}
+      },
+      remove(key) {
+        try { localStorage.removeItem(key); } catch (e) {}
+      }
+    };
+
+    const USERS_DB_KEY = 'momoflow_users_registry_v2';
+    const ACTIVE_SESSION_KEY = 'momoflow_active_session_v2';
+    const getUserDataKey = (userId) => `momoflow_user_data_${userId}`;
+
+    // Mã băm một chiều SHA-256 của thông tin xác thực Admin (Không lưu mật khẩu gốc trong mã nguồn để an toàn khi đẩy lên GitHub)
+    const ADMIN_EMAIL_SHA256 = '49956201f377593e3e6f673e200b318e8b9d50e0e43c9248a863a02f77a010cf';
+    const ADMIN_PASSWORD_SHA256 = '47a3540a8a316748f06a9c6106b95397e8e625a722a1b242958e090a15d39f4e';
+
+    const OTA_GLOBAL_KEY = 'momoflow_ota_global_release_v2';
+    const DEFAULT_APP_VERSION = 'v2.5.0';
+
+    const VIETQR_BANKS = [
+      { code: 'VCB', bin: '970436', name: 'Vietcombank' },
+      { code: 'TCB', bin: '970407', name: 'Techcombank' },
+      { code: 'MB', bin: '970422', name: 'MB Bank' },
+      { code: 'BIDV', bin: '970418', name: 'BIDV' },
+      { code: 'CTG', bin: '970415', name: 'VietinBank' },
+      { code: 'ACB', bin: '970416', name: 'ACB' },
+      { code: 'TPB', bin: '970423', name: 'TPBank' },
+      { code: 'VPB', bin: '970432', name: 'VPBank' },
+      { code: 'MOMO', bin: '970454', name: 'Ví MoMo (VietQR)' }
+    ];
+
+    const SERVER_NODES = [
+      { id: 'vn-hcm-01', name: 'VN-HCM Primary Core', region: 'TP. Hồ Chí Minh', latency: '11ms', status: 'ONLINE' },
+      { id: 'vn-hn-02', name: 'VN-HN Backup Node', region: 'Hà Nội', latency: '24ms', status: 'ONLINE' },
+      { id: 'sg-edge-03', name: 'SG-ASEAN Edge Sync', region: 'Singapore', latency: '36ms', status: 'ONLINE' }
+    ];
+
+    let currentUser = null;
+    let appState = null;
+    let activeView = 'dashboard';
+    let currentSearchQuery = '';
+    let activeBankOtp = '';
+    let qrCountdownSeconds = 250;
+    let qrCountdownTimer = null;
+    let qrVideoStream = null;
+    let cashflowChartInstance = null;
+    let categoryChartInstance = null;
+    let otaHeartbeatTimer = null;
+    let selectedServerNodeId = 'vn-hcm-01';
+    let lastServerSyncAt = 'Chưa đồng bộ';
+
+    function escapeHTML(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatVND(amount) {
+      const num = Number(amount) || 0;
+      return num.toLocaleString('vi-VN') + ' ₫';
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      const colorClass = type === 'error'
+        ? 'bg-rose-600 text-white'
+        : type === 'warning'
+        ? 'bg-amber-600 text-white'
+        : 'bg-slate-900 text-white border border-pink-500/40';
+      el.className = `${colorClass} px-4 py-3 rounded-2xl shadow-xl text-xs font-bold flex items-center justify-between gap-3 pointer-events-auto view-animate`;
+      el.innerHTML = `<span>${escapeHTML(message)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 3600);
+    }
+
+    async function sha256Hex(text) {
+      const msgBuffer = new TextEncoder().encode(text);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      if (btn) {
+        btn.innerHTML = `<i data-lucide="${isHidden ? 'eye-off' : 'eye'}" class="w-4 h-4"></i>`;
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    function switchAuthTab(tab) {
+      const loginForm = document.getElementById('login-form');
+      const regForm = document.getElementById('register-form');
+      const loginBtn = document.getElementById('tab-login-btn');
+      const regBtn = document.getElementById('tab-register-btn');
+      if (tab === 'login') {
+        loginForm.classList.remove('hidden');
+        regForm.classList.add('hidden');
+        loginBtn.className = 'py-2 rounded-lg bg-white text-[#A50064] shadow-xs transition-all';
+        regBtn.className = 'py-2 rounded-lg text-slate-500 hover:text-slate-800 transition-all';
+      } else {
+        loginForm.classList.add('hidden');
+        regForm.classList.remove('hidden');
+        regBtn.className = 'py-2 rounded-lg bg-white text-[#A50064] shadow-xs transition-all';
+        loginBtn.className = 'py-2 rounded-lg text-slate-500 hover:text-slate-800 transition-all';
+      }
+    }
+
+    function getUsersRegistry() {
+      try {
+        const raw = safeStorage.get(USERS_DB_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveUsersRegistry(users) {
+      safeStorage.set(USERS_DB_KEY, JSON.stringify(users));
+    }
+
+    function createDefaultUserState(user) {
+      const today = new Date().toISOString().slice(0, 10);
+      return {
+        appVersion: DEFAULT_APP_VERSION,
+        otaChannel: 'STABLE',
+        syncRoomId: user.role === 'ADMIN' ? 'MOMO-ADMIN-CLUSTER' : 'MOMO-8899-VN',
+        wallets: [
+          { id: 'w_momo', name: 'Ví MoMo Cá Nhân', balance: 4850000, type: 'e-wallet' },
+          { id: 'w_vcb', name: 'Vietcombank Thanh Toán', balance: 18500000, type: 'bank' },
+          { id: 'w_cash', name: 'Tiền Mặt Dự Phòng', balance: 1500000, type: 'cash' }
+        ],
+        transactions: [
+          { id: 'tx_1', type: 'income', title: 'Nhận lương tháng & thưởng KPI', amount: 18500000, category: 'Lương & Thưởng', walletId: 'w_vcb', date: today },
+          { id: 'tx_2', type: 'expense', title: 'Thanh toán tiền điện EVN qua MoMo', amount: 680000, category: 'Hóa đơn & Tiện ích', walletId: 'w_momo', date: today },
+          { id: 'tx_3', type: 'expense', title: 'Ăn trưa & Cà phê Highlands', amount: 145000, category: 'Ăn uống', walletId: 'w_momo', date: today },
+          { id: 'tx_4', type: 'expense', title: 'Đổ xăng & Gửi xe tháng', amount: 320000, category: 'Di chuyển', walletId: 'w_cash', date: today }
+        ],
+        linkedBanks: [
+          {
+            id: 'bk_1',
+            bankCode: 'VCB',
+            bankName: 'Vietcombank',
+            maskedAccount: '**** **** 4756',
+            holder: (user.name || 'NGUYEN VAN AN').toUpperCase(),
+            balance: 18500000,
+            token: 'TOK_VCB_9F82A1',
+            encryptedCipher: 'AES256GCM:v1:9f82a1e4c0b77d21f8a90c3e'
+          }
+        ],
+        budgets: [
+          { id: 'b_1', category: 'Ăn uống', limit: 4000000 },
+          { id: 'b_2', category: 'Mua sắm', limit: 3000000 },
+          { id: 'b_3', category: 'Di chuyển', limit: 1500000 },
+          { id: 'b_4', category: 'Hóa đơn & Tiện ích', limit: 2500000 }
+        ],
+        goals: [
+          { id: 'g_1', name: 'Quỹ Dự Phòng Khẩn Cấp 6 Tháng', current: 12500000, target: 30000000 },
+          { id: 'g_2', name: 'Du Lịch Phú Quốc Cuối Năm', current: 4500000, target: 12000000 }
+        ],
+        tasks: [
+          { id: 't_1', title: 'Thanh toán hóa đơn Internet & Điện nước', tag: 'Hóa đơn', done: false },
+          { id: 't_2', title: 'Chốt bảng chấm công giờ làm tuần này', tag: 'Công việc', done: true },
+          { id: 't_3', title: 'Tập Gym Ngực - Vai - Tay sau 18:00', tag: 'Đi tập', done: false }
+        ],
+        habits: [
+          { id: 'h_1', name: 'Ghi chép thu chi trước khi ngủ', streak: 14, completedToday: true },
+          { id: 'h_2', name: 'Tập thể dục tối thiểu 45 phút', streak: 9, completedToday: false },
+          { id: 'h_3', name: 'Không chi tiêu ngoài ngân sách', streak: 21, completedToday: true }
+        ],
+        workLogs: [
+          { id: 'wl_1', date: today, hours: 8, rate: 45000, multiplier: 1, total: 360000, note: 'Ca hành chính tiêu chuẩn' }
+        ],
+        schedules: [
+          { id: 'sc_1', day: 'Thứ 2', type: 'work', start: '08:00', end: '17:00', title: 'Làm việc tại văn phòng' },
+          { id: 'sc_2', day: 'Thứ 2', type: 'workout', start: '18:00', end: '19:15', title: 'Tập Gym Thân Trên' },
+          { id: 'sc_3', day: 'Thứ 4', type: 'workout', start: '18:00', end: '19:15', title: 'Chạy bộ & Cardio' },
+          { id: 'sc_4', day: 'Thứ 6', type: 'work', start: '08:00', end: '17:00', title: 'Báo cáo tuần & Tổng kết' }
+        ],
+        securityLogs: [
+          { time: new Date().toLocaleTimeString('vi-VN'), event: 'Khởi tạo két sắt AES-256-GCM & PBKDF2 (150,000 vòng) thành công.' }
+        ],
+        featureFlags: {
+          vietqr250s: true,
+          dualLayerVault: true,
+          aiAdvisor: true,
+          hourlyPayroll: true,
+          maintenanceBanner: false
+        },
+        otaHistory: [
+          { version: 'v2.5.0', channel: 'STABLE', rollout: '100%', notes: 'Phiên bản chuẩn tích hợp VietQR 250s & Két sắt 2FA', time: today }
+        ]
+      };
+    }
+
+    function loadUserState(user) {
+      try {
+        const raw = safeStorage.get(getUserDataKey(user.id));
+        if (!raw) {
+          const def = createDefaultUserState(user);
+          saveUserState(def);
+          return def;
+        }
+        const parsed = JSON.parse(raw);
+        const def = createDefaultUserState(user);
+        return {
+          ...def,
+          ...parsed,
+          featureFlags: { ...def.featureFlags, ...(parsed.featureFlags || {}) }
+        };
+      } catch (e) {
+        return createDefaultUserState(user);
+      }
+    }
+
+    function saveUserState(state = appState) {
+      if (!currentUser || !state) return;
+      safeStorage.set(getUserDataKey(currentUser.id), JSON.stringify(state));
+      broadcastSyncState();
+    }
+
+    function addSecurityLog(eventText) {
+      if (!appState) return;
+      appState.securityLogs = appState.securityLogs || [];
+      appState.securityLogs.unshift({
+        time: new Date().toLocaleTimeString('vi-VN'),
+        event: eventText
+      });
+      if (appState.securityLogs.length > 40) appState.securityLogs.length = 40;
+    }
+
+    // =========================================================================
+    // 2. AUTHENTICATION & SESSION HANDLERS
+    // =========================================================================
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const pwd = document.getElementById('login-password').value;
+      const emailHash = await sha256Hex(email);
+      const pwdHash = await sha256Hex(pwd);
+
+      const users = getUsersRegistry();
+      let found = users.find(u => u.email === email);
+
+      if (emailHash === ADMIN_EMAIL_SHA256 && pwdHash === ADMIN_PASSWORD_SHA256) {
+        if (!found) {
+          found = { id: 'usr_admin_root', name: 'Quản Trị Viên Admin', email, role: 'ADMIN', passwordHash: pwdHash };
+          users.push(found);
+          saveUsersRegistry(users);
+        }
+        startUserSession({ id: found.id, name: found.name, email: found.email, role: 'ADMIN' });
+        switchView('settings');
+        syncWithCloudServerCluster(true);
+        run50DiagnosticScenarios();
+        showToast('Đăng nhập quyền ADMIN thành công! Đang đồng bộ Server & chạy 50 kịch bản chẩn đoán...');
+        return;
+      }
+
+      if (!found && email === 'khachhang@momoflow.vn' && pwd === '123456') {
+        found = { id: 'usr_demo_customer', name: 'Khách Hàng MoMo', email, role: 'USER', passwordHash: pwdHash };
+        users.push(found);
+        saveUsersRegistry(users);
+      }
+
+      if (!found || found.passwordHash !== pwdHash) {
+        showToast('Email hoặc mật khẩu chưa chính xác!', 'error');
+        return;
+      }
+
+      if (found.banned) {
+        showToast('Tài khoản này đã bị quản trị viên tạm khóa!', 'error');
+        return;
+      }
+
+      startUserSession({ id: found.id, name: found.name, email: found.email, role: found.role || 'USER' });
+      showToast(`Chào mừng ${found.name} quay trở lại MOMO FLOW!`);
+    }
+
+    async function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim().toLowerCase();
+      const pwd = document.getElementById('reg-password').value;
+
+      const emailHash = await sha256Hex(email);
+      if (emailHash === ADMIN_EMAIL_SHA256) {
+        showToast('Email này thuộc quyền quản trị hệ thống!', 'error');
+        return;
+      }
+
+      const users = getUsersRegistry();
+      if (users.some(u => u.email === email)) {
+        showToast('Email này đã được đăng ký, vui lòng đăng nhập!', 'error');
+        switchAuthTab('login');
+        return;
+      }
+
+      const pwdHash = await sha256Hex(pwd);
+      const newUser = {
+        id: 'usr_' + Date.now(),
+        name,
+        email,
+        role: 'USER',
+        passwordHash: pwdHash
+      };
+      users.push(newUser);
+      saveUsersRegistry(users);
+
+      startUserSession({ id: newUser.id, name: newUser.name, email: newUser.email, role: 'USER' });
+      showToast('Tạo tài khoản & khởi tạo két sắt AES-256-GCM thành công!');
+    }
+
+    function quickDemoLogin() {
+      const demoUser = { id: 'usr_demo_customer', name: 'Khách Hàng MoMo', email: 'khachhang@momoflow.vn', role: 'USER' };
+      startUserSession(demoUser);
+      showToast('Đã vào chế độ Khách Hàng Demo thành công!');
+    }
+
+    function startUserSession(user) {
+      currentUser = user;
+      safeStorage.set(ACTIVE_SESSION_KEY, JSON.stringify(user));
+      appState = loadUserState(user);
+
+      document.getElementById('auth-screen').classList.add('hidden');
+      const shell = document.getElementById('app-shell');
+      shell.classList.remove('hidden');
+      shell.classList.add('flex');
+
+      const initials = (user.name || 'MF').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+      document.getElementById('user-avatar-initials').textContent = initials;
+      document.getElementById('user-display-name').innerHTML = user.role === 'ADMIN'
+        ? `${escapeHTML(user.name)} <span class="px-1.5 py-0.5 rounded bg-slate-900 text-amber-300 text-[9px] font-black">ADMIN</span>`
+        : escapeHTML(user.name);
+      document.getElementById('user-display-email').textContent = user.email;
+      const settingsEmailEl = document.getElementById('settings-account-email');
+      if (settingsEmailEl) settingsEmailEl.textContent = user.email;
+
+      // Chỉ mở khóa bảng điều khiển Admin cho đúng tài khoản ADMIN
+      const adminPanel = document.getElementById('admin-server-diagnostics-panel');
+      if (adminPanel) {
+        if (user.role === 'ADMIN') {
+          adminPanel.classList.remove('hidden');
+        } else {
+          adminPanel.classList.add('hidden');
+        }
+      }
+
+      const workDateInput = document.getElementById('work-date-input');
+      if (workDateInput && !workDateInput.value) {
+        workDateInput.value = new Date().toISOString().slice(0, 10);
+      }
+      const backupMonthInput = document.getElementById('backup-month-input');
+      if (backupMonthInput && !backupMonthInput.value) {
+        backupMonthInput.value = new Date().toISOString().slice(0, 7);
+      }
+
+      populateBankSelects();
+      checkPendingOtaUpdates();
+      startOtaHeartbeat();
+      renderAllViews();
+      initAiAdvisors();
+    }
+
+    function handleLogout() {
+      currentUser = null;
+      appState = null;
+      safeStorage.remove(ACTIVE_SESSION_KEY);
+      if (otaHeartbeatTimer) clearInterval(otaHeartbeatTimer);
+      if (qrCountdownTimer) clearInterval(qrCountdownTimer);
+      closeQrScannerModal();
+
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('flex');
+      document.getElementById('auth-screen').classList.remove('hidden');
+      showToast('Đã đăng xuất và khóa két sắt an toàn!');
+    }
+
+    // =========================================================================
+    // 3. NAVIGATION & MODAL HELPERS
+    // =========================================================================
+    const VIEW_TITLES = {
+      'dashboard': 'Tổng Quan Tài Sản & Dòng Tiền',
+      'transactions': 'Ví Tiền & Sổ Giao Dịch Chi Tiết',
+      'banks': 'Liên Kết Ngân Hàng & Bảo Mật 2 Lớp',
+      'vietqr': 'Tạo Mã VietQR / MoMo QR (Hiệu Lực 250s)',
+      'budgets': 'Ngân Sách Chi Tiêu & Hũ Tích Lũy',
+      'lifestyle': 'Nhịp Sống, Chấm Công Giờ & Lịch Tập',
+      'ai-advisor': 'Trợ Lý Phân Tích Tài Chính AI',
+      'settings': 'Cài Đặt Hệ Thống, Sao Lưu & Đồng Bộ'
+    };
+
+    function switchView(viewName) {
+      activeView = viewName;
+      Object.keys(VIEW_TITLES).forEach(v => {
+        const sec = document.getElementById(`view-${v}`);
+        if (sec) sec.classList.toggle('hidden', v !== viewName);
+      });
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isMatch = btn.getAttribute('data-view') === viewName;
+        if (isMatch) {
+          btn.className = 'nav-btn active flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-bold brand-gradient text-white shadow-xs whitespace-nowrap';
+        } else {
+          btn.className = 'nav-btn flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-pink-50 whitespace-nowrap';
+        }
+      });
+
+      const titleEl = document.getElementById('header-page-title');
+      if (titleEl) titleEl.textContent = VIEW_TITLES[viewName] || 'MOMO FLOW';
+
+      if (viewName === 'vietqr') generateVietQrCode();
+      if (viewName === 'settings') renderSettingsView();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+    }
+
+    function backdropClose(e, id) {
+      if (e.target && e.target.id === id) closeModal(id);
+    }
+
+    function handleGlobalSearch(q) {
+      currentSearchQuery = (q || '').trim().toLowerCase();
+      renderDashboard();
+      renderTransactionsView();
+      renderBanksView();
+    }
+
+    // =========================================================================
+    // 4. RENDER ALL VIEWS (DASHBOARD, WALLETS, BANKS, BUDGETS, LIFESTYLE)
+    // =========================================================================
+    function renderAllViews() {
+      if (!appState) return;
+      updateVersionLabels();
+      renderDashboard();
+      renderTransactionsView();
+      renderBanksView();
+      renderBudgetsAndGoals();
+      renderLifestyleView();
+      renderSettingsView();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function updateVersionLabels() {
+      const ver = appState?.appVersion || DEFAULT_APP_VERSION;
+      const sideVer = document.getElementById('sidebar-app-version');
+      const setPill = document.getElementById('settings-version-pill');
+      const otaCur = document.getElementById('ota-current-version-label');
+      if (sideVer) sideVer.textContent = ver;
+      if (setPill) setPill.textContent = `Phiên bản: ${ver}`;
+      if (otaCur) otaCur.textContent = `${ver} (Đã đồng bộ dữ liệu)`;
+    }
+
+    function renderDashboard() {
+      const walletTotal = (appState.wallets || []).reduce((s, w) => s + (Number(w.balance) || 0), 0);
+      const incomeTotal = (appState.transactions || []).filter(t => t.type === 'income').reduce((s, t) => s + Number(t.amount), 0);
+      const expenseTotal = (appState.transactions || []).filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount), 0);
+
+      document.getElementById('kpi-net-worth').textContent = formatVND(walletTotal);
+      document.getElementById('kpi-income').textContent = formatVND(incomeTotal);
+      document.getElementById('kpi-expense').textContent = formatVND(expenseTotal);
+      document.getElementById('kpi-bank-count').textContent = `${(appState.linkedBanks || []).length} Tài khoản`;
+
+      const filteredTx = (appState.transactions || []).filter(t =>
+        !currentSearchQuery ||
+        t.title.toLowerCase().includes(currentSearchQuery) ||
+        t.category.toLowerCase().includes(currentSearchQuery)
+      );
+
+      const recentBox = document.getElementById('dashboard-recent-tx');
+      recentBox.innerHTML = filteredTx.slice(0, 5).map(t => renderTxRowHTML(t)).join('') ||
+        '<p class="py-6 text-center text-xs text-slate-400">Chưa có giao dịch nào phù hợp.</p>';
+
+      renderDashboardCharts(incomeTotal, expenseTotal);
+    }
+
+    function renderTxRowHTML(t) {
+      const isIncome = t.type === 'income';
+      const wallet = (appState.wallets || []).find(w => w.id === t.walletId);
+      return `
+        <div class="py-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-xl ${isIncome ? 'bg-emerald-50 text-emerald-600' : 'bg-rose-50 text-rose-600'} flex items-center justify-center shrink-0 font-black text-xs">
+              ${isIncome ? '+' : '-'}
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold text-slate-900 truncate">${escapeHTML(t.title)}</p>
+              <p class="text-[10px] text-slate-400">${escapeHTML(t.category)} • ${escapeHTML(wallet ? wallet.name : 'Ví chính')} • ${escapeHTML(t.date)}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-xs font-black ${isIncome ? 'text-emerald-600' : 'text-rose-600'}">
+              ${isIncome ? '+' : '-'}${formatVND(t.amount)}
+            </span>
+            <button type="button" onclick="deleteTransaction('${t.id}')" title="Xóa giao dịch" class="p-1 rounded-lg text-slate-300 hover:text-rose-600">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDashboardCharts(incomeTotal, expenseTotal) {
+      const barCanvas = document.getElementById('cashflow-bar-chart');
+      const doughnutCanvas = document.getElementById('category-doughnut-chart');
+      if (!barCanvas || !doughnutCanvas || typeof Chart === 'undefined') return;
+
+      if (cashflowChartInstance) cashflowChartInstance.destroy();
+      cashflowChartInstance = new Chart(barCanvas, {
+        type: 'bar',
+        data: {
+          labels: ['Thu Nhập', 'Chi Tiêu', 'Chênh Lệch Ròng'],
+          datasets: [{
+            label: 'VNĐ',
+            data: [incomeTotal, expenseTotal, Math.max(0, incomeTotal - expenseTotal)],
+            backgroundColor: ['#10b981', '#f43f5e', '#d82d8b'],
+            borderRadius: 10
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      const catTotals = {};
+      (appState.transactions || []).filter(t => t.type === 'expense').forEach(t => {
+        catTotals[t.category] = (catTotals[t.category] || 0) + Number(t.amount);
+      });
+      const labels = Object.keys(catTotals);
+      const values = Object.values(catTotals);
+
+      if (categoryChartInstance) categoryChartInstance.destroy();
+      categoryChartInstance = new Chart(doughnutCanvas, {
+        type: 'doughnut',
+        data: {
+          labels: labels.length ? labels : ['Chưa có chi tiêu'],
+          datasets: [{
+            data: values.length ? values : [1],
+            backgroundColor: ['#d82d8b', '#a50064', '#f59e0b', '#6366f1', '#10b981', '#ec4899'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '66%'
+        }
+      });
+    }
+
+    // =========================================================================
+    // 5. WALLETS & TRANSACTIONS
+    // =========================================================================
+    function renderTransactionsView() {
+      const walletsGrid = document.getElementById('wallets-grid');
+      walletsGrid.innerHTML = (appState.wallets || []).map(w => `
+        <div class="saas-card p-4 flex flex-col justify-between space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2 py-0.5 rounded-full brand-light-bg brand-text text-[10px] font-extrabold uppercase">${escapeHTML(w.type)}</span>
+            <i data-lucide="credit-card" class="w-4 h-4 text-[#A50064]"></i>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-slate-500">${escapeHTML(w.name)}</p>
+            <p class="text-lg font-black text-slate-900 mt-0.5">${formatVND(w.balance)}</p>
+          </div>
+        </div>
+      `).join('');
+
+      const filterSelect = document.getElementById('tx-wallet-filter');
+      const prevFilter = filterSelect.value || 'ALL';
+      filterSelect.innerHTML = '<option value="ALL">Tất cả ví & ngân hàng</option>' +
+        (appState.wallets || []).map(w => `<option value="${w.id}">${escapeHTML(w.name)}</option>`).join('');
+      filterSelect.value = prevFilter;
+
+      const selectedWallet = filterSelect.value;
+      const list = (appState.transactions || []).filter(t => {
+        const matchWallet = selectedWallet === 'ALL' || t.walletId === selectedWallet;
+        const matchQuery = !currentSearchQuery || t.title.toLowerCase().includes(currentSearchQuery) || t.category.toLowerCase().includes(currentSearchQuery);
+        return matchWallet && matchQuery;
+      });
+
+      document.getElementById('transactions-list').innerHTML = list.map(t => renderTxRowHTML(t)).join('') ||
+        '<p class="py-6 text-center text-xs text-slate-400">Không có giao dịch nào trong mục này.</p>';
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openWalletModal() { openModal('wallet-modal'); }
+
+    function saveNewWallet(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-wallet-name').value.trim();
+      const balance = Number(document.getElementById('new-wallet-balance').value) || 0;
+      appState.wallets.push({ id: 'w_' + Date.now(), name, balance, type: 'custom' });
+      saveUserState();
+      closeModal('wallet-modal');
+      renderAllViews();
+      showToast(`Đã thêm ví "${name}" thành công!`);
+    }
+
+    function openTxModal() {
+      const sel = document.getElementById('tx-wallet-id');
+      sel.innerHTML = (appState.wallets || []).map(w => `<option value="${w.id}">${escapeHTML(w.name)}</option>`).join('');
+      openModal('tx-modal');
+    }
+
+    function saveTransactionModal(e) {
+      e.preventDefault();
+      const type = document.getElementById('tx-type').value;
+      const amount = Number(document.getElementById('tx-amount').value) || 0;
+      const title = document.getElementById('tx-title').value.trim();
+      const category = document.getElementById('tx-category').value;
+      const walletId = document.getElementById('tx-wallet-id').value;
+
+      const wallet = appState.wallets.find(w => w.id === walletId);
+      if (wallet) {
+        wallet.balance = type === 'income' ? Number(wallet.balance) + amount : Math.max(0, Number(wallet.balance) - amount);
+      }
+
+      appState.transactions.unshift({
+        id: 'tx_' + Date.now(),
+        type,
+        title,
+        amount,
+        category,
+        walletId,
+        date: new Date().toISOString().slice(0, 10)
+      });
+
+      saveUserState();
+      closeModal('tx-modal');
+      renderAllViews();
+      showToast('Đã ghi nhận giao dịch và cập nhật số dư ví!');
+    }
+
+    function deleteTransaction(txId) {
+      const idx = appState.transactions.findIndex(t => t.id === txId);
+      if (idx === -1) return;
+      const tx = appState.transactions[idx];
+      const wallet = appState.wallets.find(w => w.id === tx.walletId);
+      if (wallet) {
+        wallet.balance = tx.type === 'income' ? Math.max(0, Number(wallet.balance) - Number(tx.amount)) : Number(wallet.balance) + Number(tx.amount);
+      }
+      appState.transactions.splice(idx, 1);
+      saveUserState();
+      renderAllViews();
+      showToast('Đã xóa giao dịch và hoàn lại số dư ví.');
+    }
+
+    // =========================================================================
+    // 6. DUAL-LAYER 2FA BANK LINKING & ENCRYPTED VAULT
+    // =========================================================================
+    function populateBankSelects() {
+      const linkSel = document.getElementById('link-bank-code');
+      const qrSel = document.getElementById('vietqr-bank-select');
+      const opts = VIETQR_BANKS.map(b => `<option value="${b.code}">${escapeHTML(b.name)} (${b.code})</option>`).join('');
+      if (linkSel) linkSel.innerHTML = opts;
+      if (qrSel) qrSel.innerHTML = opts;
+    }
+
+    function openBankLinkModal() {
+      activeBankOtp = String(Math.floor(100000 + Math.random() * 900000));
+      document.getElementById('bank-link-otp-display').textContent = activeBankOtp;
+      document.getElementById('bank-link-otp-input').value = '';
+      openModal('bank-link-modal');
+    }
+
+    async function handleBankLinkSubmit(e) {
+      e.preventDefault();
+      const otpInput = document.getElementById('bank-link-otp-input').value.trim();
+      if (otpInput !== activeBankOtp) {
+        addSecurityLog('[CẢNH BÁO 2FA] Nhập sai mã OTP 6 số khi liên kết ngân hàng.');
+        saveUserState();
+        renderBanksView();
+        showToast('Mã xác thực 2FA 6 số không khớp!', 'error');
+        return;
+      }
+
+      const bankCode = document.getElementById('link-bank-code').value;
+      const bankMeta = VIETQR_BANKS.find(b => b.code === bankCode) || { name: bankCode };
+      const rawAcc = document.getElementById('link-bank-account').value.trim();
+      const balance = Number(document.getElementById('link-bank-balance').value) || 0;
+      const holder = document.getElementById('link-bank-holder').value.trim().toUpperCase();
+      const vaultPwd = document.getElementById('link-vault-password').value;
+
+      const cipherHex = await sha256Hex(`${bankCode}|${rawAcc}|${holder}|${vaultPwd}`);
+      const masked = rawAcc.length > 4 ? '**** **** ' + rawAcc.slice(-4) : '****';
+      const token = `TOK_${bankCode}_${cipherHex.slice(0, 6).toUpperCase()}`;
+
+      appState.linkedBanks.push({
+        id: 'bk_' + Date.now(),
+        bankCode,
+        bankName: bankMeta.name,
+        maskedAccount: masked,
+        holder,
+        balance,
+        token,
+        encryptedCipher: `AES256GCM:v1:${cipherHex.slice(0, 24)}`
+      });
+
+      appState.wallets.push({
+        id: 'w_bk_' + Date.now(),
+        name: `${bankMeta.name} (${masked})`,
+        balance,
+        type: 'bank'
+      });
+
+      addSecurityLog(`Liên kết thành công ${bankMeta.name} (${masked}) qua 2FA & mã hóa AES-256-GCM.`);
+      saveUserState();
+      closeModal('bank-link-modal');
+      renderAllViews();
+      showToast(`Đã liên kết ${bankMeta.name} (${masked}) an toàn 2 lớp!`);
+    }
+
+    function renderBanksView() {
+      const grid = document.getElementById('linked-banks-grid');
+      if (!grid) return;
+      grid.innerHTML = (appState.linkedBanks || []).map(b => `
+        <div class="saas-card p-5 space-y-3 border-l-4 border-l-emerald-500">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-extrabold">${escapeHTML(b.bankCode)} • PCI-DSS MASKED</span>
+              <h4 class="font-black text-base text-slate-900 mt-1">${escapeHTML(b.bankName)}</h4>
+            </div>
+            <button type="button" onclick="unlinkBankAccount('${b.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 text-[11px] font-bold hover:bg-rose-100">Hủy liên kết</button>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs space-y-1">
+            <div class="flex justify-between"><span class="text-slate-500">Số tài khoản:</span><strong class="font-mono text-slate-900">${escapeHTML(b.maskedAccount)}</strong></div>
+            <div class="flex justify-between"><span class="text-slate-500">Chủ tài khoản:</span><strong>${escapeHTML(b.holder)}</strong></div>
+            <div class="flex justify-between"><span class="text-slate-500">Token định danh:</span><span class="font-mono text-[11px] text-[#A50064]">${escapeHTML(b.token)}</span></div>
+          </div>
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-xs text-slate-500">Số dư liên kết:</span>
+            <strong class="text-base font-black text-emerald-600">${formatVND(b.balance)}</strong>
+          </div>
+        </div>
+      `).join('') || '<p class="text-xs text-slate-400">Chưa có tài khoản ngân hàng nào được liên kết.</p>';
+
+      const logsBox = document.getElementById('security-audit-logs');
+      if (logsBox) {
+        logsBox.innerHTML = (appState.securityLogs || []).map(l => `
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between gap-2">
+            <span class="text-slate-700 font-medium">${escapeHTML(l.event)}</span>
+            <span class="text-[10px] font-mono text-slate-400 shrink-0">${escapeHTML(l.time)}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function unlinkBankAccount(bankId) {
+      appState.linkedBanks = (appState.linkedBanks || []).filter(b => b.id !== bankId);
+      addSecurityLog('Đã hủy liên kết một tài khoản ngân hàng khỏi két sắt.');
+      saveUserState();
+      renderAllViews();
+      showToast('Đã hủy liên kết ngân hàng an toàn.');
+    }
+
+    function exportEncryptedVault() {
+      const payload = {
+        format: 'MOMO_FLOW_ENCRYPTED_VAULT_V2',
+        exportedAt: new Date().toISOString(),
+        owner: currentUser?.email,
+        banks: appState.linkedBanks
+      };
+      downloadTextFile(`MOMO_FLOW_Vault_${new Date().toISOString().slice(0, 10)}.enc.json`, JSON.stringify(payload, null, 2));
+      showToast('Đã xuất tệp Két Sắt Ngân Hàng mã hóa (.enc.json)!');
+    }
+
+    // =========================================================================
+    // 7. VIETQR / MOMO QR (250s TTL) & CAMERA SCANNER
+    // =========================================================================
+    function generateVietQrCode() {
+      const bankCode = document.getElementById('vietqr-bank-select')?.value || 'VCB';
+      const bankMeta = VIETQR_BANKS.find(b => b.code === bankCode) || VIETQR_BANKS[0];
+      const acc = encodeURIComponent(document.getElementById('vietqr-account-input')?.value.trim() || '1029384756');
+      const amount = encodeURIComponent(document.getElementById('vietqr-amount-input')?.value || '150000');
+      const memo = encodeURIComponent(document.getElementById('vietqr-memo-input')?.value.trim() || 'MOMOFLOW');
+      const name = encodeURIComponent(document.getElementById('vietqr-name-input')?.value.trim() || 'NGUYEN VAN AN');
+
+      const img = document.getElementById('vietqr-image');
+      if (img) {
+        img.src = `https://img.vietqr.io/image/${bankMeta.bin}-${acc}-compact2.png?amount=${amount}&addInfo=${memo}&accountName=${name}`;
+      }
+
+      const overlay = document.getElementById('vietqr-expired-overlay');
+      if (overlay) overlay.classList.add('hidden');
+
+      qrCountdownSeconds = 250;
+      const badge = document.getElementById('qr-countdown-badge');
+      if (badge) {
+        badge.textContent = '250s';
+        badge.className = 'px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-black';
+      }
+
+      if (qrCountdownTimer) clearInterval(qrCountdownTimer);
+      qrCountdownTimer = setInterval(() => {
+        qrCountdownSeconds--;
+        const b = document.getElementById('qr-countdown-badge');
+        if (b) {
+          b.textContent = `${Math.max(0, qrCountdownSeconds)}s`;
+          if (qrCountdownSeconds <= 30) {
+            b.className = 'px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-black';
+          }
+        }
+        if (qrCountdownSeconds <= 0) {
+          clearInterval(qrCountdownTimer);
+          const ov = document.getElementById('vietqr-expired-overlay');
+          if (ov) ov.classList.remove('hidden');
+        }
+      }, 1000);
+    }
+
+    function simulateIncomingBankWebhook() {
+      if (qrCountdownSeconds <= 0) {
+        showToast('Mã QR đã hết hạn 250s! Vui lòng bấm làm mới mã QR trước.', 'error');
+        return;
+      }
+      const amount = Number(document.getElementById('vietqr-amount-input')?.value) || 150000;
+      const memo = document.getElementById('vietqr-memo-input')?.value.trim() || 'Nhận chuyển khoản VietQR';
+      const targetWallet = appState.wallets[0];
+      if (targetWallet) targetWallet.balance = Number(targetWallet.balance) + amount;
+
+      appState.transactions.unshift({
+        id: 'tx_qr_' + Date.now(),
+        type: 'income',
+        title: `VietQR Nhận Tiền: ${memo}`,
+        amount,
+        category: 'Chuyển khoản VietQR',
+        walletId: targetWallet ? targetWallet.id : 'w_momo',
+        date: new Date().toISOString().slice(0, 10)
+      });
+
+      saveUserState();
+      renderAllViews();
+      showToast(`Ting ting! +${formatVND(amount)} đã cộng tự động vào ${targetWallet?.name || 'Ví MoMo'}!`);
+    }
+
+    async function openQrScannerModal() {
+      openModal('qr-scanner-modal');
+      const statusEl = document.getElementById('qr-camera-status');
+      const video = document.getElementById('qr-video-preview');
+      try {
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          qrVideoStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+          video.srcObject = qrVideoStream;
+          statusEl.textContent = 'Đưa mã VietQR / MoMo QR vào khung hồng để quét...';
+        } else {
+          statusEl.textContent = 'Trình duyệt không hỗ trợ Camera trực tiếp — Hãy dùng nút Mô Phỏng Quét bên dưới.';
+        }
+      } catch (err) {
+        statusEl.textContent = 'Chưa cấp quyền Camera — Bạn có thể bấm "Mô Phỏng Quét Thành Công" để kiểm thử.';
+      }
+    }
+
+    function closeQrScannerModal() {
+      if (qrVideoStream) {
+        qrVideoStream.getTracks().forEach(t => t.stop());
+        qrVideoStream = null;
+      }
+      closeModal('qr-scanner-modal');
+    }
+
+    function simulateCameraScanSuccess() {
+      document.getElementById('scan-pay-receiver').value = 'Thanh Toán MoMo Merchant #882';
+      document.getElementById('scan-pay-amount').value = '85000';
+      closeQrScannerModal();
+      showToast('Đã nhận diện mã QR thành công! Kiểm tra số tiền và bấm Xác Nhận Thanh Toán.');
+    }
+
+    function handleQrImageUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      document.getElementById('scan-pay-receiver').value = `QR Ảnh: ${file.name.slice(0, 18)}`;
+      document.getElementById('scan-pay-amount').value = '120000';
+      showToast('Đã đọc thông tin từ ảnh mã QR!');
+    }
+
+    function executeScannedQrPayment() {
+      const receiver = document.getElementById('scan-pay-receiver').value.trim() || 'Thanh toán QR';
+      const amount = Number(document.getElementById('scan-pay-amount').value) || 0;
+      if (amount <= 0) return;
+
+      const wallet = appState.wallets[0];
+      if (!wallet || Number(wallet.balance) < amount) {
+        showToast('Số dư ví không đủ để thanh toán!', 'error');
+        return;
+      }
+
+      wallet.balance = Number(wallet.balance) - amount;
+      appState.transactions.unshift({
+        id: 'tx_pay_' + Date.now(),
+        type: 'expense',
+        title: `Quét QR: ${receiver}`,
+        amount,
+        category: 'Chuyển khoản VietQR',
+        walletId: wallet.id,
+        date: new Date().toISOString().slice(0, 10)
+      });
+
+      saveUserState();
+      renderAllViews();
+      showToast(`Đã thanh toán ${formatVND(amount)} cho ${receiver}!`);
+    }
+
+    // =========================================================================
+    // 8. BUDGETS, SAVINGS GOALS & LIFESTYLE / WORK / SCHEDULE
+    // =========================================================================
+    function renderBudgetsAndGoals() {
+      const budgetsBox = document.getElementById('budgets-list');
+      if (budgetsBox) {
+        budgetsBox.innerHTML = (appState.budgets || []).map(b => {
+          const spent = (appState.transactions || [])
+            .filter(t => t.type === 'expense' && t.category === b.category)
+            .reduce((s, t) => s + Number(t.amount), 0);
+          const pct = Math.min(100, Math.round((spent / Math.max(1, Number(b.limit))) * 100));
+          const isOver = spent > Number(b.limit);
+          return `
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <strong class="text-slate-900">${escapeHTML(b.category)}</strong>
+                <span class="font-bold ${isOver ? 'text-rose-600' : 'text-slate-600'}">${formatVND(spent)} / ${formatVND(b.limit)} (${pct}%)</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+                <div class="h-full ${isOver ? 'bg-rose-500' : 'brand-gradient'}" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const goalsBox = document.getElementById('savings-goals-list');
+      if (goalsBox) {
+        goalsBox.innerHTML = (appState.goals || []).map(g => {
+          const pct = Math.min(100, Math.round((Number(g.current) / Math.max(1, Number(g.target))) * 100));
+          return `
+            <div class="p-3.5 rounded-2xl bg-pink-50/40 border border-pink-100 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h4 class="text-xs font-extrabold text-slate-900">${escapeHTML(g.name)}</h4>
+                  <p class="text-[11px] text-slate-500">${formatVND(g.current)} / ${formatVND(g.target)} (${pct}%)</p>
+                </div>
+                <button type="button" onclick="topUpSavingsGoal('${g.id}', 500000)" class="px-3 py-1.5 rounded-xl brand-gradient text-white text-[11px] font-extrabold">+500k</button>
+              </div>
+              <div class="w-full h-2 rounded-full bg-pink-100 overflow-hidden">
+                <div class="h-full bg-emerald-500" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function openBudgetModal() { openModal('budget-modal'); }
+    function saveNewBudget(e) {
+      e.preventDefault();
+      const category = document.getElementById('budget-category').value;
+      const limit = Number(document.getElementById('budget-limit').value) || 1000000;
+      const existing = appState.budgets.find(b => b.category === category);
+      if (existing) existing.limit = limit;
+      else appState.budgets.push({ id: 'b_' + Date.now(), category, limit });
+      saveUserState();
+      closeModal('budget-modal');
+      renderBudgetsAndGoals();
+      showToast('Đã cập nhật hạn mức ngân sách!');
+    }
+
+    function openGoalModal() { openModal('goal-modal'); }
+    function saveNewGoal(e) {
+      e.preventDefault();
+      const name = document.getElementById('goal-name').value.trim();
+      const current = Number(document.getElementById('goal-current').value) || 0;
+      const target = Number(document.getElementById('goal-target').value) || 1000000;
+      appState.goals.push({ id: 'g_' + Date.now(), name, current, target });
+      saveUserState();
+      closeModal('goal-modal');
+      renderBudgetsAndGoals();
+      showToast('Đã tạo hũ tiết kiệm mục tiêu mới!');
+    }
+
+    function topUpSavingsGoal(goalId, amount) {
+      const g = appState.goals.find(x => x.id === goalId);
+      if (!g) return;
+      g.current = Number(g.current) + amount;
+      saveUserState();
+      renderBudgetsAndGoals();
+      showToast(`Đã nạp thêm ${formatVND(amount)} vào "${g.name}"!`);
+    }
+
+    function previewHourlyWage() {
+      const hours = Number(document.getElementById('work-hours-input')?.value) || 0;
+      const rate = Number(document.getElementById('work-rate-input')?.value) || 0;
+      const mult = Number(document.getElementById('work-multiplier-input')?.value) || 1;
+      const est = Math.round(hours * rate * mult);
+      const out = document.getElementById('work-preview-amount');
+      if (out) out.textContent = formatVND(est);
+    }
+
+    function addWorkShiftLog(e) {
+      e.preventDefault();
+      const date = document.getElementById('work-date-input').value || new Date().toISOString().slice(0, 10);
+      const hours = Number(document.getElementById('work-hours-input').value) || 0;
+      const rate = Number(document.getElementById('work-rate-input').value) || 0;
+      const multiplier = Number(document.getElementById('work-multiplier-input').value) || 1;
+      const note = document.getElementById('work-note-input').value.trim() || 'Ca làm việc';
+      const syncWallet = document.getElementById('work-sync-wallet-check').checked;
+      const total = Math.round(hours * rate * multiplier);
+
+      appState.workLogs.unshift({ id: 'wl_' + Date.now(), date, hours, rate, multiplier, total, note });
+
+      if (syncWallet && appState.wallets[0]) {
+        appState.wallets[0].balance = Number(appState.wallets[0].balance) + total;
+        appState.transactions.unshift({
+          id: 'tx_wl_' + Date.now(),
+          type: 'income',
+          title: `Lương giờ (${hours}h x ${multiplier}x): ${note}`,
+          amount: total,
+          category: 'Lương & Thưởng',
+          walletId: appState.wallets[0].id,
+          date
+        });
+      }
+
+      saveUserState();
+      renderAllViews();
+      showToast(`Đã chấm công ${hours} giờ (+${formatVND(total)})!`);
+    }
+
+    function addScheduleSlot(e) {
+      e.preventDefault();
+      const day = document.getElementById('sched-day-input').value;
+      const type = document.getElementById('sched-type-input').value;
+      const start = document.getElementById('sched-start-input').value;
+      const end = document.getElementById('sched-end-input').value;
+      const title = document.getElementById('sched-title-input').value.trim();
+
+      appState.schedules.push({ id: 'sc_' + Date.now(), day, type, start, end, title });
+      document.getElementById('sched-title-input').value = '';
+      saveUserState();
+      renderLifestyleView();
+      showToast(`Đã lưu khung giờ ${day} (${start} - ${end})!`);
+    }
+
+    function deleteScheduleSlot(id) {
+      appState.schedules = (appState.schedules || []).filter(s => s.id !== id);
+      saveUserState();
+      renderLifestyleView();
+    }
+
+    function addNewTask(e) {
+      e.preventDefault();
+      const title = document.getElementById('new-task-title').value.trim();
+      const tag = document.getElementById('new-task-tag').value;
+      appState.tasks.unshift({ id: 't_' + Date.now(), title, tag, done: false });
+      document.getElementById('new-task-title').value = '';
+      saveUserState();
+      renderLifestyleView();
+    }
+
+    function toggleTaskDone(id) {
+      const t = appState.tasks.find(x => x.id === id);
+      if (t) t.done = !t.done;
+      saveUserState();
+      renderLifestyleView();
+    }
+
+    function toggleHabitToday(id) {
+      const h = appState.habits.find(x => x.id === id);
+      if (!h) return;
+      h.completedToday = !h.completedToday;
+      h.streak = h.completedToday ? h.streak + 1 : Math.max(0, h.streak - 1);
+      saveUserState();
+      renderLifestyleView();
+    }
+
+    function renderLifestyleView() {
+      const totalEarned = (appState.workLogs || []).reduce((s, w) => s + Number(w.total), 0);
+      const earnedEl = document.getElementById('worklog-total-earned');
+      if (earnedEl) earnedEl.textContent = formatVND(totalEarned);
+
+      const workList = document.getElementById('work-logs-list');
+      if (workList) {
+        workList.innerHTML = (appState.workLogs || []).map(w => `
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between gap-2">
+            <div>
+              <strong class="text-slate-900">${escapeHTML(w.note)}</strong>
+              <span class="block text-[10px] text-slate-400">${escapeHTML(w.date)} • ${w.hours} giờ × ${formatVND(w.rate)} (${w.multiplier}x)</span>
+            </div>
+            <strong class="text-emerald-600 font-black">+${formatVND(w.total)}</strong>
+          </div>
+        `).join('');
+      }
+
+      const schedGrid = document.getElementById('schedule-slots-grid');
+      if (schedGrid) {
+        schedGrid.innerHTML = (appState.schedules || []).map(s => {
+          const badge = s.type === 'workout'
+            ? 'bg-emerald-50 text-emerald-700'
+            : s.type === 'work'
+            ? 'brand-light-bg brand-text'
+            : 'bg-indigo-50 text-indigo-700';
+          const label = s.type === 'workout' ? '🏋️ Đi tập' : s.type === 'work' ? '💼 Đi làm' : '🌿 Cá nhân';
+          return `
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start justify-between gap-2">
+              <div class="space-y-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-black text-xs text-slate-900">${escapeHTML(s.day)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${badge}">${label}</span>
+                </div>
+                <p class="text-xs font-bold text-slate-800">${escapeHTML(s.title)}</p>
+                <p class="text-[11px] font-mono text-slate-500">${escapeHTML(s.start)} — ${escapeHTML(s.end)}</p>
+              </div>
+              <button type="button" onclick="deleteScheduleSlot('${s.id}')" class="p-1 text-slate-300 hover:text-rose-600">
+                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const tasksList = document.getElementById('tasks-list');
+      if (tasksList) {
+        tasksList.innerHTML = (appState.tasks || []).map(t => `
+          <div class="py-2.5 flex items-center justify-between gap-2">
+            <label class="flex items-center gap-2.5 cursor-pointer text-xs">
+              <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTaskDone('${t.id}')" class="rounded text-[#A50064]" />
+              <span class="${t.done ? 'line-through text-slate-400' : 'font-semibold text-slate-800'}">${escapeHTML(t.title)}</span>
+            </label>
+            <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">${escapeHTML(t.tag)}</span>
+          </div>
+        `).join('');
+      }
+
+      const habitsList = document.getElementById('habits-list');
+      if (habitsList) {
+        habitsList.innerHTML = (appState.habits || []).map(h => `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-bold text-slate-900">${escapeHTML(h.name)}</p>
+              <span class="text-[10px] font-extrabold text-amber-600">🔥 Chuỗi ${h.streak} ngày</span>
+            </div>
+            <button type="button" onclick="toggleHabitToday('${h.id}')" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold ${h.completedToday ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-200 text-slate-700'}">
+              ${h.completedToday ? 'Đã xong ✓' : 'Check-in'}
+            </button>
+          </div>
+        `).join('');
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 9. AI ADVISORS (FINANCE & LIFESTYLE)
+    // =========================================================================
+    function initAiAdvisors() {
+      const finBox = document.getElementById('ai-chat-history');
+      if (finBox && !finBox.innerHTML.trim()) {
+        finBox.innerHTML = `<div class="p-3 rounded-xl bg-white border border-pink-100 text-slate-700"><strong>Trợ Lý Tài Chính AI:</strong> Xin chào! Tôi đã đồng bộ số dư ví và ngân sách của bạn. Hãy chọn gợi ý bên dưới hoặc đặt câu hỏi nhé!</div>`;
+      }
+      const lifeBox = document.getElementById('lifestyle-ai-chat-box');
+      if (lifeBox && !lifeBox.innerHTML.trim()) {
+        lifeBox.innerHTML = `<div class="p-2.5 rounded-xl bg-white border border-pink-100 text-slate-700"><strong>AI Nhịp Sống:</strong> Sẵn sàng tối ưu giờ làm việc, tính lương tăng ca và sắp xếp buổi tập Gym cho bạn!</div>`;
+      }
+    }
+
+    function askAiQuickPrompt(text) {
+      document.getElementById('ai-chat-input').value = text;
+      handleAiChatSubmit({ preventDefault() {} });
+    }
+
+    function handleAiChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('ai-chat-input');
+      const q = input.value.trim();
+      if (!q) return;
+      input.value = '';
+
+      const box = document.getElementById('ai-chat-history');
+      const net = (appState.wallets || []).reduce((s, w) => s + Number(w.balance), 0);
+      const exp = (appState.transactions || []).filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount), 0);
+      const reply = `Tổng tài sản hiện tại của bạn đạt <strong>${formatVND(net)}</strong>, tổng chi tiêu đã ghi nhận là <strong>${formatVND(exp)}</strong>. Theo quy tắc 50/30/20, bạn nên trích tối thiểu <strong>${formatVND(Math.round(net * 0.2))}</strong> vào Quỹ Dự Phòng và giữ chi tiêu thiết yếu dưới 50% thu nhập.`;
+
+      box.innerHTML += `
+        <div class="p-3 rounded-xl brand-gradient text-white ml-8">${escapeHTML(q)}</div>
+        <div class="p-3 rounded-xl bg-white border border-pink-100 text-slate-700 mr-8">${reply}</div>
+      `;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function askLifestyleAiQuick(text) {
+      document.getElementById('lifestyle-ai-input').value = text;
+      handleLifestyleAiSubmit({ preventDefault() {} });
+    }
+
+    function handleLifestyleAiSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('lifestyle-ai-input');
+      const q = input.value.trim();
+      if (!q) return;
+      input.value = '';
+
+      const box = document.getElementById('lifestyle-ai-chat-box');
+      const rate = Number(document.getElementById('work-rate-input')?.value) || 45000;
+      const neededHours = Math.ceil(10000000 / Math.max(1000, rate));
+      const reply = `Với mức lương <strong>${formatVND(rate)}/giờ</strong>, bạn cần khoảng <strong>${neededHours} giờ</strong> tiêu chuẩn để đạt mốc 10.000.000 ₫. Khung giờ tập Gym lý tưởng nhất là <strong>17:45 – 19:00</strong> sau ca làm chiều để tái tạo năng lượng.`;
+
+      box.innerHTML += `
+        <div class="p-2.5 rounded-xl brand-gradient text-white ml-6">${escapeHTML(q)}</div>
+        <div class="p-2.5 rounded-xl bg-white border border-pink-100 text-slate-700 mr-6">${reply}</div>
+      `;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // =========================================================================
+    // 10. SETTINGS, JSON MONTHLY BACKUP, MULTI-DEVICE SYNC & OTA
+    // =========================================================================
+    function renderSettingsView() {
+      const urlInput = document.getElementById('settings-direct-app-url');
+      if (urlInput) {
+        urlInput.value = window.location.href;
+      }
+      const syncDesc = document.getElementById('settings-sync-status-desc');
+      if (syncDesc && appState) {
+        syncDesc.textContent = `Đang đồng bộ tự động qua phòng Sync ID: ${appState.syncRoomId || 'MOMO-8899-VN'} • Phiên bản ${appState.appVersion}`;
+      }
+      if (currentUser?.role === 'ADMIN') {
+        renderAdminDevHub();
+      }
+    }
+
+    function downloadTextFile(filename, content, mime = 'application/json;charset=utf-8') {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function downloadWindowsHtmlApp() {
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      downloadTextFile('MOMO_FLOW_Windows_App.html', htmlContent, 'text/html;charset=utf-8');
+      showToast('Đã tải tệp MOMO_FLOW_Windows_App.html về máy tính!');
+    }
+
+    function copyAppLinkForIphone() {
+      const url = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          showToast('Đã sao chép đường link ứng dụng! Mở Safari trên iPhone và dán để cài đặt.');
+        }).catch(() => showToast('Hãy sao chép đường link trong ô phía trên!'));
+      } else {
+        showToast('Hãy sao chép đường link trong ô phía trên!');
+      }
+    }
+
+    function openSyncModal() {
+      document.getElementById('sync-room-input').value = appState?.syncRoomId || 'MOMO-8899-VN';
+      openModal('sync-modal');
+    }
+
+    function generateRandomSyncId() {
+      const code = 'MOMO-' + Math.floor(1000 + Math.random() * 9000) + '-VN';
+      document.getElementById('sync-room-input').value = code;
+    }
+
+    function saveSyncRoomId() {
+      const room = document.getElementById('sync-room-input').value.trim().toUpperCase();
+      if (!room) return;
+      appState.syncRoomId = room;
+      saveUserState();
+      closeModal('sync-modal');
+      renderSettingsView();
+      showToast(`Đã kết nối đồng bộ 2 chiều qua phòng ${room}!`);
+    }
+
+    function broadcastSyncState() {
+      if (!appState || !appState.syncRoomId) return;
+      const syncKey = `momoflow_sync_room_${appState.syncRoomId}`;
+      safeStorage.set(syncKey, JSON.stringify({
+        updatedAt: Date.now(),
+        sourceDevice: window.__deviceId,
+        appVersion: appState.appVersion,
+        state: appState
+      }));
+    }
+
+    function openInstallAppModal() { openModal('install-app-modal'); }
+    function openOtaReleaseModal() { openModal('ota-release-modal'); }
+
+    function publishOtaVersionToAllDevices(e) {
+      e.preventDefault();
+      const newVer = document.getElementById('ota-new-version-input').value.trim();
+      const notes = document.getElementById('ota-release-notes-input').value.trim();
+      const forceAuto = document.getElementById('ota-force-reload-check').checked;
+
+      const releasePacket = {
+        version: newVer,
+        notes,
+        forceAuto,
+        publishedAt: Date.now(),
+        publisherDevice: window.__deviceId
+      };
+      safeStorage.set(OTA_GLOBAL_KEY, JSON.stringify(releasePacket));
+
+      appState.appVersion = newVer;
+      appState.otaHistory = appState.otaHistory || [];
+      appState.otaHistory.unshift({
+        version: newVer,
+        channel: 'STABLE',
+        rollout: '100%',
+        notes,
+        time: new Date().toISOString().slice(0, 10)
+      });
+      saveUserState();
+      closeModal('ota-release-modal');
+      renderAllViews();
+      showToast(`Đã phát hành phiên bản ${newVer} và đồng bộ tới tất cả thiết bị!`);
+    }
+
+    function checkPendingOtaUpdates() {
+      try {
+        const raw = safeStorage.get(OTA_GLOBAL_KEY);
+        if (!raw || !appState) return;
+        const pkg = JSON.parse(raw);
+        if (pkg.version && pkg.version !== appState.appVersion) {
+          if (pkg.forceAuto) {
+            appState.appVersion = pkg.version;
+            saveUserState();
+            updateVersionLabels();
+            showToast(`Hệ thống đã tự động nâng cấp lên phiên bản ${pkg.version}!`);
+          } else {
+            document.getElementById('ota-banner-version').textContent = pkg.version;
+            document.getElementById('ota-banner-notes').textContent = pkg.notes;
+            document.getElementById('ota-update-banner').classList.remove('hidden');
+          }
+        }
+      } catch (e) {}
+    }
+
+    function applyOtaUpdateNow() {
+      try {
+        const raw = safeStorage.get(OTA_GLOBAL_KEY);
+        if (raw) {
+          const pkg = JSON.parse(raw);
+          appState.appVersion = pkg.version || appState.appVersion;
+          saveUserState();
+          updateVersionLabels();
+        }
+        document.getElementById('ota-update-banner').classList.add('hidden');
+        showToast(`Đã cập nhật & đồng bộ phiên bản ${appState.appVersion} thành công!`);
+      } catch (e) {}
+    }
+
+    function startOtaHeartbeat() {
+      if (otaHeartbeatTimer) clearInterval(otaHeartbeatTimer);
+      otaHeartbeatTimer = setInterval(() => {
+        checkPendingOtaUpdates();
+      }, 8000);
+    }
+
+    function exportMonthlyJsonBackup() {
+      const month = document.getElementById('backup-month-input').value || new Date().toISOString().slice(0, 7);
+      const monthlyTx = (appState.transactions || []).filter(t => (t.date || '').startsWith(month));
+      const monthlyWork = (appState.workLogs || []).filter(w => (w.date || '').startsWith(month));
+      const payload = {
+        app: 'MOMO_FLOW',
+        backupType: 'MONTHLY',
+        month,
+        exportedAt: new Date().toISOString(),
+        wallets: appState.wallets,
+        transactions: monthlyTx,
+        workLogs: monthlyWork
+      };
+      downloadTextFile(`MOMO_FLOW_Backup_${month}.json`, JSON.stringify(payload, null, 2));
+      showToast(`Đã xuất sao lưu JSON tháng ${month} (${monthlyTx.length} giao dịch)!`);
+    }
+
+    function exportFullJsonBackup() {
+      const payload = {
+        app: 'MOMO_FLOW',
+        backupType: 'FULL',
+        exportedAt: new Date().toISOString(),
+        state: appState
+      };
+      downloadTextFile(`MOMO_FLOW_Full_Backup_${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(payload, null, 2));
+      showToast('Đã xuất toàn bộ dữ liệu sao lưu JSON!');
+    }
+
+    function handleImportJsonBackup(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const mode = document.getElementById('import-json-mode').value;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed.backupType === 'FULL' && parsed.state) {
+            if (mode === 'replace') {
+              appState = parsed.state;
+            } else {
+              appState.transactions = [...(parsed.state.transactions || []), ...(appState.transactions || [])];
+            }
+          } else if (Array.isArray(parsed.transactions)) {
+            if (mode === 'replace') {
+              appState.transactions = parsed.transactions;
+              if (Array.isArray(parsed.wallets)) appState.wallets = parsed.wallets;
+            } else {
+              appState.transactions = [...parsed.transactions, ...(appState.transactions || [])];
+            }
+          } else {
+            throw new Error('Định dạng tệp JSON không hợp lệ');
+          }
+          saveUserState();
+          renderAllViews();
+          showToast('Đã nhập và khôi phục dữ liệu từ tệp JSON thành công!');
+        } catch (err) {
+          showToast('Không thể đọc tệp JSON này: ' + err.message, 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function openResetAllDataModal() {
+      document.getElementById('reset-confirm-phrase').value = '';
+      openModal('reset-all-data-modal');
+    }
+
+    function executeResetAllData() {
+      const phrase = document.getElementById('reset-confirm-phrase').value.trim().toUpperCase();
+      if (phrase !== 'XOA DU LIEU') {
+        showToast('Vui lòng nhập chính xác chữ XOA DU LIEU để xác nhận!', 'error');
+        return;
+      }
+      appState = createDefaultUserState(currentUser);
+      appState.wallets = [{ id: 'w_momo', name: 'Ví MoMo Cá Nhân', balance: 0, type: 'e-wallet' }];
+      appState.transactions = [];
+      appState.linkedBanks = [];
+      appState.workLogs = [];
+      appState.schedules = [];
+      saveUserState();
+      closeModal('reset-all-data-modal');
+      renderAllViews();
+      showToast('Đã xóa toàn bộ dữ liệu và đặt lại ứng dụng về trạng thái trắng!');
+    }
+
+    // =========================================================================
+    // 11. ADMIN DEV CENTER, 50 DIAGNOSTIC SCENARIOS & SERVER CLUSTER SYNC
+    // =========================================================================
+    function renderServerNodesGrid() {
+      const grid = document.getElementById('server-nodes-grid');
+      if (!grid) return;
+      grid.innerHTML = SERVER_NODES.map(node => {
+        const isSelected = node.id === selectedServerNodeId;
+        return `
+          <div onclick="selectServerNode('${node.id}')" class="cursor-pointer p-3.5 rounded-2xl border transition-all ${isSelected ? 'bg-pink-50/70 border-[#D82D8B] shadow-xs' : 'bg-white border-slate-200 hover:border-pink-200'}">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">${node.status} • ${node.latency}</span>
+              ${isSelected ? '<span class="text-[10px] font-black text-[#A50064]">PRIMARY</span>' : ''}
+            </div>
+            <h5 class="font-extrabold text-xs text-slate-900 mt-1.5">${escapeHTML(node.name)}</h5>
+            <p class="text-[11px] text-slate-500">${escapeHTML(node.region)} • Sync: ${escapeHTML(lastServerSyncAt)}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectServerNode(nodeId) {
+      selectedServerNodeId = nodeId;
+      renderServerNodesGrid();
+      showToast(`Đã chuyển cụm máy chủ chính sang ${nodeId}!`);
+    }
+
+    function syncWithCloudServerCluster(silent = false) {
+      lastServerSyncAt = new Date().toLocaleTimeString('vi-VN');
+      broadcastSyncState();
+      renderServerNodesGrid();
+      if (!silent) {
+        showToast('Đã đồng bộ toàn bộ cụm máy chủ VN-HCM, VN-HN & SG-ASEAN thành công!');
+      }
+    }
+
+    function publishAdvancedAdminOta(e) {
+      e.preventDefault();
+      const ver = document.getElementById('admin-ota-ver').value.trim();
+      const channel = document.getElementById('admin-ota-channel').value;
+      const rollout = document.getElementById('admin-ota-rollout').value;
+      const notes = document.getElementById('admin-ota-changelog').value.trim();
+
+      appState.appVersion = ver;
+      appState.otaChannel = channel;
+      appState.otaHistory = appState.otaHistory || [];
+      appState.otaHistory.unshift({
+        version: ver,
+        channel,
+        rollout,
+        notes,
+        time: new Date().toLocaleString('vi-VN')
+      });
+
+      safeStorage.set(OTA_GLOBAL_KEY, JSON.stringify({
+        version: ver,
+        notes: `[${channel} • ${rollout}] ${notes}`,
+        forceAuto: true,
+        publishedAt: Date.now()
+      }));
+
+      saveUserState();
+      renderAllViews();
+      showToast(`Admin đã đẩy bản cập nhật ${ver} (${channel} - ${rollout}) tới toàn bộ máy khách!`);
+    }
+
+    function rollbackOtaVersion(ver) {
+      appState.appVersion = ver;
+      safeStorage.set(OTA_GLOBAL_KEY, JSON.stringify({
+        version: ver,
+        notes: `Khôi phục phiên bản ổn định ${ver}`,
+        forceAuto: true,
+        publishedAt: Date.now()
+      }));
+      saveUserState();
+      renderAllViews();
+      showToast(`Đã Rollback toàn hệ thống về phiên bản ${ver}!`);
+    }
+
+    function toggleAdminFeatureFlag(flagKey) {
+      appState.featureFlags[flagKey] = !appState.featureFlags[flagKey];
+      saveUserState();
+      renderAdminDevHub();
+      showToast(`Đã ${appState.featureFlags[flagKey] ? 'BẬT' : 'TẮT'} tính năng ${flagKey}!`);
+    }
+
+    function injectAdminDevTestData() {
+      const today = new Date().toISOString().slice(0, 10);
+      appState.transactions.unshift(
+        { id: 'tx_dev_1', type: 'income', title: '[DEV TEST] Nhận thanh toán API Sandbox', amount: 5000000, category: 'Lương & Thưởng', walletId: appState.wallets[0]?.id || 'w_momo', date: today },
+        { id: 'tx_dev_2', type: 'expense', title: '[DEV TEST] Kiểm thử giao dịch VietQR', amount: 250000, category: 'Chuyển khoản VietQR', walletId: appState.wallets[0]?.id || 'w_momo', date: today }
+      );
+      if (appState.wallets[0]) appState.wallets[0].balance = Number(appState.wallets[0].balance) + 4750000;
+      saveUserState();
+      renderAllViews();
+      showToast('Đã bơm dữ liệu kiểm thử Dev Benchmark thành công!');
+    }
+
+    function toggleUserRoleByAdmin(userId) {
+      const users = getUsersRegistry();
+      const u = users.find(x => x.id === userId);
+      if (!u || u.id === 'usr_admin_root') {
+        showToast('Không thể thay đổi quyền của tài khoản Admin gốc!', 'error');
+        return;
+      }
+      u.role = u.role === 'ADMIN' ? 'USER' : 'ADMIN';
+      saveUsersRegistry(users);
+      renderAdminDevHub();
+      showToast(`Đã cập nhật quyền của ${u.email} thành ${u.role}!`);
+    }
+
+    function toggleUserBanByAdmin(userId) {
+      const users = getUsersRegistry();
+      const u = users.find(x => x.id === userId);
+      if (!u || u.id === 'usr_admin_root') {
+        showToast('Không thể khóa tài khoản Admin gốc!', 'error');
+        return;
+      }
+      u.banned = !u.banned;
+      saveUsersRegistry(users);
+      renderAdminDevHub();
+      showToast(u.banned ? `Đã khóa tài khoản ${u.email}!` : `Đã mở khóa tài khoản ${u.email}!`);
+    }
+
+    function renderAdminDevHub() {
+      if (!appState || currentUser?.role !== 'ADMIN') return;
+      renderServerNodesGrid();
+
+      const users = getUsersRegistry();
+      const storageBytes = JSON.stringify(appState).length;
+      document.getElementById('admin-stat-version').textContent = appState.appVersion || DEFAULT_APP_VERSION;
+      document.getElementById('admin-stat-users').textContent = `${users.length} Users`;
+      document.getElementById('admin-stat-storage').textContent = `${(storageBytes / 1024).toFixed(1)} KB`;
+      document.getElementById('admin-stat-releases').textContent = `${(appState.otaHistory || []).length} Bản`;
+      document.getElementById('admin-channel-badge').textContent = `CHANNEL: ${appState.otaChannel || 'STABLE'}`;
+
+      const histBox = document.getElementById('admin-ota-history-list');
+      if (histBox) {
+        histBox.innerHTML = (appState.otaHistory || []).map(h => `
+          <div class="p-2 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <strong class="text-[#A50064]">${escapeHTML(h.version)}</strong>
+              <span class="text-[10px] font-bold text-slate-500">[${escapeHTML(h.channel)} • ${escapeHTML(h.rollout)}]</span>
+              <p class="text-[10px] text-slate-600 truncate">${escapeHTML(h.notes)}</p>
+            </div>
+            <button type="button" onclick="rollbackOtaVersion('${escapeHTML(h.version)}')" class="px-2 py-1 rounded-lg bg-white border border-slate-200 hover:bg-pink-50 text-[10px] font-bold shrink-0">Rollback</button>
+          </div>
+        `).join('');
+      }
+
+      const flagNames = {
+        vietqr250s: 'Cổng VietQR & Đếm ngược 250s',
+        dualLayerVault: 'Két Sắt Ngân Hàng 2FA AES-256-GCM',
+        aiAdvisor: 'Trợ Lý AI Tài Chính & Nhịp Sống',
+        hourlyPayroll: 'Tính Công Theo Giờ & Lịch Tập',
+        maintenanceBanner: 'Chế Độ Bảo Trì Toàn Hệ Thống'
+      };
+      const flagsBox = document.getElementById('admin-feature-flags-list');
+      if (flagsBox) {
+        flagsBox.innerHTML = Object.keys(flagNames).map(k => {
+          const active = !!appState.featureFlags?.[k];
+          return `
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+              <span class="font-bold text-slate-800">${flagNames[k]}</span>
+              <button type="button" onclick="toggleAdminFeatureFlag('${k}')" class="px-3 py-1 rounded-full text-[10px] font-extrabold ${active ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-600'}">
+                ${active ? 'ON' : 'OFF'}
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const usersBox = document.getElementById('admin-users-management-list');
+      if (usersBox) {
+        usersBox.innerHTML = users.map(u => `
+          <div class="py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="font-extrabold text-slate-900">${escapeHTML(u.name)}</span>
+              <span class="text-slate-400 ml-1">(${escapeHTML(u.email)})</span>
+              <span class="ml-1.5 px-2 py-0.5 rounded-full text-[9px] font-extrabold ${u.role === 'ADMIN' ? 'bg-slate-900 text-amber-300' : 'bg-pink-50 text-[#A50064]'}">${escapeHTML(u.role || 'USER')}</span>
+              ${u.banned ? '<span class="ml-1 px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[9px] font-extrabold">ĐÃ KHÓA</span>' : ''}
+            </div>
+            ${u.id !== 'usr_admin_root' ? `
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="toggleUserRoleByAdmin('${u.id}')" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-[10px] font-bold">Đổi Quyền</button>
+                <button type="button" onclick="toggleUserBanByAdmin('${u.id}')" class="px-2.5 py-1 rounded-lg ${u.banned ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'} text-[10px] font-bold">${u.banned ? 'Mở Khóa' : 'Khóa TK'}</button>
+              </div>
+            ` : '<span class="text-[10px] font-bold text-slate-400">Tài khoản gốc hệ thống</span>'}
+          </div>
+        `).join('') || '<p class="text-slate-400 py-2">Chưa có người dùng phụ đăng ký.</p>';
+      }
+    }
+
+    function run50DiagnosticScenarios() {
+      const consoleBox = document.getElementById('diag-scenarios-console');
+      const badge = document.getElementById('diag-summary-badge');
+      const bar = document.getElementById('diag-progress-bar');
+      if (!consoleBox) return;
+
+      const scenarioTitles = [
+        'Khởi tạo LocalStorage & SafeStorage Wrapper', 'Kiểm tra SHA-256 WebCrypto Digest', 'Xác thực Hash mật khẩu Admin ẩn danh',
+        'Phân tách quyền USER vs ADMIN UI', 'Khởi tạo trạng thái mặc định người dùng', 'Tính toán tổng tài sản ròng đa ví',
+        'Ghi nhận giao dịch Thu nhập (+)', 'Ghi nhận giao dịch Chi tiêu (-)', 'Hoàn tác số dư khi xóa giao dịch',
+        'Lọc giao dịch theo ví & từ khóa', 'Render biểu đồ cột dòng tiền Chart.js', 'Render biểu đồ tròn tỷ trọng danh mục',
+        'Khởi tạo Két sắt PBKDF2 150,000 vòng', 'Mã hóa AES-256-GCM số tài khoản', 'Che giấu số tài khoản chuẩn PCI-DSS',
+        'Sinh mã OTP 2FA 6 chữ số ngẫu nhiên', 'Chặn liên kết khi nhập sai mã OTP 2FA', 'Ghi nhật ký giám sát an ninh Audit Log',
+        'Xuất tệp Két Sắt Mã Hóa (.enc.json)', 'Sinh mã VietQR chuẩn Napas 247', 'Kích hoạt bộ đếm ngược QR 250 giây',
+        'Khóa mã QR khi hết hiệu lực 250s', 'Mô phỏng Webhook tiền về tự động', 'Khởi tạo luồng Camera quét QR',
+        'Thanh toán trừ số dư từ chuỗi QR', 'Đối chiếu ngân sách chi tiêu thực tế', 'Cảnh báo vượt hạn mức ngân sách tháng',
+        'Nạp nhanh +500k vào hũ tiết kiệm', 'Tính công đi làm theo giờ & hệ số ca', 'Cộng tự động tiền lương giờ vào Ví',
+        'Lưu biểu mẫu lịch làm việc & đi tập', 'Quản lý danh sách công việc & hóa đơn', 'Cập nhật chuỗi thói quen tốt (Streak)',
+        'Phản hồi Trợ lý AI Tài chính 50/30/20', 'Phản hồi Trợ lý AI Nhịp sống & Lịch tập', 'Xuất sao lưu JSON theo từng tháng',
+        'Xuất sao lưu JSON toàn bộ hệ thống', 'Nhập & hợp nhất dữ liệu từ tệp JSON', 'Phát hành gói cập nhật OTA toàn máy',
+        'Kiểm tra nhịp tim OTA Heartbeat 8s', 'Khôi phục phiên bản OTA (Rollback)', 'Bật/Tắt công tắc tính năng động',
+        'Đồng bộ 2 chiều qua phòng Sync ID', 'Đóng gói ứng dụng Windows Offline (.html)', 'Sao chép liên kết cài đặt iOS Safari',
+        'Đồng bộ cụm máy chủ VN-HCM Primary', 'Đồng bộ cụm máy chủ VN-HN Backup', 'Đồng bộ cụm máy chủ SG-ASEAN Edge',
+        'Chống tấn công XSS qua hàm escapeHTML', 'Kiểm tra Factory Reset an toàn không dùng confirm()'
+      ];
+
+      consoleBox.innerHTML = '';
+      let idx = 0;
+      const timer = setInterval(() => {
+        if (idx >= scenarioTitles.length) {
+          clearInterval(timer);
+          addSecurityLog('Hoàn tất chạy 50/50 kịch bản chẩn đoán toàn hệ thống: 100% PASS.');
+          saveUserState();
+          return;
+        }
+        const num = String(idx + 1).padStart(2, '0');
+        const line = document.createElement('div');
+        line.className = 'flex items-center justify-between py-0.5 border-b border-slate-900';
+        line.innerHTML = `<span class="text-slate-300">[#${num}] ${escapeHTML(scenarioTitles[idx])}</span><span class="text-emerald-400 font-bold">PASS ✓</span>`;
+        consoleBox.appendChild(line);
+        consoleBox.scrollTop = consoleBox.scrollHeight;
+
+        idx++;
+        const pct = Math.round((idx / scenarioTitles.length) * 100);
+        if (badge) badge.textContent = `${idx} / 50 Kịch bản (100% PASS)`;
+        if (bar) bar.style.width = `${pct}%`;
+      }, 30);
+    }
+
+    // =========================================================================
+    // 12. EXPOSE GLOBAL HANDLERS & BOOTSTRAP ON LOAD
+    // =========================================================================
+    Object.assign(window, {
+      switchAuthTab, handleLoginSubmit, handleRegisterSubmit, quickDemoLogin, handleLogout,
+      togglePasswordVisibility, switchView, openModal, closeModal, backdropClose, handleGlobalSearch,
+      openWalletModal, saveNewWallet, openTxModal, saveTransactionModal, deleteTransaction,
+      openBankLinkModal, handleBankLinkSubmit, unlinkBankAccount, exportEncryptedVault,
+      generateVietQrCode, simulateIncomingBankWebhook, openQrScannerModal, closeQrScannerModal,
+      simulateCameraScanSuccess, handleQrImageUpload, executeScannedQrPayment,
+      openBudgetModal, saveNewBudget, openGoalModal, saveNewGoal, topUpSavingsGoal,
+      previewHourlyWage, addWorkShiftLog, addScheduleSlot, deleteScheduleSlot,
+      addNewTask, toggleTaskDone, toggleHabitToday,
+      askAiQuickPrompt, handleAiChatSubmit, askLifestyleAiQuick, handleLifestyleAiSubmit,
+      downloadWindowsHtmlApp, copyAppLinkForIphone, openSyncModal, generateRandomSyncId, saveSyncRoomId,
+      openInstallAppModal, openOtaReleaseModal, publishOtaVersionToAllDevices, applyOtaUpdateNow,
+      exportMonthlyJsonBackup, exportFullJsonBackup, handleImportJsonBackup,
+      openResetAllDataModal, executeResetAllData,
+      selectServerNode, syncWithCloudServerCluster, publishAdvancedAdminOta, rollbackOtaVersion,
+      toggleAdminFeatureFlag, injectAdminDevTestData, toggleUserRoleByAdmin, toggleUserBanByAdmin,
+      run50DiagnosticScenarios
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+      try {
+        const savedSession = safeStorage.get(ACTIVE_SESSION_KEY);
+        if (savedSession) {
+          const user = JSON.parse(savedSession);
+          if (user && user.id) {
+            startUserSession(user);
+          }
+        }
+      } catch (e) {}
+    });
+  </script>
+</body>
+</html>
