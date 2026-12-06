@@ -770,7 +770,7 @@
               </div>
               <div class="flex items-center gap-2 flex-wrap">
                 <button type="button" onclick="toggleGeminiApiKeyBar()" class="px-3 py-1.5 rounded-xl bg-pink-50 hover:bg-pink-100 border border-pink-200 text-[#A50064] text-xs font-extrabold flex items-center gap-1.5 transition-colors">
-                  <i data-lucide="key-round" class="w-3.5 h-3.5"></i> <span id="ai-key-status-label">Kết nối Gemini AI Key</span>
+                  <i data-lucide="key-round" class="w-3.5 h-3.5"></i> <span id="ai-key-status-label">AI miễn phí: đang bật ✓</span>
                 </button>
                 <button type="button" onclick="clearAiChatHistory('finance')" title="Làm mới cuộc trò chuyện" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 text-xs font-bold flex items-center gap-1.5 transition-colors">
                   <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Cuộc trò chuyện mới
@@ -781,11 +781,11 @@
             <!-- Thanh nhập Gemini API Key tùy chọn khi chạy file tải về / GitHub -->
             <div id="gemini-api-key-bar" class="hidden p-3.5 rounded-2xl bg-pink-50/70 border border-pink-200 space-y-2">
               <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span class="font-extrabold text-[#A50064]">🔑 Kích hoạt trí tuệ nhân tạo Gemini Live khi dùng file tải về / GitHub:</span>
+                <span class="font-extrabold text-[#A50064]">🔑 Tùy chọn: dùng Gemini API Key riêng (không bắt buộc — AI miễn phí vẫn chạy):</span>
                 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="text-[11px] font-bold text-indigo-600 hover:underline">Lấy khóa miễn phí tại Google AI Studio ↗</a>
               </div>
               <div class="flex flex-col sm:flex-row gap-2">
-                <input type="password" id="gemini-user-api-key-input" placeholder="Dán mã Gemini API Key của bạn vào đây (VD: AQ...)..." class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-pink-200 text-xs font-mono" />
+                <input type="password" id="gemini-user-api-key-input" placeholder="Dán mã Gemini API Key của bạn vào đây (VD: AIzaSy... hoặc AQ.Ab8...)..." class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-pink-200 text-xs font-mono" />
                 <button type="button" onclick="saveUserGeminiApiKey()" class="px-4 py-2 rounded-xl brand-gradient text-white text-xs font-extrabold">Lưu Khóa AI</button>
                 <button type="button" onclick="clearUserGeminiApiKey()" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-600 text-xs font-bold">Xóa</button>
               </div>
@@ -813,9 +813,9 @@
           <div class="saas-card p-5 space-y-4 border-l-4 border-l-[#D82D8B]">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
               <div>
-                <span class="px-2 py-0.5 rounded-full brand-light-bg brand-text text-[10px] font-extrabold">TRÍ TUỆ NHÂN TẠO GEMINI LIVE</span>
-                <h3 class="font-black text-base text-slate-900 mt-1">Cài Đặt Khóa Kết Nối AI (Gemini API Key)</h3>
-                <p class="text-xs text-slate-500">Kích hoạt khả năng trò chuyện tự do mọi chủ đề cho Trợ Lý AI khi dùng tệp tải về Windows hoặc GitHub</p>
+                <span class="px-2 py-0.5 rounded-full brand-light-bg brand-text text-[10px] font-extrabold">TRÍ TUỆ NHÂN TẠO TRỰC TUYẾN</span>
+                <h3 class="font-black text-base text-slate-900 mt-1">Kết Nối AI — Không Cần Nhập Khóa</h3>
+                <p class="text-xs text-slate-500">Trợ Lý AI đã tự động dùng AI miễn phí khi có mạng. Chỉ nhập Gemini API Key bên dưới nếu bạn muốn dùng khóa riêng (tùy chọn)</p>
               </div>
               <span id="settings-ai-key-status-pill" class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-extrabold">Chế độ AI Cục Bộ</span>
             </div>
@@ -823,9 +823,9 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
               <!-- Cột trái: Ô nhập & lưu API Key -->
               <div class="p-4 rounded-2xl bg-pink-50/60 border border-pink-200 space-y-3">
-                <label class="block text-xs font-extrabold text-[#A50064]">Nhập Mã Gemini API Key Của Bạn:</label>
+                <label class="block text-xs font-extrabold text-[#A50064]">(Tùy chọn) Gemini API Key riêng của bạn:</label>
                 <div class="relative">
-                  <input type="password" id="settings-gemini-api-key-input" placeholder="Dán mã khóa bắt đầu bằng AQ..." class="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-white border border-pink-200 text-xs font-mono font-bold text-slate-800 focus:outline-none focus:border-[#D82D8B]" />
+                  <input type="password" id="settings-gemini-api-key-input" placeholder="Dán mã khóa bắt đầu bằng AIzaSy... hoặc AQ." class="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-white border border-pink-200 text-xs font-mono font-bold text-slate-800 focus:outline-none focus:border-[#D82D8B]" />
                   <button type="button" onclick="togglePasswordVisibility('settings-gemini-api-key-input', this)" title="Hiện / Ẩn API Key" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-[#A50064]">
                     <i data-lucide="eye" class="w-4 h-4"></i>
                   </button>
@@ -853,7 +853,7 @@
                 <ol class="list-decimal list-inside space-y-1 text-[11px] text-slate-600 leading-relaxed pt-1">
                   <li>Bấm nút <strong>"Mở Google AI Studio ↗"</strong> và đăng nhập bằng tài khoản Gmail bất kỳ.</li>
                   <li>Bấm nút màu xanh <strong>"Create API key" (Tạo khóa API)</strong> trên màn hình.</li>
-                  <li>Bấm <strong>Copy</strong> đoạn mã vừa tạo (có dạng <code class="px-1 py-0.5 rounded bg-white border text-[#A50064]">AQ...</code>).</li>
+                  <li>Bấm <strong>Copy</strong> đoạn mã vừa tạo (có dạng <code class="px-1 py-0.5 rounded bg-white border text-[#A50064]">AIzaSy...</code> hoặc <code class="px-1 py-0.5 rounded bg-white border text-[#A50064]">AQ....</code>).</li>
                   <li>Quay lại đây, dán vào ô bên trái và bấm <strong>"Lưu &amp; Kích Hoạt AI"</strong> là xong!</li>
                 </ol>
               </div>
@@ -3620,14 +3620,14 @@
     let lastLocalReplySignature = '';
 
     // --- Bộ xử lý Gemini API Key: làm sạch khóa, gọi API có dự phòng model, báo lỗi rõ ràng ---
-    const GEMINI_MODEL_CANDIDATES = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-flash-latest'];
+    const GEMINI_MODEL_CANDIDATES = ['gemini-flash-latest', 'gemini-2.5-flash', 'gemini-2.0-flash'];
 
     // Làm sạch khóa dán vào: bỏ khoảng trắng, xuống dòng, dấu nháy, ký tự vô hình, tiền tố "key=" / "Bearer "
     function sanitizeGeminiKey(raw) {
       let s = String(raw || '')
         .replace(/[​-‍﻿ ]/g, '')
         .trim();
-      const found = s.match(/AIza[0-9A-Za-z_\-]{30,}/);
+      const found = s.match(/AIza[0-9A-Za-z_\-]{30,}|AQ\.[0-9A-Za-z_\-]{20,}/);
       if (found) return found[0];
       s = s.replace(/^(key\s*=\s*|bearer\s+)/i, '').replace(/^["'`]+|["'`]+$/g, '').replace(/\s+/g, '');
       return s;
@@ -3638,14 +3638,13 @@
     }
 
     function isLikelyGeminiKey(key) {
-      // Chấp nhận khóa định dạng mới của Google AI Studio bắt đầu bằng AQ.
-      return /^AQ[A-Za-z0-9._\-]{20,}$/.test(key || '');
+      return /^(AIza[0-9A-Za-z_\-]{30,}|AQ\.[0-9A-Za-z_\-]{20,})$/.test(key || '');
     }
 
     function describeGeminiError(status, message) {
       const msg = String(message || '').toLowerCase();
       if (status === 0) return 'Không kết nối được tới Google AI (mất mạng, bị chặn hoặc quá thời gian chờ).';
-      if (status === 400 && (msg.includes('api key') || msg.includes('api_key'))) return 'Khóa API không đúng định dạng hoặc không tồn tại. Hãy copy lại toàn bộ mã khóa từ Google AI Studio.';
+      if (status === 400 && (msg.includes('api key') || msg.includes('api_key'))) return 'Khóa API không đúng định dạng hoặc không tồn tại. Hãy copy lại toàn bộ mã (AIzaSy... hoặc AQ....) từ Google AI Studio.';
       if (status === 400 && msg.includes('location')) return 'Khu vực của bạn chưa được hỗ trợ Gemini API.';
       if (status === 400) return 'Yêu cầu bị từ chối (400): ' + (message || 'dữ liệu gửi đi chưa hợp lệ.');
       if (status === 401) return 'Khóa API không được chấp nhận (401).';
@@ -3692,9 +3691,74 @@
         } catch (err) {
           clearTimeout(timeoutId);
           last = { ok: false, status: 0, message: String(err && err.message || '') };
+          break;
         }
       }
       return { ok: false, status: last.status, message: last.message, friendly: describeGeminiError(last.status, last.message) };
+    }
+
+    // --- AI MIỄN PHÍ KHÔNG CẦN KHÓA: thử lần lượt nhiều nhà cung cấp, cái nào chạy được thì dùng ---
+    const FREE_AI_PROVIDERS = [
+      { name: 'LLM7', url: 'https://api.llm7.io/v1/chat/completions', model: 'default', headers: { 'Authorization': 'Bearer unused' }, extra: {} },
+      { name: 'Pollinations', url: 'https://text.pollinations.ai/openai', model: 'openai', headers: {}, extra: { private: true } }
+    ];
+    let freeAiPreferred = 0; // nhà cung cấp đã chạy tốt gần nhất -> được thử trước
+
+    function describeFreeAiError(status) {
+      if (status === 0) return 'không kết nối được (mất mạng, bị chặn hoặc quá thời gian chờ)';
+      if (status === 429) return 'đang bận do giới hạn lượt dùng, thử lại sau ít giây';
+      if (status >= 500) return 'máy chủ đang bận (' + status + ')';
+      return 'chưa phản hồi (' + status + ')';
+    }
+
+    // Đổi định dạng lịch sử chat Gemini -> định dạng OpenAI messages
+    function toOpenAiMessages(systemPrompt, contents) {
+      const msgs = [{ role: 'system', content: systemPrompt }];
+      (contents || []).forEach(c => {
+        const text = (c.parts || []).map(p => p?.text || '').join('').trim();
+        if (text) msgs.push({ role: c.role === 'model' ? 'assistant' : 'user', content: text });
+      });
+      return msgs;
+    }
+
+    async function callOneFreeProvider(provider, messages, timeoutMs) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const response = await fetch(provider.url, {
+          method: 'POST',
+          headers: Object.assign({ 'Content-Type': 'application/json' }, provider.headers),
+          signal: controller.signal,
+          body: JSON.stringify(Object.assign({ model: provider.model, messages }, provider.extra))
+        });
+        clearTimeout(timeoutId);
+        if (!response.ok) return { ok: false, status: response.status };
+        const raw = await response.text();
+        let text = raw;
+        try { text = JSON.parse(raw)?.choices?.[0]?.message?.content || ''; } catch (e) {}
+        text = String(text || '').trim();
+        return text ? { ok: true, status: 200, text, provider: provider.name } : { ok: false, status: 204 };
+      } catch (err) {
+        clearTimeout(timeoutId);
+        return { ok: false, status: 0 };
+      }
+    }
+
+    async function callFreeAiRaw(messages, timeoutMs = 20000) {
+      const order = [freeAiPreferred, ...FREE_AI_PROVIDERS.map((_, i) => i).filter(i => i !== freeAiPreferred)];
+      const errors = [];
+      let lastStatus = 0;
+      for (const idx of order) {
+        const provider = FREE_AI_PROVIDERS[idx];
+        const result = await callOneFreeProvider(provider, messages, timeoutMs);
+        if (result.ok) {
+          freeAiPreferred = idx;
+          return result;
+        }
+        lastStatus = result.status;
+        errors.push(provider.name + ': ' + describeFreeAiError(result.status));
+      }
+      return { ok: false, status: lastStatus, friendly: 'Các AI miễn phí đều chưa phản hồi — ' + errors.join(' | ') + '.' };
     }
 
     function toggleGeminiApiKeyBar() {
@@ -3710,7 +3774,7 @@
       const saved = getStoredGeminiKey();
       const lbl = document.getElementById('ai-key-status-label');
       if (lbl) {
-        lbl.textContent = saved ? 'Gemini Live: Đã kết nối ✓' : 'Kết nối Gemini AI Key';
+        lbl.textContent = saved ? 'Gemini Live: Đã kết nối ✓' : 'AI miễn phí: đang bật ✓';
       }
       const settingsPill = document.getElementById('settings-ai-key-status-pill');
       if (settingsPill) {
@@ -3718,8 +3782,8 @@
           settingsPill.textContent = 'Gemini Live: Đã Kích Hoạt ✓';
           settingsPill.className = 'px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold';
         } else {
-          settingsPill.textContent = 'Chế độ AI Cục Bộ';
-          settingsPill.className = 'px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-extrabold';
+          settingsPill.textContent = 'AI Miễn Phí (không cần khóa) ✓';
+          settingsPill.className = 'px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold';
         }
       }
       const settingsInput = document.getElementById('settings-gemini-api-key-input');
@@ -3735,10 +3799,11 @@
         return;
       }
       if (!isLikelyGeminiKey(val)) {
-        showToast('Mã khóa chưa đúng định dạng (quá ngắn hoặc có ký tự lạ). Hãy copy lại đầy đủ từ Google AI Studio!', 'error');
+        showToast('Mã khóa chưa đúng định dạng (phải bắt đầu bằng AIzaSy... hoặc AQ.). Hãy copy lại đầy đủ từ Google AI Studio!', 'error');
         return;
       }
       safeStorage.set(USER_GEMINI_KEY_STORAGE, val);
+      geminiNetworkDown = false;
       const settingsInput = document.getElementById('settings-gemini-api-key-input');
       if (settingsInput) settingsInput.value = val;
       updateGeminiKeyBadge();
@@ -3749,11 +3814,11 @@
     function saveSettingsGeminiApiKey() {
       const val = sanitizeGeminiKey(document.getElementById('settings-gemini-api-key-input')?.value || '');
       if (!val) {
-        showToast('Vui lòng nhập mã Gemini API Key bắt đầu bằng AQ!', 'error');
+        showToast('Vui lòng nhập mã Gemini API Key (AIzaSy... hoặc AQ....)!', 'error');
         return;
       }
       if (!isLikelyGeminiKey(val)) {
-        showToast('Mã khóa chưa đúng định dạng (quá ngắn hoặc có ký tự lạ). Hãy copy lại đầy đủ từ Google AI Studio!', 'error');
+        showToast('Mã khóa chưa đúng định dạng (phải bắt đầu bằng AIzaSy... hoặc AQ.). Hãy copy lại đầy đủ từ Google AI Studio!', 'error');
         return;
       }
       safeStorage.set(USER_GEMINI_KEY_STORAGE, val);
@@ -3776,7 +3841,7 @@
         return;
       }
       if (!isLikelyGeminiKey(val)) {
-        showToast('Mã khóa chưa đúng định dạng (quá ngắn hoặc có ký tự lạ). Hãy copy lại đầy đủ!', 'error');
+        showToast('Mã khóa chưa đúng định dạng (phải bắt đầu bằng AIzaSy... hoặc AQ.). Hãy copy lại đầy đủ!', 'error');
         return;
       }
       const btn = document.getElementById('test-ai-key-btn');
@@ -3793,7 +3858,18 @@
           updateGeminiKeyBadge();
           showToast('Kết nối Google Gemini thành công 100%! Trợ lý AI đã hoạt động.');
         } else {
-          showToast(result.friendly || 'Khóa API chưa hợp lệ, vui lòng kiểm tra lại!', 'error');
+          if (result.status === 0) {
+            showToast('Mạng của bạn không vào được Google Gemini. Đang thử AI miễn phí...', 'error');
+            const free = await callFreeAiRaw([{ role: 'user', content: 'Trả lời ngắn gọn 1 câu: Kết nối thành công.' }], 25000);
+            if (free.ok) {
+              geminiNetworkDown = true;
+              showToast('AI miễn phí (' + free.provider + ') hoạt động tốt ✓ — Trợ Lý AI sẽ dùng AI này, không cần Gemini Key.');
+            } else {
+              showToast(free.friendly, 'error');
+            }
+          } else {
+            showToast(result.friendly || 'Khóa API chưa hợp lệ, vui lòng kiểm tra lại!', 'error');
+          }
         }
       } catch (e) {
         showToast('Không thể kết nối mạng tới Google AI — vui lòng kiểm tra Internet.', 'error');
@@ -3906,7 +3982,7 @@
         qNorm.includes('chuc nang')
       ) {
         return pickVariant([
-          `Đúng rồi **${snap.userName}**! Tôi là **Trợ Lý Tài Chính & Nhịp Sống AI** tích hợp riêng trong **MOMO FLOW**.\n\nTôi có thể giúp bạn trực tiếp những việc sau:\n• **Soi dòng tiền & số dư ví:** Kiểm tra số dư từng ví, tổng hợp chi tiêu theo từng nhóm (Ăn uống, Mua sắm, Hóa đơn...).\n• **Cảnh báo ngân sách & Lập kế hoạch 50/30/20:** Tính mức tiết kiệm tối ưu và theo dõi tiến độ các hũ mục tiêu.\n• **Chấm công & Lịch tập Gym:** Tính nhanh lương tăng ca theo giờ và sắp xếp thời gian biểu đi làm – tập luyện.\n\n*(Mẹo: Bạn có thể vào **Cài Đặt & Hệ Thống → Cài Đặt Khóa Kết Nối AI** để nhập Gemini API Key miễn phí giúp tôi trò chuyện tự do mọi chủ đề nhé!)*`,
+          `Đúng rồi **${snap.userName}**! Tôi là **Trợ Lý Tài Chính & Nhịp Sống AI** tích hợp riêng trong **MOMO FLOW**.\n\nTôi có thể giúp bạn trực tiếp những việc sau:\n• **Soi dòng tiền & số dư ví:** Kiểm tra số dư từng ví, tổng hợp chi tiêu theo từng nhóm (Ăn uống, Mua sắm, Hóa đơn...).\n• **Cảnh báo ngân sách & Lập kế hoạch 50/30/20:** Tính mức tiết kiệm tối ưu và theo dõi tiến độ các hũ mục tiêu.\n• **Chấm công & Lịch tập Gym:** Tính nhanh lương tăng ca theo giờ và sắp xếp thời gian biểu đi làm – tập luyện.\n\n*(Mẹo: Khi có mạng, tôi trả lời được mọi chủ đề bằng AI miễn phí — bạn không cần nhập khóa nào cả!)*`,
           `Chào **${snap.userName}**! Tôi chính là **Chuyên gia Trợ lý AI Cá nhân hóa** của bạn trên **MOMO FLOW**.\n\nKhác với chatbot thông thường, tôi đọc trực tiếp dữ liệu thật từ sổ ví (**${formatVND(snap.totalAssets)}**), hạn mức ngân sách và lịch làm việc của bạn để tư vấn chính xác từng con số. Bạn muốn tôi phân tích khoản nào trước nào?`
         ]);
       }
@@ -4046,14 +4122,18 @@
         return `Tổng hợp nhịp sống & lịch trình của **${snap.userName}**:\n${schedSummary || '• Chưa có khung giờ nào trong biểu mẫu.'}\n• **Việc cần làm hôm nay:** Còn **${pendingTasks.length}** đầu việc chưa hoàn thành.\n\n💡 Bạn có thể hỏi cụ thể từng thứ, ví dụ: *"Thứ 2 tôi có lịch gì?"* hoặc *"Tính lương 6 giờ tăng ca"*!`;
       }
 
-      // 13. Câu hỏi mở ngoài phạm vi từ khóa: Hướng dẫn kết nối Gemini API Key để trò chuyện mọi chủ đề
+      // 13. Câu hỏi mở ngoài phạm vi từ khóa (chỉ rơi vào đây khi AI trực tuyến không dùng được)
       return pickVariant([
-        `Tôi đang hoạt động ở **Chế độ AI Cục Bộ (Offline)** trên tệp tải về nên tôi chuyên sâu nhất về **tài chính, ví tiền, ngân sách, chấm công và lịch tập** của bạn.\n\nNếu bạn muốn tôi trả lời tự do mọi câu hỏi trò chuyện như ChatGPT/Gemini, hãy vào **Cài Đặt & Hệ Thống → Cài Đặt Khóa Kết Nối AI** (hoặc bấm nút **"Kết nối Gemini AI Key"** ở góc trên) và dán khóa miễn phí từ Google AI Studio nhé!`,
-        `Hiện tại tôi chưa kết nối khóa **Gemini Live API** nên chưa thể trò chuyện tự do ngoài các nghiệp vụ tài chính – nhịp sống.\n\nBạn có thể:\n1. Hỏi tôi trực tiếp về **số dư ví**, **chi tiêu ăn uống/mua sắm**, **ngân sách 50/30/20**, hoặc **tính lương tăng ca**.\n2. Hoặc vào **Cài Đặt & Hệ Thống** để nhập **Gemini API Key** mở khóa trò chuyện AI không giới hạn!`
+        `Hiện tôi chưa kết nối được **AI trực tuyến** (có thể do mất mạng hoặc đang vượt giới hạn miễn phí), nên tôi đang ở **chế độ cục bộ** và chuyên sâu nhất về **tài chính, ví tiền, ngân sách, chấm công và lịch tập** của bạn.\n\nBạn hãy kiểm tra Internet rồi hỏi lại sau ít giây là tôi trả lời tự do mọi chủ đề nhé!`,
+        `Tôi chưa gọi được AI trực tuyến lúc này nên chỉ trả lời được các nghiệp vụ trong ứng dụng.\n\nBạn có thể:\n1. Hỏi tôi trực tiếp về **số dư ví**, **chi tiêu ăn uống/mua sắm**, **ngân sách 50/30/20**, hoặc **tính lương tăng ca**.\n2. Hoặc thử lại sau ít giây khi mạng ổn định để tôi trò chuyện mọi chủ đề.`
       ]);
     }
 
-    async function callGeminiAdvisorWithFallback(userMessage, domain = 'finance') {
+    let aiKeyFailNoticeShown = false;
+    let geminiNetworkDown = false;
+
+    // Thứ tự: Gemini (nếu bạn tự nhập khóa) -> AI miễn phí không cần khóa -> trợ lý cục bộ
+    async function callAiAdvisor(userMessage, domain = 'finance') {
       const snap = buildUserFinancialSnapshot();
       const history = domain === 'finance' ? financeChatMemory : lifestyleChatMemory;
 
@@ -4068,20 +4148,28 @@
         { role: 'user', parts: [{ text: userMessage }] }
       ];
 
+      let keyNotice = '';
       const userApiKey = getStoredGeminiKey();
-      if (userApiKey) {
+      if (userApiKey && !geminiNetworkDown) {
         const result = await callGeminiRaw(userApiKey, {
           contents,
           systemInstruction: { parts: [{ text: systemPrompt }] }
-        }, 25000);
-        if (result.ok) {
-          return result.text;
+        }, 12000);
+        if (result.ok) return { text: result.text, live: true };
+        if (result.status === 0) geminiNetworkDown = true;
+        if (!aiKeyFailNoticeShown) {
+          keyNotice = `⚠️ *Khóa Gemini của bạn đang lỗi: ${result.friendly} Tạm thời dùng AI miễn phí.*\n\n`;
+          aiKeyFailNoticeShown = true;
         }
-        // Rơi về bộ xử lý cục bộ nhưng báo rõ lý do lỗi khóa API để người dùng biết cách sửa
-        return `⚠️ **Gemini chưa phản hồi:** ${result.friendly}\n\n` + generateSmartContextualReply(userMessage, domain);
       }
 
-      return generateSmartContextualReply(userMessage, domain);
+      const free = await callFreeAiRaw(toOpenAiMessages(systemPrompt, contents));
+      if (free.ok) return { text: keyNotice + free.text, live: true };
+
+      return {
+        text: `⚠️ **AI trực tuyến chưa phản hồi:** ${free.friendly}\n\n` + generateSmartContextualReply(userMessage, domain),
+        live: false
+      };
     }
 
     function initAiAdvisors() {
@@ -4135,9 +4223,12 @@
       box.scrollTop = box.scrollHeight;
       if (btn) btn.disabled = true;
 
-      const replyRaw = await callGeminiAdvisorWithFallback(q, 'finance');
-      financeChatMemory.push({ role: 'user', parts: [{ text: q }] });
-      financeChatMemory.push({ role: 'model', parts: [{ text: replyRaw }] });
+      const aiResult = await callAiAdvisor(q, 'finance');
+      const replyRaw = aiResult.text;
+      if (aiResult.live) {
+        financeChatMemory.push({ role: 'user', parts: [{ text: q }] });
+        financeChatMemory.push({ role: 'model', parts: [{ text: replyRaw }] });
+      }
 
       const typingEl = document.getElementById(typingId);
       if (typingEl) {
@@ -4173,9 +4264,12 @@
       box.scrollTop = box.scrollHeight;
       if (btn) btn.disabled = true;
 
-      const replyRaw = await callGeminiAdvisorWithFallback(q, 'lifestyle');
-      lifestyleChatMemory.push({ role: 'user', parts: [{ text: q }] });
-      lifestyleChatMemory.push({ role: 'model', parts: [{ text: replyRaw }] });
+      const aiResult = await callAiAdvisor(q, 'lifestyle');
+      const replyRaw = aiResult.text;
+      if (aiResult.live) {
+        lifestyleChatMemory.push({ role: 'user', parts: [{ text: q }] });
+        lifestyleChatMemory.push({ role: 'model', parts: [{ text: replyRaw }] });
+      }
 
       const typingEl = document.getElementById(typingId);
       if (typingEl) {
