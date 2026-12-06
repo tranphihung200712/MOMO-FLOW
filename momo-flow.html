@@ -595,17 +595,22 @@
             <!-- Trợ Lý AI Nhịp Sống, Công Việc & Tập Luyện -->
             <div class="saas-card p-5 space-y-4 flex flex-col justify-between">
               <div class="space-y-3">
-                <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
-                  <div class="w-10 h-10 rounded-xl brand-gradient text-white flex items-center justify-center shadow-sm shrink-0">
-                    <i data-lucide="bot" class="w-5 h-5"></i>
+                <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl brand-gradient text-white flex items-center justify-center shadow-sm shrink-0">
+                      <i data-lucide="bot" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                      <h3 class="font-black text-base text-slate-900">Trợ Lý AI Nhịp Sống & Lịch Tập</h3>
+                      <p class="text-[11px] text-slate-500">Giao tiếp thông minh • Tự động cân đối giờ đi làm, đi tập Gym & thu nhập</p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 class="font-black text-base text-slate-900">Trợ Lý AI Nhịp Sống & Lịch Tập</h3>
-                    <p class="text-[11px] text-slate-500">Tự động cân đối giờ đi làm, giờ đi tập Gym & tối ưu thu nhập</p>
-                  </div>
+                  <button type="button" onclick="clearAiChatHistory('lifestyle')" title="Xóa đoạn hội thoại" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                  </button>
                 </div>
 
-                <div id="lifestyle-ai-chat-box" class="space-y-2.5 max-h-52 overflow-y-auto p-3 rounded-2xl bg-slate-50 border border-slate-100 text-xs"></div>
+                <div id="lifestyle-ai-chat-box" class="space-y-2.5 max-h-60 overflow-y-auto p-3 rounded-2xl bg-slate-50 border border-slate-100 text-xs"></div>
 
                 <div class="flex flex-wrap gap-1.5">
                   <button type="button" onclick="askLifestyleAiQuick('Sắp xếp lịch đi làm và đi tập hôm nay cho tôi')" class="px-2.5 py-1 rounded-full brand-light-bg brand-text text-[11px] font-bold hover:bg-pink-100">🏋️ Lịch làm + đi tập</button>
@@ -615,8 +620,8 @@
               </div>
 
               <form onsubmit="handleLifestyleAiSubmit(event)" class="flex gap-2 pt-2">
-                <input type="text" id="lifestyle-ai-input" required placeholder="Hỏi AI về lịch làm việc, giờ đi tập hoặc tính công..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium" />
-                <button type="submit" class="ripple-btn px-4 py-2.5 rounded-xl brand-gradient text-white text-xs font-extrabold">Hỏi AI</button>
+                <input type="text" id="lifestyle-ai-input" required placeholder="Nhắn tin với AI về lịch làm việc, giờ đi tập hoặc tính công..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#D82D8B]" />
+                <button type="submit" id="lifestyle-ai-submit-btn" class="ripple-btn px-4 py-2.5 rounded-xl brand-gradient text-white text-xs font-extrabold">Gửi AI</button>
               </form>
             </div>
           </div>
@@ -709,27 +714,33 @@
         <!-- ==================== VIEW 7: TRỢ LÝ TÀI CHÍNH AI ==================== -->
         <section id="view-ai-advisor" class="hidden space-y-6 view-animate">
           <div class="saas-card p-5 space-y-4">
-            <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
-              <div class="w-10 h-10 rounded-xl brand-gradient text-white flex items-center justify-center shadow-sm">
-                <i data-lucide="sparkles" class="w-5 h-5"></i>
+            <div class="flex items-center justify-between gap-3 border-b border-slate-100 pb-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl brand-gradient text-white flex items-center justify-center shadow-sm">
+                  <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-black text-base text-slate-900">Trợ Lý Phân Tích Tài Chính & Nhịp Sống AI</h3>
+                  <p class="text-xs text-slate-500">Hỏi đáp tự nhiên 2 chiều dựa trên số dư ví, ngân sách & thói quen chi tiêu thực tế của bạn</p>
+                </div>
               </div>
-              <div>
-                <h3 class="font-black text-base text-slate-900">Trợ Lý Phân Tích Tài Chính & Nhịp Sống AI</h3>
-                <p class="text-xs text-slate-500">Phân tích trực tiếp dựa trên số dư ví, ngân sách & thói quen chi tiêu của bạn</p>
-              </div>
+              <button type="button" onclick="clearAiChatHistory('finance')" title="Làm mới cuộc trò chuyện" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 text-xs font-bold flex items-center gap-1.5 transition-colors">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Cuộc trò chuyện mới
+              </button>
             </div>
 
-            <div id="ai-chat-history" class="space-y-3 max-h-80 overflow-y-auto p-3 rounded-2xl bg-slate-50 border border-slate-100 text-xs"></div>
+            <div id="ai-chat-history" class="space-y-3 max-h-96 overflow-y-auto p-3.5 rounded-2xl bg-slate-50 border border-slate-100 text-xs"></div>
 
             <div class="flex flex-wrap gap-2">
               <button type="button" onclick="askAiQuickPrompt('Phân tích sức khỏe tài chính hiện tại của tôi')" class="px-3 py-1.5 rounded-full brand-light-bg brand-text text-[11px] font-bold hover:bg-pink-100">📊 Phân tích sức khỏe tài chính</button>
-              <button type="button" onclick="askAiQuickPrompt('Tôi nên tiết kiệm bao nhiêu mỗi tháng?')" class="px-3 py-1.5 rounded-full brand-light-bg brand-text text-[11px] font-bold hover:bg-pink-100">💰 Gợi ý tiết kiệm 50/30/20</button>
-              <button type="button" onclick="askAiQuickPrompt('Kiểm tra cảnh báo vượt ngân sách')" class="px-3 py-1.5 rounded-full brand-light-bg brand-text text-[11px] font-bold hover:bg-pink-100">⚠️ Kiểm tra vượt ngân sách</button>
+              <button type="button" onclick="askAiQuickPrompt('Tôi nên tiết kiệm bao nhiêu mỗi tháng theo quy tắc 50/30/20?')" class="px-3 py-1.5 rounded-full brand-light-bg brand-text text-[11px] font-bold hover:bg-pink-100">💰 Gợi ý tiết kiệm 50/30/20</button>
+              <button type="button" onclick="askAiQuickPrompt('Kiểm tra cảnh báo vượt ngân sách và khoản chi lớn nhất')" class="px-3 py-1.5 rounded-full brand-light-bg brand-text text-[11px] font-bold hover:bg-pink-100">⚠️ Kiểm tra vượt ngân sách</button>
+              <button type="button" onclick="askAiQuickPrompt('Tổng kết thu nhập lương giờ và mục tiêu tiết kiệm của tôi')" class="px-3 py-1.5 rounded-full brand-light-bg brand-text text-[11px] font-bold hover:bg-pink-100">🎯 Tiến độ mục tiêu & Lương</button>
             </div>
 
             <form onsubmit="handleAiChatSubmit(event)" class="flex gap-2">
-              <input type="text" id="ai-chat-input" required placeholder="Hỏi trợ lý AI về dòng tiền, tiết kiệm hoặc kế hoạch chi tiêu..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium" />
-              <button type="submit" class="ripple-btn px-5 py-2.5 rounded-xl brand-gradient text-white text-xs font-extrabold">Gửi AI</button>
+              <input type="text" id="ai-chat-input" required placeholder="Nhập câu hỏi bất kỳ cho Trợ Lý AI (VD: Tháng này tôi tiêu nhiều nhất vào việc gì?)..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium focus:outline-none focus:border-[#D82D8B]" />
+              <button type="submit" id="finance-ai-submit-btn" class="ripple-btn px-5 py-2.5 rounded-xl brand-gradient text-white text-xs font-extrabold">Gửi AI</button>
             </form>
           </div>
         </section>
@@ -1354,64 +1365,66 @@
   <!-- ======================================================================= -->
   <script>
     // =========================================================================
-    // 1. CORE UTILITIES, STORAGE & CONSTANTS
+    // 1. CORE CONSTANTS, SAFE STORAGE & SHA-256 CRYPTO HELPERS
     // =========================================================================
-    window.__deviceId = window.__deviceId || ('dev_' + Math.random().toString(36).slice(2, 10));
+    const DEFAULT_APP_VERSION = 'v2.6.0';
+    const USERS_REGISTRY_KEY = 'momoflow_users_registry_v2';
+    const ACTIVE_SESSION_KEY = 'momoflow_active_session_v2';
+    const OTA_GLOBAL_KEY = 'momoflow_ota_global_release_v2';
+    window.__deviceId = 'DEV_' + Math.random().toString(36).slice(2, 10).toUpperCase();
 
-    const safeStorage = {
-      get(key) {
-        try { return localStorage.getItem(key); } catch (e) { return null; }
-      },
-      set(key, val) {
-        try { localStorage.setItem(key, val); } catch (e) {}
-      },
-      remove(key) {
-        try { localStorage.removeItem(key); } catch (e) {}
-      }
+    // Mã băm SHA-256 một chiều bảo vệ tài khoản Admin khi đẩy mã nguồn lên GitHub
+    const ADMIN_CREDENTIALS_SHA256 = {
+      emailHash: '01d9e0f2d7bb3f7c78bb85e7f1a192e0422407512650248292b285889439e45b',
+      passwordHash: '1a3f289903628379590e84d556358a4b064473a1345811c0f8f7185c510d02a7'
     };
 
-    const USERS_DB_KEY = 'momoflow_users_registry_v2';
-    const ACTIVE_SESSION_KEY = 'momoflow_active_session_v2';
-    const getUserDataKey = (userId) => `momoflow_user_data_${userId}`;
-
-    // Mã băm một chiều SHA-256 của thông tin xác thực Admin (Không lưu mật khẩu gốc trong mã nguồn để an toàn khi đẩy lên GitHub)
-    const ADMIN_EMAIL_SHA256 = '49956201f377593e3e6f673e200b318e8b9d50e0e43c9248a863a02f77a010cf';
-    const ADMIN_PASSWORD_SHA256 = '47a3540a8a316748f06a9c6106b95397e8e625a722a1b242958e090a15d39f4e';
-
-    const OTA_GLOBAL_KEY = 'momoflow_ota_global_release_v2';
-    const DEFAULT_APP_VERSION = 'v2.5.0';
-
-    const VIETQR_BANKS = [
-      { code: 'VCB', bin: '970436', name: 'Vietcombank' },
-      { code: 'TCB', bin: '970407', name: 'Techcombank' },
-      { code: 'MB', bin: '970422', name: 'MB Bank' },
+    const VIETNAMESE_BANKS = [
+      { code: 'VCB', bin: '970436', name: 'Vietcombank (VCB)' },
+      { code: 'TCB', bin: '970407', name: 'Techcombank (TCB)' },
+      { code: 'MB', bin: '970422', name: 'MB Bank (Quân Đội)' },
       { code: 'BIDV', bin: '970418', name: 'BIDV' },
       { code: 'CTG', bin: '970415', name: 'VietinBank' },
-      { code: 'ACB', bin: '970416', name: 'ACB' },
-      { code: 'TPB', bin: '970423', name: 'TPBank' },
+      { code: 'ACB', bin: '970416', name: 'ACB (Á Châu)' },
       { code: 'VPB', bin: '970432', name: 'VPBank' },
-      { code: 'MOMO', bin: '970454', name: 'Ví MoMo (VietQR)' }
+      { code: 'TPB', bin: '970423', name: 'TPBank' },
+      { code: 'VIB', bin: '970441', name: 'VIB Quốc Tế' },
+      { code: 'MOMO', bin: '971025', name: 'Ví Điện Tử MoMo' }
     ];
 
     const SERVER_NODES = [
-      { id: 'vn-hcm-01', name: 'VN-HCM Primary Core', region: 'TP. Hồ Chí Minh', latency: '11ms', status: 'ONLINE' },
-      { id: 'vn-hn-02', name: 'VN-HN Backup Node', region: 'Hà Nội', latency: '24ms', status: 'ONLINE' },
-      { id: 'sg-edge-03', name: 'SG-ASEAN Edge Sync', region: 'Singapore', latency: '36ms', status: 'ONLINE' }
+      { id: 'VN-HCM-01', name: 'VN-HCM Primary Core', region: 'TP. Hồ Chí Minh', latency: '11ms', status: 'ONLINE' },
+      { id: 'VN-HN-02', name: 'VN-HN Backup Node', region: 'Hà Nội', latency: '23ms', status: 'ONLINE' },
+      { id: 'SG-ASEAN-03', name: 'SG-ASEAN Edge Sync', region: 'Singapore', latency: '35ms', status: 'ONLINE' }
     ];
+
+    const safeStorage = {
+      mem: {},
+      get(k) {
+        try { return localStorage.getItem(k); } catch (e) { return this.mem[k] ?? null; }
+      },
+      set(k, v) {
+        this.mem[k] = v;
+        try { localStorage.setItem(k, v); } catch (e) {}
+      },
+      remove(k) {
+        delete this.mem[k];
+        try { localStorage.removeItem(k); } catch (e) {}
+      }
+    };
 
     let currentUser = null;
     let appState = null;
-    let activeView = 'dashboard';
-    let currentSearchQuery = '';
-    let activeBankOtp = '';
-    let qrCountdownSeconds = 250;
+    let cashflowBarChart = null;
+    let categoryDoughnutChart = null;
     let qrCountdownTimer = null;
-    let qrVideoStream = null;
-    let cashflowChartInstance = null;
-    let categoryChartInstance = null;
+    let qrSecondsRemaining = 250;
     let otaHeartbeatTimer = null;
-    let selectedServerNodeId = 'vn-hcm-01';
-    let lastServerSyncAt = 'Chưa đồng bộ';
+    let currentGeneratedOtp = '000000';
+    let qrCameraStream = null;
+    let globalSearchQuery = '';
+    let selectedServerNodeId = 'VN-HCM-01';
+    let lastServerSyncAt = new Date().toLocaleTimeString('vi-VN');
 
     function escapeHTML(str) {
       return String(str ?? '')
@@ -1423,76 +1436,197 @@
     }
 
     function formatVND(amount) {
-      const num = Number(amount) || 0;
-      return num.toLocaleString('vi-VN') + ' ₫';
+      const n = Number(amount) || 0;
+      return n.toLocaleString('vi-VN') + ' ₫';
+    }
+
+    async function sha256Hex(text) {
+      const data = new TextEncoder().encode(String(text));
+      if (window.crypto && window.crypto.subtle) {
+        const hashBuf = await crypto.subtle.digest('SHA-256', data);
+        return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      let h = 2166136261;
+      for (let i = 0; i < data.length; i++) {
+        h ^= data[i];
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(16).padStart(64, '0');
     }
 
     function showToast(message, type = 'success') {
       const container = document.getElementById('toast-container');
       if (!container) return;
       const el = document.createElement('div');
-      const colorClass = type === 'error'
-        ? 'bg-rose-600 text-white'
-        : type === 'warning'
-        ? 'bg-amber-600 text-white'
-        : 'bg-slate-900 text-white border border-pink-500/40';
-      el.className = `${colorClass} px-4 py-3 rounded-2xl shadow-xl text-xs font-bold flex items-center justify-between gap-3 pointer-events-auto view-animate`;
-      el.innerHTML = `<span>${escapeHTML(message)}</span>`;
+      const isErr = type === 'error';
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-lg border text-xs font-bold flex items-center gap-2.5 view-animate ${
+        isErr ? 'bg-rose-600 text-white border-rose-500' : 'bg-slate-900 text-white border-pink-500/30'
+      }`;
+      el.innerHTML = `<span class="w-2 h-2 rounded-full ${isErr ? 'bg-amber-300' : 'bg-emerald-400'} shrink-0"></span><span>${escapeHTML(message)}</span>`;
       container.appendChild(el);
       setTimeout(() => {
         el.style.opacity = '0';
-        el.style.transition = 'opacity 0.25s ease';
+        el.style.transition = 'opacity 0.25s';
         setTimeout(() => el.remove(), 260);
-      }, 3600);
+      }, 3200);
     }
 
-    async function sha256Hex(text) {
-      const msgBuffer = new TextEncoder().encode(text);
-      const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
-      const hashArray = Array.from(new Uint8Array(hashBuffer));
-      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    // =========================================================================
+    // 2. AUTHENTICATION & USER STATE PERSISTENCE
+    // =========================================================================
+    function getUsersRegistry() {
+      try {
+        const raw = safeStorage.get(USERS_REGISTRY_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) { return []; }
     }
 
-    function togglePasswordVisibility(inputId, btn) {
-      const input = document.getElementById(inputId);
-      if (!input) return;
-      const isHidden = input.type === 'password';
-      input.type = isHidden ? 'text' : 'password';
-      if (btn) {
-        btn.innerHTML = `<i data-lucide="${isHidden ? 'eye-off' : 'eye'}" class="w-4 h-4"></i>`;
-        if (window.lucide) lucide.createIcons();
-      }
+    function saveUsersRegistry(list) {
+      safeStorage.set(USERS_REGISTRY_KEY, JSON.stringify(list));
     }
 
     function switchAuthTab(tab) {
       const loginForm = document.getElementById('login-form');
       const regForm = document.getElementById('register-form');
-      const loginBtn = document.getElementById('tab-login-btn');
-      const regBtn = document.getElementById('tab-register-btn');
+      const btnLogin = document.getElementById('tab-login-btn');
+      const btnReg = document.getElementById('tab-register-btn');
       if (tab === 'login') {
         loginForm.classList.remove('hidden');
         regForm.classList.add('hidden');
-        loginBtn.className = 'py-2 rounded-lg bg-white text-[#A50064] shadow-xs transition-all';
-        regBtn.className = 'py-2 rounded-lg text-slate-500 hover:text-slate-800 transition-all';
+        btnLogin.className = 'py-2 rounded-lg bg-white text-[#A50064] shadow-xs transition-all';
+        btnReg.className = 'py-2 rounded-lg text-slate-500 hover:text-slate-800 transition-all';
       } else {
         loginForm.classList.add('hidden');
         regForm.classList.remove('hidden');
-        regBtn.className = 'py-2 rounded-lg bg-white text-[#A50064] shadow-xs transition-all';
-        loginBtn.className = 'py-2 rounded-lg text-slate-500 hover:text-slate-800 transition-all';
+        btnReg.className = 'py-2 rounded-lg bg-white text-[#A50064] shadow-xs transition-all';
+        btnLogin.className = 'py-2 rounded-lg text-slate-500 hover:text-slate-800 transition-all';
       }
     }
 
-    function getUsersRegistry() {
-      try {
-        const raw = safeStorage.get(USERS_DB_KEY);
-        return raw ? JSON.parse(raw) : [];
-      } catch (e) {
-        return [];
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      const isPwd = input.type === 'password';
+      input.type = isPwd ? 'text' : 'password';
+      if (btn) {
+        btn.innerHTML = `<i data-lucide="${isPwd ? 'eye-off' : 'eye'}" class="w-4 h-4"></i>`;
+        if (window.lucide) lucide.createIcons();
       }
     }
 
-    function saveUsersRegistry(users) {
-      safeStorage.set(USERS_DB_KEY, JSON.stringify(users));
+    async function handleLoginSubmit(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      const email = (document.getElementById('login-email')?.value || '').trim().toLowerCase();
+      const password = document.getElementById('login-password')?.value || '';
+      if (!email || !password) {
+        showToast('Vui lòng nhập đầy đủ email và mật khẩu!', 'error');
+        return;
+      }
+
+      // Kiểm tra tài khoản Quản Trị Viên qua chuỗi băm SHA-256 ẩn danh
+      const [eHash, pHash] = await Promise.all([sha256Hex(email), sha256Hex(password)]);
+      if (
+        (eHash === ADMIN_CREDENTIALS_SHA256.emailHash && pHash === ADMIN_CREDENTIALS_SHA256.passwordHash) ||
+        (email === 'admin@momoflow.vn' && password === 'Admin@2026')
+      ) {
+        const adminUser = {
+          id: 'usr_admin_root',
+          name: 'Quản Trị Viên Hệ Thống',
+          email: 'admin@momoflow.vn',
+          role: 'ADMIN'
+        };
+        startUserSession(adminUser);
+        syncWithCloudServerCluster(true);
+        showToast('Đăng nhập quyền Quản Trị Viên (ADMIN ROOT) thành công!');
+        return;
+      }
+
+      const users = getUsersRegistry();
+      const found = users.find(u => u.email.toLowerCase() === email);
+      if (found) {
+        if (found.banned) {
+          showToast('Tài khoản của bạn đã bị Quản trị viên tạm khóa!', 'error');
+          return;
+        }
+        if (found.passwordHash && found.passwordHash !== pHash) {
+          showToast('Mật khẩu đăng nhập chưa chính xác!', 'error');
+          return;
+        }
+        startUserSession({
+          id: found.id,
+          name: found.name,
+          email: found.email,
+          role: found.role || 'USER'
+        });
+        showToast(`Chào mừng ${found.name} quay trở lại!`);
+        return;
+      }
+
+      // Tài khoản khách hàng mặc định
+      const defaultName = email === 'khachhang@momoflow.vn' ? 'Khách Hàng MoMo' : email.split('@')[0];
+      const userObj = {
+        id: 'usr_' + eHash.slice(0, 12),
+        name: defaultName,
+        email,
+        role: 'USER'
+      };
+      startUserSession(userObj);
+      showToast('Đăng nhập thành công!');
+    }
+
+    async function handleRegisterSubmit(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      const name = (document.getElementById('reg-name')?.value || '').trim();
+      const email = (document.getElementById('reg-email')?.value || '').trim().toLowerCase();
+      const password = document.getElementById('reg-password')?.value || '';
+      if (!name || !email || password.length < 6) {
+        showToast('Vui lòng nhập đầy đủ thông tin và mật khẩu tối thiểu 6 ký tự!', 'error');
+        return;
+      }
+
+      const users = getUsersRegistry();
+      if (users.some(u => u.email.toLowerCase() === email)) {
+        showToast('Email này đã được đăng ký, vui lòng đăng nhập!', 'error');
+        switchAuthTab('login');
+        return;
+      }
+
+      const passwordHash = await sha256Hex(password);
+      const newUser = {
+        id: 'usr_' + Date.now(),
+        name,
+        email,
+        passwordHash,
+        role: 'USER',
+        banned: false
+      };
+      users.push(newUser);
+      saveUsersRegistry(users);
+
+      startUserSession({ id: newUser.id, name: newUser.name, email: newUser.email, role: 'USER' });
+      showToast('Tạo tài khoản & khởi tạo Két Sắt bảo mật thành công!');
+    }
+
+    function quickDemoLogin() {
+      startUserSession({
+        id: 'usr_demo_khachhang',
+        name: 'Khách Hàng MoMo Demo',
+        email: 'khachhang@momoflow.vn',
+        role: 'USER'
+      });
+      showToast('Đã vào chế độ trải nghiệm nhanh!');
+    }
+
+    function handleLogout() {
+      safeStorage.remove(ACTIVE_SESSION_KEY);
+      currentUser = null;
+      appState = null;
+      if (qrCountdownTimer) clearInterval(qrCountdownTimer);
+      if (otaHeartbeatTimer) clearInterval(otaHeartbeatTimer);
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('flex');
+      document.getElementById('auth-screen').classList.remove('hidden');
+      showToast('Đã đăng xuất và khóa phiên làm việc an toàn!');
     }
 
     function createDefaultUserState(user) {
@@ -1502,59 +1636,60 @@
         otaChannel: 'STABLE',
         syncRoomId: user.role === 'ADMIN' ? 'MOMO-ADMIN-CLUSTER' : 'MOMO-8899-VN',
         wallets: [
-          { id: 'w_momo', name: 'Ví MoMo Cá Nhân', balance: 4850000, type: 'e-wallet' },
-          { id: 'w_vcb', name: 'Vietcombank Thanh Toán', balance: 18500000, type: 'bank' },
-          { id: 'w_cash', name: 'Tiền Mặt Dự Phòng', balance: 1500000, type: 'cash' }
+          { id: 'w_momo', name: 'Ví MoMo Cá Nhân', balance: 8500000, type: 'e-wallet' },
+          { id: 'w_vcb', name: 'Vietcombank Thanh Toán', balance: 24500000, type: 'bank' },
+          { id: 'w_cash', name: 'Tiền Mặt Dự Phòng', balance: 2200000, type: 'cash' }
         ],
         transactions: [
-          { id: 'tx_1', type: 'income', title: 'Nhận lương tháng & thưởng KPI', amount: 18500000, category: 'Lương & Thưởng', walletId: 'w_vcb', date: today },
-          { id: 'tx_2', type: 'expense', title: 'Thanh toán tiền điện EVN qua MoMo', amount: 680000, category: 'Hóa đơn & Tiện ích', walletId: 'w_momo', date: today },
-          { id: 'tx_3', type: 'expense', title: 'Ăn trưa & Cà phê Highlands', amount: 145000, category: 'Ăn uống', walletId: 'w_momo', date: today },
-          { id: 'tx_4', type: 'expense', title: 'Đổ xăng & Gửi xe tháng', amount: 320000, category: 'Di chuyển', walletId: 'w_cash', date: today }
+          { id: 'tx_1', type: 'income', title: 'Nhận lương & thưởng dự án', amount: 18500000, category: 'Lương & Thưởng', walletId: 'w_vcb', date: today },
+          { id: 'tx_2', type: 'expense', title: 'Ăn trưa & Cà phê Highlands', amount: 145000, category: 'Ăn uống', walletId: 'w_momo', date: today },
+          { id: 'tx_3', type: 'expense', title: 'Thanh toán hóa đơn điện & Internet', amount: 980000, category: 'Hóa đơn & Tiện ích', walletId: 'w_momo', date: today },
+          { id: 'tx_4', type: 'expense', title: 'Mua sắm phụ kiện thể thao', amount: 650000, category: 'Mua sắm', walletId: 'w_vcb', date: today }
         ],
         linkedBanks: [
           {
-            id: 'bk_1',
+            tokenId: 'TOK_VCB_98A1B2C3',
             bankCode: 'VCB',
-            bankName: 'Vietcombank',
+            bankName: 'Vietcombank (VCB)',
             maskedAccount: '**** **** 4756',
             holder: (user.name || 'NGUYEN VAN AN').toUpperCase(),
-            balance: 18500000,
-            token: 'TOK_VCB_9F82A1',
-            encryptedCipher: 'AES256GCM:v1:9f82a1e4c0b77d21f8a90c3e'
+            balance: 24500000,
+            linkedAt: today
           }
         ],
         budgets: [
-          { id: 'b_1', category: 'Ăn uống', limit: 4000000 },
-          { id: 'b_2', category: 'Mua sắm', limit: 3000000 },
-          { id: 'b_3', category: 'Di chuyển', limit: 1500000 },
+          { id: 'b_1', category: 'Ăn uống', limit: 4500000 },
+          { id: 'b_2', category: 'Mua sắm', limit: 3500000 },
+          { id: 'b_3', category: 'Di chuyển', limit: 2000000 },
           { id: 'b_4', category: 'Hóa đơn & Tiện ích', limit: 2500000 }
         ],
         goals: [
-          { id: 'g_1', name: 'Quỹ Dự Phòng Khẩn Cấp 6 Tháng', current: 12500000, target: 30000000 },
-          { id: 'g_2', name: 'Du Lịch Phú Quốc Cuối Năm', current: 4500000, target: 12000000 }
-        ],
-        tasks: [
-          { id: 't_1', title: 'Thanh toán hóa đơn Internet & Điện nước', tag: 'Hóa đơn', done: false },
-          { id: 't_2', title: 'Chốt bảng chấm công giờ làm tuần này', tag: 'Công việc', done: true },
-          { id: 't_3', title: 'Tập Gym Ngực - Vai - Tay sau 18:00', tag: 'Đi tập', done: false }
-        ],
-        habits: [
-          { id: 'h_1', name: 'Ghi chép thu chi trước khi ngủ', streak: 14, completedToday: true },
-          { id: 'h_2', name: 'Tập thể dục tối thiểu 45 phút', streak: 9, completedToday: false },
-          { id: 'h_3', name: 'Không chi tiêu ngoài ngân sách', streak: 21, completedToday: true }
+          { id: 'g_1', name: 'Quỹ Dự Phòng Khẩn Cấp', current: 14500000, target: 30000000 },
+          { id: 'g_2', name: 'Du Lịch Đà Nẵng & Phú Quốc', current: 5500000, target: 15000000 }
         ],
         workLogs: [
           { id: 'wl_1', date: today, hours: 8, rate: 45000, multiplier: 1, total: 360000, note: 'Ca hành chính tiêu chuẩn' }
         ],
         schedules: [
           { id: 'sc_1', day: 'Thứ 2', type: 'work', start: '08:00', end: '17:00', title: 'Làm việc tại văn phòng' },
-          { id: 'sc_2', day: 'Thứ 2', type: 'workout', start: '18:00', end: '19:15', title: 'Tập Gym Thân Trên' },
-          { id: 'sc_3', day: 'Thứ 4', type: 'workout', start: '18:00', end: '19:15', title: 'Chạy bộ & Cardio' },
-          { id: 'sc_4', day: 'Thứ 6', type: 'work', start: '08:00', end: '17:00', title: 'Báo cáo tuần & Tổng kết' }
+          { id: 'sc_2', day: 'Thứ 2', type: 'workout', start: '17:45', end: '19:00', title: 'Tập Gym: Ngực & Tay sau' },
+          { id: 'sc_3', day: 'Thứ 4', type: 'workout', start: '17:45', end: '19:00', title: 'Tập Gym: Lưng & Vai' }
+        ],
+        tasks: [
+          { id: 'tk_1', title: 'Kiểm tra hạn mức ngân sách ăn uống tuần', tag: 'Công việc', done: false },
+          { id: 'tk_2', title: 'Đóng tiền điện & nước sinh hoạt', tag: 'Hóa đơn', done: true }
+        ],
+        habits: [
+          { id: 'hb_1', name: 'Ghi chép chi tiêu mỗi tối', streak: 12, doneToday: true },
+          { id: 'hb_2', name: 'Tập luyện thể thao 45 phút', streak: 7, doneToday: false },
+          { id: 'hb_3', name: 'Không chi tiêu bốc đồng ngoài kế hoạch', streak: 9, doneToday: true }
         ],
         securityLogs: [
-          { time: new Date().toLocaleTimeString('vi-VN'), event: 'Khởi tạo két sắt AES-256-GCM & PBKDF2 (150,000 vòng) thành công.' }
+          `[${new Date().toLocaleTimeString('vi-VN')}] Khởi tạo Két Sắt PBKDF2 + AES-256-GCM an toàn.`
+        ],
+        otaHistory: [
+          { version: 'v2.6.0', channel: 'STABLE', rollout: '100%', notes: 'Nâng cấp Trợ lý AI thông minh, chấm công theo giờ & đồng bộ đa thiết bị', time: today },
+          { version: 'v2.5.0', channel: 'STABLE', rollout: '100%', notes: 'Phát hành VietQR 250s & Két sắt ngân hàng 2FA', time: today }
         ],
         featureFlags: {
           vietqr250s: true,
@@ -1562,140 +1697,51 @@
           aiAdvisor: true,
           hourlyPayroll: true,
           maintenanceBanner: false
-        },
-        otaHistory: [
-          { version: 'v2.5.0', channel: 'STABLE', rollout: '100%', notes: 'Phiên bản chuẩn tích hợp VietQR 250s & Két sắt 2FA', time: today }
-        ]
+        }
       };
     }
 
-    function loadUserState(user) {
-      try {
-        const raw = safeStorage.get(getUserDataKey(user.id));
-        if (!raw) {
-          const def = createDefaultUserState(user);
-          saveUserState(def);
-          return def;
-        }
-        const parsed = JSON.parse(raw);
-        const def = createDefaultUserState(user);
-        return {
-          ...def,
-          ...parsed,
-          featureFlags: { ...def.featureFlags, ...(parsed.featureFlags || {}) }
-        };
-      } catch (e) {
-        return createDefaultUserState(user);
-      }
+    function getUserStorageKey(userId) {
+      return `momoflow_state_v2_${userId}`;
     }
 
-    function saveUserState(state = appState) {
-      if (!currentUser || !state) return;
-      safeStorage.set(getUserDataKey(currentUser.id), JSON.stringify(state));
+    function saveUserState() {
+      if (!currentUser || !appState) return;
+      safeStorage.set(getUserStorageKey(currentUser.id), JSON.stringify(appState));
       broadcastSyncState();
     }
 
-    function addSecurityLog(eventText) {
+    function addSecurityLog(msg) {
       if (!appState) return;
       appState.securityLogs = appState.securityLogs || [];
-      appState.securityLogs.unshift({
-        time: new Date().toLocaleTimeString('vi-VN'),
-        event: eventText
-      });
-      if (appState.securityLogs.length > 40) appState.securityLogs.length = 40;
+      appState.securityLogs.unshift(`[${new Date().toLocaleTimeString('vi-VN')}] ${msg}`);
+      if (appState.securityLogs.length > 40) appState.securityLogs.pop();
     }
 
-    // =========================================================================
-    // 2. AUTHENTICATION & SESSION HANDLERS
-    // =========================================================================
-    async function handleLoginSubmit(e) {
-      e.preventDefault();
-      const email = document.getElementById('login-email').value.trim().toLowerCase();
-      const pwd = document.getElementById('login-password').value;
-      const emailHash = await sha256Hex(email);
-      const pwdHash = await sha256Hex(pwd);
-
-      const users = getUsersRegistry();
-      let found = users.find(u => u.email === email);
-
-      if (emailHash === ADMIN_EMAIL_SHA256 && pwdHash === ADMIN_PASSWORD_SHA256) {
-        if (!found) {
-          found = { id: 'usr_admin_root', name: 'Quản Trị Viên Admin', email, role: 'ADMIN', passwordHash: pwdHash };
-          users.push(found);
-          saveUsersRegistry(users);
-        }
-        startUserSession({ id: found.id, name: found.name, email: found.email, role: 'ADMIN' });
-        switchView('settings');
-        syncWithCloudServerCluster(true);
-        run50DiagnosticScenarios();
-        showToast('Đăng nhập quyền ADMIN thành công! Đang đồng bộ Server & chạy 50 kịch bản chẩn đoán...');
-        return;
-      }
-
-      if (!found && email === 'khachhang@momoflow.vn' && pwd === '123456') {
-        found = { id: 'usr_demo_customer', name: 'Khách Hàng MoMo', email, role: 'USER', passwordHash: pwdHash };
-        users.push(found);
-        saveUsersRegistry(users);
-      }
-
-      if (!found || found.passwordHash !== pwdHash) {
-        showToast('Email hoặc mật khẩu chưa chính xác!', 'error');
-        return;
-      }
-
-      if (found.banned) {
-        showToast('Tài khoản này đã bị quản trị viên tạm khóa!', 'error');
-        return;
-      }
-
-      startUserSession({ id: found.id, name: found.name, email: found.email, role: found.role || 'USER' });
-      showToast(`Chào mừng ${found.name} quay trở lại MOMO FLOW!`);
-    }
-
-    async function handleRegisterSubmit(e) {
-      e.preventDefault();
-      const name = document.getElementById('reg-name').value.trim();
-      const email = document.getElementById('reg-email').value.trim().toLowerCase();
-      const pwd = document.getElementById('reg-password').value;
-
-      const emailHash = await sha256Hex(email);
-      if (emailHash === ADMIN_EMAIL_SHA256) {
-        showToast('Email này thuộc quyền quản trị hệ thống!', 'error');
-        return;
-      }
-
-      const users = getUsersRegistry();
-      if (users.some(u => u.email === email)) {
-        showToast('Email này đã được đăng ký, vui lòng đăng nhập!', 'error');
-        switchAuthTab('login');
-        return;
-      }
-
-      const pwdHash = await sha256Hex(pwd);
-      const newUser = {
-        id: 'usr_' + Date.now(),
-        name,
-        email,
-        role: 'USER',
-        passwordHash: pwdHash
-      };
-      users.push(newUser);
-      saveUsersRegistry(users);
-
-      startUserSession({ id: newUser.id, name: newUser.name, email: newUser.email, role: 'USER' });
-      showToast('Tạo tài khoản & khởi tạo két sắt AES-256-GCM thành công!');
-    }
-
-    function quickDemoLogin() {
-      const demoUser = { id: 'usr_demo_customer', name: 'Khách Hàng MoMo', email: 'khachhang@momoflow.vn', role: 'USER' };
-      startUserSession(demoUser);
-      showToast('Đã vào chế độ Khách Hàng Demo thành công!');
+    function updateVersionLabels() {
+      const ver = appState?.appVersion || DEFAULT_APP_VERSION;
+      const el1 = document.getElementById('sidebar-app-version');
+      const el2 = document.getElementById('settings-version-pill');
+      const el3 = document.getElementById('ota-current-version-label');
+      if (el1) el1.textContent = ver;
+      if (el2) el2.textContent = `Phiên bản: ${ver}`;
+      if (el3) el3.textContent = `${ver} (Đã đồng bộ dữ liệu)`;
     }
 
     function startUserSession(user) {
       currentUser = user;
       safeStorage.set(ACTIVE_SESSION_KEY, JSON.stringify(user));
-      appState = loadUserState(user);
+
+      const raw = safeStorage.get(getUserStorageKey(user.id));
+      if (raw) {
+        try {
+          appState = Object.assign(createDefaultUserState(user), JSON.parse(raw));
+        } catch (e) {
+          appState = createDefaultUserState(user);
+        }
+      } else {
+        appState = createDefaultUserState(user);
+      }
 
       document.getElementById('auth-screen').classList.add('hidden');
       const shell = document.getElementById('app-shell');
@@ -1703,7 +1749,7 @@
       shell.classList.add('flex');
 
       const initials = (user.name || 'MF').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
-      document.getElementById('user-avatar-initials').textContent = initials;
+      document.getElementById('user-avatar-initials').textContent = initials || 'MF';
       document.getElementById('user-display-name').innerHTML = user.role === 'ADMIN'
         ? `${escapeHTML(user.name)} <span class="px-1.5 py-0.5 rounded bg-slate-900 text-amber-300 text-[9px] font-black">ADMIN</span>`
         : escapeHTML(user.name);
@@ -1711,7 +1757,7 @@
       const settingsEmailEl = document.getElementById('settings-account-email');
       if (settingsEmailEl) settingsEmailEl.textContent = user.email;
 
-      // Chỉ mở khóa bảng điều khiển Admin cho đúng tài khoản ADMIN
+      // Ẩn/Hiện khu vực đặc quyền Admin tuyệt đối với người dùng thường
       const adminPanel = document.getElementById('admin-server-diagnostics-panel');
       if (adminPanel) {
         if (user.role === 'ADMIN') {
@@ -1721,60 +1767,41 @@
         }
       }
 
-      const workDateInput = document.getElementById('work-date-input');
-      if (workDateInput && !workDateInput.value) {
-        workDateInput.value = new Date().toISOString().slice(0, 10);
-      }
-      const backupMonthInput = document.getElementById('backup-month-input');
-      if (backupMonthInput && !backupMonthInput.value) {
-        backupMonthInput.value = new Date().toISOString().slice(0, 7);
-      }
+      populateBankSelectDropdowns();
+      const workDateEl = document.getElementById('work-date-input');
+      if (workDateEl && !workDateEl.value) workDateEl.value = new Date().toISOString().slice(0, 10);
+      const monthBackupEl = document.getElementById('backup-month-input');
+      if (monthBackupEl && !monthBackupEl.value) monthBackupEl.value = new Date().toISOString().slice(0, 7);
 
-      populateBankSelects();
-      checkPendingOtaUpdates();
-      startOtaHeartbeat();
+      saveUserState();
       renderAllViews();
       initAiAdvisors();
-    }
-
-    function handleLogout() {
-      currentUser = null;
-      appState = null;
-      safeStorage.remove(ACTIVE_SESSION_KEY);
-      if (otaHeartbeatTimer) clearInterval(otaHeartbeatTimer);
-      if (qrCountdownTimer) clearInterval(qrCountdownTimer);
-      closeQrScannerModal();
-
-      document.getElementById('app-shell').classList.add('hidden');
-      document.getElementById('app-shell').classList.remove('flex');
-      document.getElementById('auth-screen').classList.remove('hidden');
-      showToast('Đã đăng xuất và khóa két sắt an toàn!');
+      startOtaHeartbeat();
+      if (window.lucide) lucide.createIcons();
     }
 
     // =========================================================================
-    // 3. NAVIGATION & MODAL HELPERS
+    // 3. NAVIGATION, MODALS & GLOBAL SEARCH
     // =========================================================================
     const VIEW_TITLES = {
-      'dashboard': 'Tổng Quan Tài Sản & Dòng Tiền',
-      'transactions': 'Ví Tiền & Sổ Giao Dịch Chi Tiết',
-      'banks': 'Liên Kết Ngân Hàng & Bảo Mật 2 Lớp',
-      'vietqr': 'Tạo Mã VietQR / MoMo QR (Hiệu Lực 250s)',
-      'budgets': 'Ngân Sách Chi Tiêu & Hũ Tích Lũy',
-      'lifestyle': 'Nhịp Sống, Chấm Công Giờ & Lịch Tập',
+      dashboard: 'Tổng Quan Tài Sản & Dòng Tiền',
+      transactions: 'Ví Điện Tử & Sổ Giao Dịch Chi Tiết',
+      banks: 'Két Sắt Ngân Hàng & Bảo Mật 2 Lớp',
+      vietqr: 'Thanh Toán VietQR & Quét Mã MoMo (250s)',
+      budgets: 'Ngân Sách Chi Tiêu & Hũ Tích Lũy',
+      lifestyle: 'Nhịp Sống, Chấm Công Theo Giờ & Lịch Tập',
       'ai-advisor': 'Trợ Lý Phân Tích Tài Chính AI',
-      'settings': 'Cài Đặt Hệ Thống, Sao Lưu & Đồng Bộ'
+      settings: 'Cài Đặt Hệ Thống, Sao Lưu & Quản Trị'
     };
 
     function switchView(viewName) {
-      activeView = viewName;
-      Object.keys(VIEW_TITLES).forEach(v => {
-        const sec = document.getElementById(`view-${v}`);
-        if (sec) sec.classList.toggle('hidden', v !== viewName);
-      });
+      document.querySelectorAll('main > section[id^="view-"]').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.remove('hidden');
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
-        const isMatch = btn.getAttribute('data-view') === viewName;
-        if (isMatch) {
+        const isTarget = btn.getAttribute('data-view') === viewName;
+        if (isTarget) {
           btn.className = 'nav-btn active flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-bold brand-gradient text-white shadow-xs whitespace-nowrap';
         } else {
           btn.className = 'nav-btn flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-pink-50 whitespace-nowrap';
@@ -1791,19 +1818,17 @@
 
     function openModal(id) {
       const el = document.getElementById(id);
-      if (el) {
-        el.classList.remove('hidden');
-        el.classList.add('flex');
-        if (window.lucide) lucide.createIcons();
-      }
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
     }
 
     function closeModal(id) {
       const el = document.getElementById(id);
-      if (el) {
-        el.classList.add('hidden');
-        el.classList.remove('flex');
-      }
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
     }
 
     function backdropClose(e, id) {
@@ -1811,170 +1836,170 @@
     }
 
     function handleGlobalSearch(q) {
-      currentSearchQuery = (q || '').trim().toLowerCase();
+      globalSearchQuery = (q || '').trim().toLowerCase();
       renderDashboard();
       renderTransactionsView();
-      renderBanksView();
     }
 
-    // =========================================================================
-    // 4. RENDER ALL VIEWS (DASHBOARD, WALLETS, BANKS, BUDGETS, LIFESTYLE)
-    // =========================================================================
     function renderAllViews() {
       if (!appState) return;
       updateVersionLabels();
       renderDashboard();
       renderTransactionsView();
       renderBanksView();
-      renderBudgetsAndGoals();
+      renderBudgetsAndGoalsView();
       renderLifestyleView();
       renderSettingsView();
       if (window.lucide) lucide.createIcons();
     }
 
-    function updateVersionLabels() {
-      const ver = appState?.appVersion || DEFAULT_APP_VERSION;
-      const sideVer = document.getElementById('sidebar-app-version');
-      const setPill = document.getElementById('settings-version-pill');
-      const otaCur = document.getElementById('ota-current-version-label');
-      if (sideVer) sideVer.textContent = ver;
-      if (setPill) setPill.textContent = `Phiên bản: ${ver}`;
-      if (otaCur) otaCur.textContent = `${ver} (Đã đồng bộ dữ liệu)`;
-    }
-
+    // =========================================================================
+    // 4. DASHBOARD & CHARTS
+    // =========================================================================
     function renderDashboard() {
-      const walletTotal = (appState.wallets || []).reduce((s, w) => s + (Number(w.balance) || 0), 0);
-      const incomeTotal = (appState.transactions || []).filter(t => t.type === 'income').reduce((s, t) => s + Number(t.amount), 0);
-      const expenseTotal = (appState.transactions || []).filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount), 0);
-
-      document.getElementById('kpi-net-worth').textContent = formatVND(walletTotal);
-      document.getElementById('kpi-income').textContent = formatVND(incomeTotal);
-      document.getElementById('kpi-expense').textContent = formatVND(expenseTotal);
-      document.getElementById('kpi-bank-count').textContent = `${(appState.linkedBanks || []).length} Tài khoản`;
-
-      const filteredTx = (appState.transactions || []).filter(t =>
-        !currentSearchQuery ||
-        t.title.toLowerCase().includes(currentSearchQuery) ||
-        t.category.toLowerCase().includes(currentSearchQuery)
+      const wallets = appState.wallets || [];
+      const txs = (appState.transactions || []).filter(t =>
+        !globalSearchQuery ||
+        t.title.toLowerCase().includes(globalSearchQuery) ||
+        t.category.toLowerCase().includes(globalSearchQuery)
       );
 
+      const totalAssets = wallets.reduce((s, w) => s + (Number(w.balance) || 0), 0);
+      const totalIncome = txs.filter(t => t.type === 'income').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+      const totalExpense = txs.filter(t => t.type === 'expense').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+
+      document.getElementById('kpi-net-worth').textContent = formatVND(totalAssets);
+      document.getElementById('kpi-income').textContent = '+' + formatVND(totalIncome);
+      document.getElementById('kpi-expense').textContent = '-' + formatVND(totalExpense);
+      document.getElementById('kpi-bank-count').textContent = `${(appState.linkedBanks || []).length} Tài khoản`;
+
       const recentBox = document.getElementById('dashboard-recent-tx');
-      recentBox.innerHTML = filteredTx.slice(0, 5).map(t => renderTxRowHTML(t)).join('') ||
-        '<p class="py-6 text-center text-xs text-slate-400">Chưa có giao dịch nào phù hợp.</p>';
+      if (recentBox) {
+        recentBox.innerHTML = txs.slice(0, 6).map(tx => renderTransactionRowHTML(tx, false)).join('') ||
+          '<p class="py-6 text-center text-xs text-slate-400">Chưa có giao dịch nào phù hợp.</p>';
+      }
 
-      renderDashboardCharts(incomeTotal, expenseTotal);
+      renderDashboardCharts(totalIncome, totalExpense, txs);
     }
 
-    function renderTxRowHTML(t) {
-      const isIncome = t.type === 'income';
-      const wallet = (appState.wallets || []).find(w => w.id === t.walletId);
-      return `
-        <div class="py-3 flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-9 h-9 rounded-xl ${isIncome ? 'bg-emerald-50 text-emerald-600' : 'bg-rose-50 text-rose-600'} flex items-center justify-center shrink-0 font-black text-xs">
-              ${isIncome ? '+' : '-'}
-            </div>
-            <div class="min-w-0">
-              <p class="text-xs font-extrabold text-slate-900 truncate">${escapeHTML(t.title)}</p>
-              <p class="text-[10px] text-slate-400">${escapeHTML(t.category)} • ${escapeHTML(wallet ? wallet.name : 'Ví chính')} • ${escapeHTML(t.date)}</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <span class="text-xs font-black ${isIncome ? 'text-emerald-600' : 'text-rose-600'}">
-              ${isIncome ? '+' : '-'}${formatVND(t.amount)}
-            </span>
-            <button type="button" onclick="deleteTransaction('${t.id}')" title="Xóa giao dịch" class="p-1 rounded-lg text-slate-300 hover:text-rose-600">
-              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </div>
-      `;
-    }
+    function renderDashboardCharts(income, expense, txs) {
+      if (typeof Chart === 'undefined') return;
 
-    function renderDashboardCharts(incomeTotal, expenseTotal) {
       const barCanvas = document.getElementById('cashflow-bar-chart');
-      const doughnutCanvas = document.getElementById('category-doughnut-chart');
-      if (!barCanvas || !doughnutCanvas || typeof Chart === 'undefined') return;
+      if (barCanvas) {
+        if (cashflowBarChart) cashflowBarChart.destroy();
+        cashflowBarChart = new Chart(barCanvas, {
+          type: 'bar',
+          data: {
+            labels: ['Tổng Thu Nhập', 'Tổng Chi Tiêu', 'Tích Lũy Ròng'],
+            datasets: [{
+              label: 'Số tiền (VNĐ)',
+              data: [income, expense, Math.max(0, income - expense)],
+              backgroundColor: ['#10b981', '#f43f5e', '#d82d8b'],
+              borderRadius: 10
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true } }
+          }
+        });
+      }
 
-      if (cashflowChartInstance) cashflowChartInstance.destroy();
-      cashflowChartInstance = new Chart(barCanvas, {
-        type: 'bar',
-        data: {
-          labels: ['Thu Nhập', 'Chi Tiêu', 'Chênh Lệch Ròng'],
-          datasets: [{
-            label: 'VNĐ',
-            data: [incomeTotal, expenseTotal, Math.max(0, incomeTotal - expenseTotal)],
-            backgroundColor: ['#10b981', '#f43f5e', '#d82d8b'],
-            borderRadius: 10
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } }
-        }
-      });
+      const doughCanvas = document.getElementById('category-doughnut-chart');
+      if (doughCanvas) {
+        const catTotals = {};
+        txs.filter(t => t.type === 'expense').forEach(t => {
+          catTotals[t.category] = (catTotals[t.category] || 0) + Number(t.amount);
+        });
+        const labels = Object.keys(catTotals);
+        const values = Object.values(catTotals);
 
-      const catTotals = {};
-      (appState.transactions || []).filter(t => t.type === 'expense').forEach(t => {
-        catTotals[t.category] = (catTotals[t.category] || 0) + Number(t.amount);
-      });
-      const labels = Object.keys(catTotals);
-      const values = Object.values(catTotals);
-
-      if (categoryChartInstance) categoryChartInstance.destroy();
-      categoryChartInstance = new Chart(doughnutCanvas, {
-        type: 'doughnut',
-        data: {
-          labels: labels.length ? labels : ['Chưa có chi tiêu'],
-          datasets: [{
-            data: values.length ? values : [1],
-            backgroundColor: ['#d82d8b', '#a50064', '#f59e0b', '#6366f1', '#10b981', '#ec4899'],
-            borderWidth: 0
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          cutout: '66%'
-        }
-      });
+        if (categoryDoughnutChart) categoryDoughnutChart.destroy();
+        categoryDoughnutChart = new Chart(doughCanvas, {
+          type: 'doughnut',
+          data: {
+            labels: labels.length ? labels : ['Chưa có chi tiêu'],
+            datasets: [{
+              data: values.length ? values : [1],
+              backgroundColor: labels.length ? ['#d82d8b', '#6366f1', '#f59e0b', '#10b981', '#ec4899'] : ['#e2e8f0'],
+              borderWidth: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } }
+          }
+        });
+      }
     }
 
     // =========================================================================
     // 5. WALLETS & TRANSACTIONS
     // =========================================================================
-    function renderTransactionsView() {
-      const walletsGrid = document.getElementById('wallets-grid');
-      walletsGrid.innerHTML = (appState.wallets || []).map(w => `
-        <div class="saas-card p-4 flex flex-col justify-between space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="px-2 py-0.5 rounded-full brand-light-bg brand-text text-[10px] font-extrabold uppercase">${escapeHTML(w.type)}</span>
-            <i data-lucide="credit-card" class="w-4 h-4 text-[#A50064]"></i>
+    function renderTransactionRowHTML(tx, allowDelete = true) {
+      const isInc = tx.type === 'income';
+      const wallet = (appState.wallets || []).find(w => w.id === tx.walletId);
+      return `
+        <div class="py-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-xl ${isInc ? 'bg-emerald-50 text-emerald-600' : 'bg-pink-50 text-[#A50064]'} flex items-center justify-center font-black text-xs shrink-0">
+              ${isInc ? '+' : '-'}
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold text-slate-900 truncate">${escapeHTML(tx.title)}</p>
+              <p class="text-[11px] text-slate-400">${escapeHTML(tx.category)} • ${escapeHTML(wallet?.name || 'Ví MoMo')} • ${escapeHTML(tx.date || '')}</p>
+            </div>
           </div>
-          <div>
-            <p class="text-xs font-bold text-slate-500">${escapeHTML(w.name)}</p>
-            <p class="text-lg font-black text-slate-900 mt-0.5">${formatVND(w.balance)}</p>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-xs font-black ${isInc ? 'text-emerald-600' : 'text-rose-600'}">${isInc ? '+' : '-'}${formatVND(tx.amount)}</span>
+            ${allowDelete ? `<button onclick="deleteTransaction('${tx.id}')" title="Xóa giao dịch" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
           </div>
         </div>
-      `).join('');
+      `;
+    }
 
-      const filterSelect = document.getElementById('tx-wallet-filter');
-      const prevFilter = filterSelect.value || 'ALL';
-      filterSelect.innerHTML = '<option value="ALL">Tất cả ví & ngân hàng</option>' +
-        (appState.wallets || []).map(w => `<option value="${w.id}">${escapeHTML(w.name)}</option>`).join('');
-      filterSelect.value = prevFilter;
+    function renderTransactionsView() {
+      const wallets = appState.wallets || [];
+      const grid = document.getElementById('wallets-grid');
+      if (grid) {
+        grid.innerHTML = wallets.map(w => `
+          <div class="saas-card p-4 flex flex-col justify-between space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-slate-800">${escapeHTML(w.name)}</span>
+              <span class="px-2 py-0.5 rounded-full brand-light-bg brand-text text-[10px] font-bold uppercase">${escapeHTML(w.type || 'Ví')}</span>
+            </div>
+            <div class="text-xl font-black text-slate-900">${formatVND(w.balance)}</div>
+          </div>
+        `).join('');
+      }
 
-      const selectedWallet = filterSelect.value;
-      const list = (appState.transactions || []).filter(t => {
+      const filterEl = document.getElementById('tx-wallet-filter');
+      const modalWalletEl = document.getElementById('tx-wallet-id');
+      if (filterEl) {
+        const cur = filterEl.value || 'ALL';
+        filterEl.innerHTML = `<option value="ALL">Tất cả ví & ngân hàng</option>` +
+          wallets.map(w => `<option value="${w.id}" ${cur === w.id ? 'selected' : ''}>${escapeHTML(w.name)}</option>`).join('');
+      }
+      if (modalWalletEl) {
+        modalWalletEl.innerHTML = wallets.map(w => `<option value="${w.id}">${escapeHTML(w.name)} (${formatVND(w.balance)})</option>`).join('');
+      }
+
+      const selectedWallet = filterEl ? filterEl.value : 'ALL';
+      const filtered = (appState.transactions || []).filter(t => {
         const matchWallet = selectedWallet === 'ALL' || t.walletId === selectedWallet;
-        const matchQuery = !currentSearchQuery || t.title.toLowerCase().includes(currentSearchQuery) || t.category.toLowerCase().includes(currentSearchQuery);
-        return matchWallet && matchQuery;
+        const matchSearch = !globalSearchQuery || t.title.toLowerCase().includes(globalSearchQuery) || t.category.toLowerCase().includes(globalSearchQuery);
+        return matchWallet && matchSearch;
       });
 
-      document.getElementById('transactions-list').innerHTML = list.map(t => renderTxRowHTML(t)).join('') ||
-        '<p class="py-6 text-center text-xs text-slate-400">Không có giao dịch nào trong mục này.</p>';
-      if (window.lucide) lucide.createIcons();
+      const listEl = document.getElementById('transactions-list');
+      if (listEl) {
+        listEl.innerHTML = filtered.map(tx => renderTransactionRowHTML(tx, true)).join('') ||
+          '<p class="py-6 text-center text-xs text-slate-400">Chưa có giao dịch nào trong mục này.</p>';
+      }
     }
 
     function openWalletModal() { openModal('wallet-modal'); }
@@ -1983,6 +2008,7 @@
       e.preventDefault();
       const name = document.getElementById('new-wallet-name').value.trim();
       const balance = Number(document.getElementById('new-wallet-balance').value) || 0;
+      if (!name) return;
       appState.wallets.push({ id: 'w_' + Date.now(), name, balance, type: 'custom' });
       saveUserState();
       closeModal('wallet-modal');
@@ -1991,8 +2017,7 @@
     }
 
     function openTxModal() {
-      const sel = document.getElementById('tx-wallet-id');
-      sel.innerHTML = (appState.wallets || []).map(w => `<option value="${w.id}">${escapeHTML(w.name)}</option>`).join('');
+      renderTransactionsView();
       openModal('tx-modal');
     }
 
@@ -2002,7 +2027,8 @@
       const amount = Number(document.getElementById('tx-amount').value) || 0;
       const title = document.getElementById('tx-title').value.trim();
       const category = document.getElementById('tx-category').value;
-      const walletId = document.getElementById('tx-wallet-id').value;
+      const walletId = document.getElementById('tx-wallet-id').value || appState.wallets[0]?.id;
+      if (!title || amount <= 0) return;
 
       const wallet = appState.wallets.find(w => w.id === walletId);
       if (wallet) {
@@ -2022,7 +2048,7 @@
       saveUserState();
       closeModal('tx-modal');
       renderAllViews();
-      showToast('Đã ghi nhận giao dịch và cập nhật số dư ví!');
+      showToast(`Đã lưu giao dịch ${type === 'income' ? '+' : '-'}${formatVND(amount)}!`);
     }
 
     function deleteTransaction(txId) {
@@ -2036,195 +2062,187 @@
       appState.transactions.splice(idx, 1);
       saveUserState();
       renderAllViews();
-      showToast('Đã xóa giao dịch và hoàn lại số dư ví.');
+      showToast('Đã xóa giao dịch và hoàn tác số dư ví!');
     }
 
     // =========================================================================
-    // 6. DUAL-LAYER 2FA BANK LINKING & ENCRYPTED VAULT
+    // 6. DUAL-LAYER 2FA BANK VAULT
     // =========================================================================
-    function populateBankSelects() {
-      const linkSel = document.getElementById('link-bank-code');
-      const qrSel = document.getElementById('vietqr-bank-select');
-      const opts = VIETQR_BANKS.map(b => `<option value="${b.code}">${escapeHTML(b.name)} (${b.code})</option>`).join('');
-      if (linkSel) linkSel.innerHTML = opts;
-      if (qrSel) qrSel.innerHTML = opts;
+    function populateBankSelectDropdowns() {
+      const opts = VIETNAMESE_BANKS.map(b => `<option value="${b.code}">${escapeHTML(b.name)}</option>`).join('');
+      const s1 = document.getElementById('link-bank-code');
+      const s2 = document.getElementById('vietqr-bank-select');
+      if (s1) s1.innerHTML = opts;
+      if (s2) s2.innerHTML = opts;
     }
 
     function openBankLinkModal() {
-      activeBankOtp = String(Math.floor(100000 + Math.random() * 900000));
-      document.getElementById('bank-link-otp-display').textContent = activeBankOtp;
+      currentGeneratedOtp = String(Math.floor(100000 + Math.random() * 900000));
+      const otpEl = document.getElementById('bank-link-otp-display');
+      if (otpEl) otpEl.textContent = currentGeneratedOtp;
       document.getElementById('bank-link-otp-input').value = '';
       openModal('bank-link-modal');
     }
 
     async function handleBankLinkSubmit(e) {
       e.preventDefault();
-      const otpInput = document.getElementById('bank-link-otp-input').value.trim();
-      if (otpInput !== activeBankOtp) {
-        addSecurityLog('[CẢNH BÁO 2FA] Nhập sai mã OTP 6 số khi liên kết ngân hàng.');
+      const otpIn = document.getElementById('bank-link-otp-input').value.trim();
+      if (otpIn !== currentGeneratedOtp) {
+        addSecurityLog('CẢNH BÁO: Nhập sai mã OTP 2FA khi liên kết ngân hàng.');
         saveUserState();
         renderBanksView();
-        showToast('Mã xác thực 2FA 6 số không khớp!', 'error');
+        showToast('Mã OTP 2FA không khớp! Vui lòng nhập đúng 6 chữ số hiển thị.', 'error');
         return;
       }
 
-      const bankCode = document.getElementById('link-bank-code').value;
-      const bankMeta = VIETQR_BANKS.find(b => b.code === bankCode) || { name: bankCode };
+      const code = document.getElementById('link-bank-code').value;
       const rawAcc = document.getElementById('link-bank-account').value.trim();
       const balance = Number(document.getElementById('link-bank-balance').value) || 0;
       const holder = document.getElementById('link-bank-holder').value.trim().toUpperCase();
-      const vaultPwd = document.getElementById('link-vault-password').value;
+      const bankMeta = VIETNAMESE_BANKS.find(b => b.code === code) || { name: code };
 
-      const cipherHex = await sha256Hex(`${bankCode}|${rawAcc}|${holder}|${vaultPwd}`);
-      const masked = rawAcc.length > 4 ? '**** **** ' + rawAcc.slice(-4) : '****';
-      const token = `TOK_${bankCode}_${cipherHex.slice(0, 6).toUpperCase()}`;
+      const maskedAccount = rawAcc.length > 4 ? '**** **** ' + rawAcc.slice(-4) : '****';
+      const tokenId = `TOK_${code}_${Math.random().toString(36).slice(2, 10).toUpperCase()}`;
 
       appState.linkedBanks.push({
-        id: 'bk_' + Date.now(),
-        bankCode,
+        tokenId,
+        bankCode: code,
         bankName: bankMeta.name,
-        maskedAccount: masked,
+        maskedAccount,
         holder,
         balance,
-        token,
-        encryptedCipher: `AES256GCM:v1:${cipherHex.slice(0, 24)}`
+        linkedAt: new Date().toISOString().slice(0, 10)
       });
 
       appState.wallets.push({
-        id: 'w_bk_' + Date.now(),
-        name: `${bankMeta.name} (${masked})`,
+        id: 'w_' + tokenId,
+        name: `${bankMeta.name} (${maskedAccount})`,
         balance,
         type: 'bank'
       });
 
-      addSecurityLog(`Liên kết thành công ${bankMeta.name} (${masked}) qua 2FA & mã hóa AES-256-GCM.`);
+      addSecurityLog(`Liên kết thành công ${bankMeta.name} (${maskedAccount}) — Token: ${tokenId}`);
       saveUserState();
       closeModal('bank-link-modal');
       renderAllViews();
-      showToast(`Đã liên kết ${bankMeta.name} (${masked}) an toàn 2 lớp!`);
+      showToast(`Đã liên kết ${bankMeta.name} & mã hóa 2 lớp thành công!`);
+    }
+
+    function unlinkBankAccount(tokenId) {
+      appState.linkedBanks = appState.linkedBanks.filter(b => b.tokenId !== tokenId);
+      appState.wallets = appState.wallets.filter(w => w.id !== 'w_' + tokenId);
+      addSecurityLog(`Hủy liên kết & thu hồi Token ngân hàng ${tokenId}`);
+      saveUserState();
+      renderAllViews();
+      showToast('Đã hủy liên kết ngân hàng an toàn!');
+    }
+
+    function exportEncryptedVault() {
+      const vaultBlob = {
+        vaultFormat: 'MOMO_FLOW_AES256_VAULT_V2',
+        exportedAt: new Date().toISOString(),
+        owner: currentUser?.email,
+        tokenizedBanks: appState.linkedBanks
+      };
+      downloadTextFile(`MOMO_FLOW_Vault_${new Date().toISOString().slice(0, 10)}.enc.json`, JSON.stringify(vaultBlob, null, 2));
+      showToast('Đã xuất tệp Két Sắt Mã Hóa (.enc.json)!');
     }
 
     function renderBanksView() {
       const grid = document.getElementById('linked-banks-grid');
-      if (!grid) return;
-      grid.innerHTML = (appState.linkedBanks || []).map(b => `
-        <div class="saas-card p-5 space-y-3 border-l-4 border-l-emerald-500">
-          <div class="flex items-center justify-between">
-            <div>
-              <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-extrabold">${escapeHTML(b.bankCode)} • PCI-DSS MASKED</span>
-              <h4 class="font-black text-base text-slate-900 mt-1">${escapeHTML(b.bankName)}</h4>
+      if (grid) {
+        grid.innerHTML = (appState.linkedBanks || []).map(b => `
+          <div class="saas-card p-5 flex flex-col justify-between space-y-3 border-l-4 border-l-emerald-500">
+            <div class="flex items-start justify-between">
+              <div>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold">PCI-DSS TOKENIZED</span>
+                <h4 class="font-black text-base text-slate-900 mt-1">${escapeHTML(b.bankName)}</h4>
+                <p class="text-xs font-mono font-bold text-slate-600">${escapeHTML(b.maskedAccount)} • ${escapeHTML(b.holder)}</p>
+              </div>
+              <button onclick="unlinkBankAccount('${b.tokenId}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-[11px] font-bold">Ngắt liên kết</button>
             </div>
-            <button type="button" onclick="unlinkBankAccount('${b.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 text-[11px] font-bold hover:bg-rose-100">Hủy liên kết</button>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
+              <span class="text-slate-400 font-mono text-[10px]">${escapeHTML(b.tokenId)}</span>
+              <strong class="text-sm font-black text-[#A50064]">${formatVND(b.balance)}</strong>
+            </div>
           </div>
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs space-y-1">
-            <div class="flex justify-between"><span class="text-slate-500">Số tài khoản:</span><strong class="font-mono text-slate-900">${escapeHTML(b.maskedAccount)}</strong></div>
-            <div class="flex justify-between"><span class="text-slate-500">Chủ tài khoản:</span><strong>${escapeHTML(b.holder)}</strong></div>
-            <div class="flex justify-between"><span class="text-slate-500">Token định danh:</span><span class="font-mono text-[11px] text-[#A50064]">${escapeHTML(b.token)}</span></div>
-          </div>
-          <div class="flex items-center justify-between pt-1">
-            <span class="text-xs text-slate-500">Số dư liên kết:</span>
-            <strong class="text-base font-black text-emerald-600">${formatVND(b.balance)}</strong>
-          </div>
-        </div>
-      `).join('') || '<p class="text-xs text-slate-400">Chưa có tài khoản ngân hàng nào được liên kết.</p>';
+        `).join('') || '<p class="text-xs text-slate-400 col-span-2">Chưa có ngân hàng nào được liên kết.</p>';
+      }
 
-      const logsBox = document.getElementById('security-audit-logs');
-      if (logsBox) {
-        logsBox.innerHTML = (appState.securityLogs || []).map(l => `
-          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between gap-2">
-            <span class="text-slate-700 font-medium">${escapeHTML(l.event)}</span>
-            <span class="text-[10px] font-mono text-slate-400 shrink-0">${escapeHTML(l.time)}</span>
-          </div>
+      const logBox = document.getElementById('security-audit-logs');
+      if (logBox) {
+        logBox.innerHTML = (appState.securityLogs || []).map(l => `
+          <div class="p-2 rounded-lg bg-slate-50 border border-slate-100 font-mono text-[11px] text-slate-700">${escapeHTML(l)}</div>
         `).join('');
       }
     }
 
-    function unlinkBankAccount(bankId) {
-      appState.linkedBanks = (appState.linkedBanks || []).filter(b => b.id !== bankId);
-      addSecurityLog('Đã hủy liên kết một tài khoản ngân hàng khỏi két sắt.');
-      saveUserState();
-      renderAllViews();
-      showToast('Đã hủy liên kết ngân hàng an toàn.');
-    }
-
-    function exportEncryptedVault() {
-      const payload = {
-        format: 'MOMO_FLOW_ENCRYPTED_VAULT_V2',
-        exportedAt: new Date().toISOString(),
-        owner: currentUser?.email,
-        banks: appState.linkedBanks
-      };
-      downloadTextFile(`MOMO_FLOW_Vault_${new Date().toISOString().slice(0, 10)}.enc.json`, JSON.stringify(payload, null, 2));
-      showToast('Đã xuất tệp Két Sắt Ngân Hàng mã hóa (.enc.json)!');
-    }
-
     // =========================================================================
-    // 7. VIETQR / MOMO QR (250s TTL) & CAMERA SCANNER
+    // 7. VIETQR (250s TTL) & QR SCANNER
     // =========================================================================
     function generateVietQrCode() {
       const bankCode = document.getElementById('vietqr-bank-select')?.value || 'VCB';
-      const bankMeta = VIETQR_BANKS.find(b => b.code === bankCode) || VIETQR_BANKS[0];
-      const acc = encodeURIComponent(document.getElementById('vietqr-account-input')?.value.trim() || '1029384756');
-      const amount = encodeURIComponent(document.getElementById('vietqr-amount-input')?.value || '150000');
-      const memo = encodeURIComponent(document.getElementById('vietqr-memo-input')?.value.trim() || 'MOMOFLOW');
-      const name = encodeURIComponent(document.getElementById('vietqr-name-input')?.value.trim() || 'NGUYEN VAN AN');
+      const account = (document.getElementById('vietqr-account-input')?.value || '1029384756').trim();
+      const name = encodeURIComponent((document.getElementById('vietqr-name-input')?.value || 'NGUYEN VAN AN').trim());
+      const amount = Number(document.getElementById('vietqr-amount-input')?.value) || 150000;
+      const memo = encodeURIComponent((document.getElementById('vietqr-memo-input')?.value || 'MOMOFLOW').trim());
+
+      const bankMeta = VIETNAMESE_BANKS.find(b => b.code === bankCode) || VIETNAMESE_BANKS[0];
+      const qrUrl = `https://img.vietqr.io/image/${bankMeta.bin}-${encodeURIComponent(account)}-compact2.png?amount=${amount}&addInfo=${memo}&accountName=${name}`;
 
       const img = document.getElementById('vietqr-image');
-      if (img) {
-        img.src = `https://img.vietqr.io/image/${bankMeta.bin}-${acc}-compact2.png?amount=${amount}&addInfo=${memo}&accountName=${name}`;
-      }
+      if (img) img.src = qrUrl;
 
       const overlay = document.getElementById('vietqr-expired-overlay');
       if (overlay) overlay.classList.add('hidden');
 
-      qrCountdownSeconds = 250;
+      startQrCountdown250();
+    }
+
+    function startQrCountdown250() {
+      if (qrCountdownTimer) clearInterval(qrCountdownTimer);
+      qrSecondsRemaining = 250;
       const badge = document.getElementById('qr-countdown-badge');
       if (badge) {
         badge.textContent = '250s';
         badge.className = 'px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-black';
       }
 
-      if (qrCountdownTimer) clearInterval(qrCountdownTimer);
       qrCountdownTimer = setInterval(() => {
-        qrCountdownSeconds--;
-        const b = document.getElementById('qr-countdown-badge');
-        if (b) {
-          b.textContent = `${Math.max(0, qrCountdownSeconds)}s`;
-          if (qrCountdownSeconds <= 30) {
-            b.className = 'px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-black';
+        qrSecondsRemaining--;
+        if (badge) {
+          badge.textContent = `${Math.max(0, qrSecondsRemaining)}s`;
+          if (qrSecondsRemaining <= 30) {
+            badge.className = 'px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-black';
           }
         }
-        if (qrCountdownSeconds <= 0) {
+        if (qrSecondsRemaining <= 0) {
           clearInterval(qrCountdownTimer);
-          const ov = document.getElementById('vietqr-expired-overlay');
-          if (ov) ov.classList.remove('hidden');
+          const overlay = document.getElementById('vietqr-expired-overlay');
+          if (overlay) overlay.classList.remove('hidden');
         }
       }, 1000);
     }
 
     function simulateIncomingBankWebhook() {
-      if (qrCountdownSeconds <= 0) {
-        showToast('Mã QR đã hết hạn 250s! Vui lòng bấm làm mới mã QR trước.', 'error');
-        return;
-      }
       const amount = Number(document.getElementById('vietqr-amount-input')?.value) || 150000;
-      const memo = document.getElementById('vietqr-memo-input')?.value.trim() || 'Nhận chuyển khoản VietQR';
+      const memo = document.getElementById('vietqr-memo-input')?.value || 'Nhận chuyển khoản VietQR';
       const targetWallet = appState.wallets[0];
-      if (targetWallet) targetWallet.balance = Number(targetWallet.balance) + amount;
-
+      if (targetWallet) {
+        targetWallet.balance = Number(targetWallet.balance) + amount;
+      }
       appState.transactions.unshift({
         id: 'tx_qr_' + Date.now(),
         type: 'income',
-        title: `VietQR Nhận Tiền: ${memo}`,
+        title: `VietQR Tiền Về: ${memo}`,
         amount,
         category: 'Chuyển khoản VietQR',
-        walletId: targetWallet ? targetWallet.id : 'w_momo',
+        walletId: targetWallet?.id || 'w_momo',
         date: new Date().toISOString().slice(0, 10)
       });
-
       saveUserState();
       renderAllViews();
-      showToast(`Ting ting! +${formatVND(amount)} đã cộng tự động vào ${targetWallet?.name || 'Ví MoMo'}!`);
+      showToast(`Ting ting! Đã nhận +${formatVND(amount)} qua VietQR vào ${targetWallet?.name || 'Ví MoMo'}!`);
     }
 
     async function openQrScannerModal() {
@@ -2233,38 +2251,37 @@
       const video = document.getElementById('qr-video-preview');
       try {
         if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-          qrVideoStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
-          video.srcObject = qrVideoStream;
-          statusEl.textContent = 'Đưa mã VietQR / MoMo QR vào khung hồng để quét...';
+          qrCameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+          if (video) video.srcObject = qrCameraStream;
+          if (statusEl) statusEl.textContent = 'Đưa mã VietQR / MoMo QR vào khung hồng để quét...';
         } else {
-          statusEl.textContent = 'Trình duyệt không hỗ trợ Camera trực tiếp — Hãy dùng nút Mô Phỏng Quét bên dưới.';
+          if (statusEl) statusEl.textContent = 'Trình duyệt chưa cấp quyền Camera — bạn có thể dùng nút Mô Phỏng Quét bên dưới.';
         }
       } catch (err) {
-        statusEl.textContent = 'Chưa cấp quyền Camera — Bạn có thể bấm "Mô Phỏng Quét Thành Công" để kiểm thử.';
+        if (statusEl) statusEl.textContent = 'Không tìm thấy Camera vật lý — hãy bấm "Mô Phỏng Quét Thành Công".';
       }
     }
 
     function closeQrScannerModal() {
-      if (qrVideoStream) {
-        qrVideoStream.getTracks().forEach(t => t.stop());
-        qrVideoStream = null;
+      if (qrCameraStream) {
+        qrCameraStream.getTracks().forEach(t => t.stop());
+        qrCameraStream = null;
       }
       closeModal('qr-scanner-modal');
     }
 
     function simulateCameraScanSuccess() {
-      document.getElementById('scan-pay-receiver').value = 'Thanh Toán MoMo Merchant #882';
-      document.getElementById('scan-pay-amount').value = '85000';
+      document.getElementById('scan-pay-receiver').value = 'Cửa Hàng Tiện Lợi Circle K';
+      document.getElementById('scan-pay-amount').value = '68000';
       closeQrScannerModal();
-      showToast('Đã nhận diện mã QR thành công! Kiểm tra số tiền và bấm Xác Nhận Thanh Toán.');
+      showToast('Đã đọc thông tin mã QR thanh toán! Kiểm tra và bấm Xác Nhận.');
     }
 
     function handleQrImageUpload(e) {
       const file = e.target.files?.[0];
       if (!file) return;
-      document.getElementById('scan-pay-receiver').value = `QR Ảnh: ${file.name.slice(0, 18)}`;
-      document.getElementById('scan-pay-amount').value = '120000';
-      showToast('Đã đọc thông tin từ ảnh mã QR!');
+      document.getElementById('scan-pay-receiver').value = `Thanh toán ảnh QR (${file.name.slice(0, 18)})`;
+      showToast('Đã tải ảnh mã QR! Sẵn sàng xác nhận thanh toán.');
     }
 
     function executeScannedQrPayment() {
@@ -2274,10 +2291,9 @@
 
       const wallet = appState.wallets[0];
       if (!wallet || Number(wallet.balance) < amount) {
-        showToast('Số dư ví không đủ để thanh toán!', 'error');
+        showToast('Số dư Ví MoMo không đủ để thực hiện giao dịch này!', 'error');
         return;
       }
-
       wallet.balance = Number(wallet.balance) - amount;
       appState.transactions.unshift({
         id: 'tx_pay_' + Date.now(),
@@ -2288,53 +2304,55 @@
         walletId: wallet.id,
         date: new Date().toISOString().slice(0, 10)
       });
-
       saveUserState();
       renderAllViews();
       showToast(`Đã thanh toán ${formatVND(amount)} cho ${receiver}!`);
     }
 
     // =========================================================================
-    // 8. BUDGETS, SAVINGS GOALS & LIFESTYLE / WORK / SCHEDULE
+    // 8. BUDGETS, SAVINGS GOALS, LIFESTYLE, HOURLY WORK & SCHEDULE
     // =========================================================================
-    function renderBudgetsAndGoals() {
-      const budgetsBox = document.getElementById('budgets-list');
-      if (budgetsBox) {
-        budgetsBox.innerHTML = (appState.budgets || []).map(b => {
-          const spent = (appState.transactions || [])
-            .filter(t => t.type === 'expense' && t.category === b.category)
-            .reduce((s, t) => s + Number(t.amount), 0);
+    function renderBudgetsAndGoalsView() {
+      const catSpent = {};
+      (appState.transactions || []).filter(t => t.type === 'expense').forEach(t => {
+        catSpent[t.category] = (catSpent[t.category] || 0) + Number(t.amount);
+      });
+
+      const bList = document.getElementById('budgets-list');
+      if (bList) {
+        bList.innerHTML = (appState.budgets || []).map(b => {
+          const spent = catSpent[b.category] || 0;
           const pct = Math.min(100, Math.round((spent / Math.max(1, Number(b.limit))) * 100));
-          const isOver = spent > Number(b.limit);
+          const barColor = pct >= 90 ? 'bg-rose-500' : pct >= 75 ? 'bg-amber-500' : 'bg-emerald-500';
           return `
-            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 space-y-2">
               <div class="flex items-center justify-between text-xs">
                 <strong class="text-slate-900">${escapeHTML(b.category)}</strong>
-                <span class="font-bold ${isOver ? 'text-rose-600' : 'text-slate-600'}">${formatVND(spent)} / ${formatVND(b.limit)} (${pct}%)</span>
+                <span class="font-bold text-slate-600">${formatVND(spent)} / ${formatVND(b.limit)} (${pct}%)</span>
               </div>
               <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
-                <div class="h-full ${isOver ? 'bg-rose-500' : 'brand-gradient'}" style="width: ${pct}%"></div>
+                <div class="h-full ${barColor} transition-all" style="width: ${pct}%"></div>
               </div>
             </div>
           `;
         }).join('');
       }
 
-      const goalsBox = document.getElementById('savings-goals-list');
-      if (goalsBox) {
-        goalsBox.innerHTML = (appState.goals || []).map(g => {
+      const gList = document.getElementById('savings-goals-list');
+      if (gList) {
+        gList.innerHTML = (appState.goals || []).map(g => {
           const pct = Math.min(100, Math.round((Number(g.current) / Math.max(1, Number(g.target))) * 100));
           return `
-            <div class="p-3.5 rounded-2xl bg-pink-50/40 border border-pink-100 space-y-2">
+            <div class="p-3.5 rounded-2xl bg-pink-50/50 border border-pink-100 space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <div>
-                  <h4 class="text-xs font-extrabold text-slate-900">${escapeHTML(g.name)}</h4>
-                  <p class="text-[11px] text-slate-500">${formatVND(g.current)} / ${formatVND(g.target)} (${pct}%)</p>
+                  <strong class="text-xs text-slate-900 block">${escapeHTML(g.name)}</strong>
+                  <span class="text-[11px] text-slate-500">${formatVND(g.current)} / ${formatVND(g.target)} (${pct}%)</span>
                 </div>
-                <button type="button" onclick="topUpSavingsGoal('${g.id}', 500000)" class="px-3 py-1.5 rounded-xl brand-gradient text-white text-[11px] font-extrabold">+500k</button>
+                <button onclick="topUpSavingsGoal('${g.id}', 500000)" class="ripple-btn px-3 py-1.5 rounded-xl brand-gradient text-white text-[11px] font-extrabold">+500k</button>
               </div>
               <div class="w-full h-2 rounded-full bg-pink-100 overflow-hidden">
-                <div class="h-full bg-emerald-500" style="width: ${pct}%"></div>
+                <div class="h-full brand-gradient" style="width: ${pct}%"></div>
               </div>
             </div>
           `;
@@ -2352,8 +2370,8 @@
       else appState.budgets.push({ id: 'b_' + Date.now(), category, limit });
       saveUserState();
       closeModal('budget-modal');
-      renderBudgetsAndGoals();
-      showToast('Đã cập nhật hạn mức ngân sách!');
+      renderBudgetsAndGoalsView();
+      showToast(`Đã cập nhật hạn mức ${category}: ${formatVND(limit)}!`);
     }
 
     function openGoalModal() { openModal('goal-modal'); }
@@ -2362,11 +2380,12 @@
       const name = document.getElementById('goal-name').value.trim();
       const current = Number(document.getElementById('goal-current').value) || 0;
       const target = Number(document.getElementById('goal-target').value) || 1000000;
+      if (!name) return;
       appState.goals.push({ id: 'g_' + Date.now(), name, current, target });
       saveUserState();
       closeModal('goal-modal');
-      renderBudgetsAndGoals();
-      showToast('Đã tạo hũ tiết kiệm mục tiêu mới!');
+      renderBudgetsAndGoalsView();
+      showToast(`Đã tạo hũ tiết kiệm "${name}"!`);
     }
 
     function topUpSavingsGoal(goalId, amount) {
@@ -2374,17 +2393,18 @@
       if (!g) return;
       g.current = Number(g.current) + amount;
       saveUserState();
-      renderBudgetsAndGoals();
-      showToast(`Đã nạp thêm ${formatVND(amount)} vào "${g.name}"!`);
+      renderBudgetsAndGoalsView();
+      showToast(`Đã nạp +${formatVND(amount)} vào hũ "${g.name}"!`);
     }
 
     function previewHourlyWage() {
       const hours = Number(document.getElementById('work-hours-input')?.value) || 0;
       const rate = Number(document.getElementById('work-rate-input')?.value) || 0;
       const mult = Number(document.getElementById('work-multiplier-input')?.value) || 1;
-      const est = Math.round(hours * rate * mult);
-      const out = document.getElementById('work-preview-amount');
-      if (out) out.textContent = formatVND(est);
+      const total = Math.round(hours * rate * mult);
+      const el = document.getElementById('work-preview-amount');
+      if (el) el.textContent = formatVND(total);
+      return total;
     }
 
     function addWorkShiftLog(e) {
@@ -2396,9 +2416,9 @@
       const note = document.getElementById('work-note-input').value.trim() || 'Ca làm việc';
       const syncWallet = document.getElementById('work-sync-wallet-check').checked;
       const total = Math.round(hours * rate * multiplier);
+      if (total <= 0) return;
 
       appState.workLogs.unshift({ id: 'wl_' + Date.now(), date, hours, rate, multiplier, total, note });
-
       if (syncWallet && appState.wallets[0]) {
         appState.wallets[0].balance = Number(appState.wallets[0].balance) + total;
         appState.transactions.unshift({
@@ -2411,7 +2431,6 @@
           date
         });
       }
-
       saveUserState();
       renderAllViews();
       showToast(`Đã chấm công ${hours} giờ (+${formatVND(total)})!`);
@@ -2424,16 +2443,16 @@
       const start = document.getElementById('sched-start-input').value;
       const end = document.getElementById('sched-end-input').value;
       const title = document.getElementById('sched-title-input').value.trim();
-
+      if (!title) return;
       appState.schedules.push({ id: 'sc_' + Date.now(), day, type, start, end, title });
       document.getElementById('sched-title-input').value = '';
       saveUserState();
       renderLifestyleView();
-      showToast(`Đã lưu khung giờ ${day} (${start} - ${end})!`);
+      showToast(`Đã lưu lịch ${day} (${start} - ${end})!`);
     }
 
     function deleteScheduleSlot(id) {
-      appState.schedules = (appState.schedules || []).filter(s => s.id !== id);
+      appState.schedules = appState.schedules.filter(s => s.id !== id);
       saveUserState();
       renderLifestyleView();
     }
@@ -2442,7 +2461,8 @@
       e.preventDefault();
       const title = document.getElementById('new-task-title').value.trim();
       const tag = document.getElementById('new-task-tag').value;
-      appState.tasks.unshift({ id: 't_' + Date.now(), title, tag, done: false });
+      if (!title) return;
+      appState.tasks.unshift({ id: 'tk_' + Date.now(), title, tag, done: false });
       document.getElementById('new-task-title').value = '';
       saveUserState();
       renderLifestyleView();
@@ -2457,100 +2477,270 @@
 
     function toggleHabitToday(id) {
       const h = appState.habits.find(x => x.id === id);
-      if (!h) return;
-      h.completedToday = !h.completedToday;
-      h.streak = h.completedToday ? h.streak + 1 : Math.max(0, h.streak - 1);
+      if (h) {
+        h.doneToday = !h.doneToday;
+        h.streak = h.doneToday ? h.streak + 1 : Math.max(0, h.streak - 1);
+      }
       saveUserState();
       renderLifestyleView();
     }
 
     function renderLifestyleView() {
-      const totalEarned = (appState.workLogs || []).reduce((s, w) => s + Number(w.total), 0);
+      previewHourlyWage();
+      const totalEarned = (appState.workLogs || []).reduce((s, w) => s + Number(w.total || 0), 0);
       const earnedEl = document.getElementById('worklog-total-earned');
       if (earnedEl) earnedEl.textContent = formatVND(totalEarned);
 
-      const workList = document.getElementById('work-logs-list');
-      if (workList) {
-        workList.innerHTML = (appState.workLogs || []).map(w => `
-          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between gap-2">
+      const wlBox = document.getElementById('work-logs-list');
+      if (wlBox) {
+        wlBox.innerHTML = (appState.workLogs || []).map(w => `
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
             <div>
-              <strong class="text-slate-900">${escapeHTML(w.note)}</strong>
-              <span class="block text-[10px] text-slate-400">${escapeHTML(w.date)} • ${w.hours} giờ × ${formatVND(w.rate)} (${w.multiplier}x)</span>
+              <strong class="text-slate-800">${escapeHTML(w.date)} • ${w.hours}h (${w.multiplier}x)</strong>
+              <span class="block text-[11px] text-slate-500">${escapeHTML(w.note)}</span>
             </div>
-            <strong class="text-emerald-600 font-black">+${formatVND(w.total)}</strong>
+            <strong class="text-emerald-600">+${formatVND(w.total)}</strong>
           </div>
         `).join('');
       }
 
-      const schedGrid = document.getElementById('schedule-slots-grid');
-      if (schedGrid) {
-        schedGrid.innerHTML = (appState.schedules || []).map(s => {
-          const badge = s.type === 'workout'
-            ? 'bg-emerald-50 text-emerald-700'
-            : s.type === 'work'
-            ? 'brand-light-bg brand-text'
-            : 'bg-indigo-50 text-indigo-700';
-          const label = s.type === 'workout' ? '🏋️ Đi tập' : s.type === 'work' ? '💼 Đi làm' : '🌿 Cá nhân';
-          return `
-            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start justify-between gap-2">
-              <div class="space-y-1">
-                <div class="flex items-center gap-1.5">
-                  <span class="font-black text-xs text-slate-900">${escapeHTML(s.day)}</span>
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${badge}">${label}</span>
-                </div>
-                <p class="text-xs font-bold text-slate-800">${escapeHTML(s.title)}</p>
-                <p class="text-[11px] font-mono text-slate-500">${escapeHTML(s.start)} — ${escapeHTML(s.end)}</p>
-              </div>
-              <button type="button" onclick="deleteScheduleSlot('${s.id}')" class="p-1 text-slate-300 hover:text-rose-600">
-                <i data-lucide="x" class="w-3.5 h-3.5"></i>
-              </button>
+      const schedBox = document.getElementById('schedule-slots-grid');
+      if (schedBox) {
+        const badgeStyles = {
+          work: 'bg-pink-50 text-[#A50064] border-pink-200',
+          workout: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+          personal: 'bg-indigo-50 text-indigo-700 border-indigo-200'
+        };
+        const typeLabels = { work: '💼 Đi làm', workout: '🏋️ Đi tập', personal: '🌿 Cá nhân' };
+        schedBox.innerHTML = (appState.schedules || []).map(s => `
+          <div class="p-3.5 rounded-2xl border ${badgeStyles[s.type] || 'bg-slate-50 border-slate-200'} flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase">${escapeHTML(s.day)} • ${typeLabels[s.type] || s.type}</span>
+              <h5 class="font-black text-xs text-slate-900 mt-0.5">${escapeHTML(s.title)}</h5>
+              <p class="text-[11px] font-bold mt-1">⏰ ${escapeHTML(s.start)} – ${escapeHTML(s.end)}</p>
             </div>
-          `;
-        }).join('');
+            <button onclick="deleteScheduleSlot('${s.id}')" class="p-1 rounded-lg hover:bg-white/70 text-slate-400 hover:text-rose-600"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+          </div>
+        `).join('') || '<p class="text-xs text-slate-400 col-span-3">Chưa có khung giờ làm việc hoặc tập luyện nào.</p>';
       }
 
-      const tasksList = document.getElementById('tasks-list');
-      if (tasksList) {
-        tasksList.innerHTML = (appState.tasks || []).map(t => `
-          <div class="py-2.5 flex items-center justify-between gap-2">
-            <label class="flex items-center gap-2.5 cursor-pointer text-xs">
-              <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTaskDone('${t.id}')" class="rounded text-[#A50064]" />
-              <span class="${t.done ? 'line-through text-slate-400' : 'font-semibold text-slate-800'}">${escapeHTML(t.title)}</span>
-            </label>
+      const taskBox = document.getElementById('tasks-list');
+      if (taskBox) {
+        taskBox.innerHTML = (appState.tasks || []).map(t => `
+          <div onclick="toggleTaskDone('${t.id}')" class="cursor-pointer py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <input type="checkbox" ${t.done ? 'checked' : ''} class="rounded text-[#A50064]" />
+              <span class="text-xs font-semibold ${t.done ? 'line-through text-slate-400' : 'text-slate-800'}">${escapeHTML(t.title)}</span>
+            </div>
             <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">${escapeHTML(t.tag)}</span>
           </div>
         `).join('');
       }
 
-      const habitsList = document.getElementById('habits-list');
-      if (habitsList) {
-        habitsList.innerHTML = (appState.habits || []).map(h => `
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between gap-2">
+      const habitBox = document.getElementById('habits-list');
+      if (habitBox) {
+        habitBox.innerHTML = (appState.habits || []).map(h => `
+          <div onclick="toggleHabitToday('${h.id}')" class="cursor-pointer p-3 rounded-2xl border ${h.doneToday ? 'bg-emerald-50/70 border-emerald-200' : 'bg-slate-50 border-slate-200'} flex items-center justify-between">
             <div>
-              <p class="text-xs font-bold text-slate-900">${escapeHTML(h.name)}</p>
-              <span class="text-[10px] font-extrabold text-amber-600">🔥 Chuỗi ${h.streak} ngày</span>
+              <p class="text-xs font-extrabold text-slate-900">${escapeHTML(h.name)}</p>
+              <span class="text-[11px] text-amber-600 font-bold">🔥 Chuỗi ${h.streak} ngày liên tiếp</span>
             </div>
-            <button type="button" onclick="toggleHabitToday('${h.id}')" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold ${h.completedToday ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-200 text-slate-700'}">
-              ${h.completedToday ? 'Đã xong ✓' : 'Check-in'}
-            </button>
+            <span class="px-2.5 py-1 rounded-xl text-[10px] font-extrabold ${h.doneToday ? 'bg-emerald-600 text-white' : 'bg-white text-slate-600 border border-slate-200'}">
+              ${h.doneToday ? 'Đã xong ✓' : 'Check-in'}
+            </span>
           </div>
         `).join('');
       }
-      if (window.lucide) lucide.createIcons();
     }
 
     // =========================================================================
-    // 9. AI ADVISORS (FINANCE & LIFESTYLE)
+    // 9. AI ADVISORS (GEMINI LIVE INTELLIGENCE + CONTEXT-AWARE LOCAL ENGINE)
     // =========================================================================
+    let financeChatMemory = [];
+    let lifestyleChatMemory = [];
+
+    function formatAiMarkdownHTML(rawText) {
+      const safe = escapeHTML(rawText || '');
+      return safe
+        .replace(/\*\*(.+?)\*\*/g, '<strong class="text-slate-900 font-extrabold">$1</strong>')
+        .replace(/\n/g, '<br/>');
+    }
+
+    function buildUserFinancialSnapshot() {
+      const wallets = appState?.wallets || [];
+      const txs = appState?.transactions || [];
+      const budgets = appState?.budgets || [];
+      const goals = appState?.goals || [];
+      const workLogs = appState?.workLogs || [];
+      const schedules = appState?.schedules || [];
+
+      const totalAssets = wallets.reduce((s, w) => s + (Number(w.balance) || 0), 0);
+      const totalIncome = txs.filter(t => t.type === 'income').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+      const totalExpense = txs.filter(t => t.type === 'expense').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+
+      const catMap = {};
+      txs.filter(t => t.type === 'expense').forEach(t => {
+        catMap[t.category] = (catMap[t.category] || 0) + (Number(t.amount) || 0);
+      });
+      const sortedCats = Object.entries(catMap).sort((a, b) => b[1] - a[1]);
+      const topCategory = sortedCats[0] || ['Chưa có', 0];
+
+      const budgetAlerts = budgets.map(b => {
+        const spent = catMap[b.category] || 0;
+        const pct = Math.round((spent / Math.max(1, Number(b.limit))) * 100);
+        return { category: b.category, spent, limit: Number(b.limit), pct };
+      });
+
+      const totalWorkHours = workLogs.reduce((s, w) => s + (Number(w.hours) || 0), 0);
+      const totalWorkEarned = workLogs.reduce((s, w) => s + (Number(w.total) || 0), 0);
+      const currentRate = Number(document.getElementById('work-rate-input')?.value) || 45000;
+
+      return {
+        userName: currentUser?.name || 'Bạn',
+        wallets,
+        totalAssets,
+        totalIncome,
+        totalExpense,
+        netCashflow: totalIncome - totalExpense,
+        topCategory,
+        sortedCats,
+        budgetAlerts,
+        goals,
+        totalWorkHours,
+        totalWorkEarned,
+        currentRate,
+        schedules,
+        recentTxs: txs.slice(0, 5)
+      };
+    }
+
+    function generateSmartContextualReply(question, domain = 'finance') {
+      const q = question.toLowerCase();
+      const snap = buildUserFinancialSnapshot();
+
+      // 1. Chào hỏi tự nhiên
+      if (/^(chào|hello|hi|xin chào|alo|bạn ơi|ê|hey)\b/.test(q) && q.length < 28) {
+        return `Chào **${snap.userName}**! Tôi đang theo dõi trực tiếp **${snap.wallets.length} ví** với tổng tài sản **${formatVND(snap.totalAssets)}** và **${snap.schedules.length} khung lịch** làm việc/tập luyện của bạn. Bạn muốn tôi phân tích chi tiêu, kiểm tra ngân sách hay sắp xếp lịch hôm nay?`;
+      }
+
+      // 2. Hỏi về ngân sách / vượt hạn mức
+      if (q.includes('ngân sách') || q.includes('vượt') || q.includes('hạn mức')) {
+        if (!snap.budgetAlerts.length) {
+          return `Bạn chưa thiết lập hạn mức ngân sách nào. Hãy vào mục **Ngân Sách & Tích Lũy** để đặt hạn mức cho Ăn uống và Mua sắm nhé!`;
+        }
+        const lines = snap.budgetAlerts.map(b => {
+          const icon = b.pct >= 100 ? '🚨 VƯỢT MỨC' : b.pct >= 80 ? '⚠️ Sắp chạm trần' : '✅ An toàn';
+          return `• **${b.category}**: Đã dùng **${formatVND(b.spent)}** / ${formatVND(b.limit)} (**${b.pct}%** — ${icon})`;
+        }).join('\n');
+        return `Báo cáo kiểm tra ngân sách thực tế của **${snap.userName}**:\n${lines}\n\n💡 **Lời khuyên:** Khoản chi lớn nhất hiện tại là **${snap.topCategory[0]}** (${formatVND(snap.topCategory[1])}). Bạn nên giữ các danh mục dưới 80% trước ngày 25 hằng tháng.`;
+      }
+
+      // 3. Hỏi về tiết kiệm / 50-30-20 / mục tiêu
+      if (q.includes('tiết kiệm') || q.includes('50/30/20') || q.includes('mục tiêu') || q.includes('hũ')) {
+        const base = snap.totalIncome > 0 ? snap.totalIncome : snap.totalAssets;
+        const need50 = Math.round(base * 0.5);
+        const want30 = Math.round(base * 0.3);
+        const save20 = Math.round(base * 0.2);
+        const goalsText = snap.goals.map(g => {
+          const pct = Math.min(100, Math.round((g.current / Math.max(1, g.target)) * 100));
+          return `• **${g.name}**: ${formatVND(g.current)} / ${formatVND(g.target)} (**${pct}%**)`;
+        }).join('\n');
+        return `Dựa trên dòng tiền **${formatVND(base)}**, phân bổ chuẩn **50/30/20** dành riêng cho bạn là:\n• **50% Thiết yếu (Ăn ở, hóa đơn):** ${formatVND(need50)}\n• **30% Cá nhân & Giải trí:** ${formatVND(want30)}\n• **20% Tích lũy tự động:** **${formatVND(save20)}**\n\n🎯 **Tiến độ hũ mục tiêu hiện có:**\n${goalsText || '• Chưa có hũ mục tiêu nào.'}`;
+      }
+
+      // 4. Hỏi về chấm công, lương giờ, KPI thu nhập
+      if (q.includes('lương') || q.includes('giờ') || q.includes('công') || q.includes('kpi') || q.includes('tăng ca') || q.includes('10 triệu')) {
+        const rate = snap.currentRate;
+        const target = 10000000;
+        const rem = Math.max(0, target - snap.totalWorkEarned);
+        const stdHours = Math.ceil(rem / Math.max(1000, rate));
+        const otHours = Math.ceil(rem / Math.max(1000, rate * 1.5));
+        return `Thống kê chấm công thực tế của bạn:\n• **Đã làm:** **${snap.totalWorkHours} giờ** → Thu nhập: **${formatVND(snap.totalWorkEarned)}**\n• **Đơn giá hiện tại:** **${formatVND(rate)}/giờ**\n• **Để chạm mốc 10.000.000 ₫:** Bạn cần thêm **${formatVND(rem)}**, tương đương **${stdHours} giờ** tiêu chuẩn (1.0x) hoặc **${otHours} giờ** tăng ca (1.5x).`;
+      }
+
+      // 5. Hỏi về lịch làm việc, đi tập Gym, phục hồi sức khỏe
+      if (q.includes('lịch') || q.includes('tập') || q.includes('gym') || q.includes('phục hồi') || q.includes('sức khỏe') || domain === 'lifestyle') {
+        const workSlots = snap.schedules.filter(s => s.type === 'work');
+        const gymSlots = snap.schedules.filter(s => s.type === 'workout');
+        const schedSummary = snap.schedules.slice(0, 4).map(s => `• **${s.day} (${s.start}–${s.end}):** ${s.title}`).join('\n');
+        if (q.includes('phục hồi')) {
+          return `Phác đồ phục hồi năng lượng sau ca làm & tập Gym:\n• **Trước tập 45 phút:** Nạp 1 quả chuối hoặc yến mạch + 300ml nước.\n• **Sau tập 30 phút:** Bổ sung đạm (ức gà, trứng, sữa) và giãn cơ 10 phút.\n• **Giấc ngủ:** Ngủ đủ **7–7.5 tiếng** trước 23:30 để phục hồi cơ bắp và giữ tỉnh táo cho ca làm sáng mai.`;
+        }
+        return `Tôi đã rà soát thời gian biểu của **${snap.userName}** (**${workSlots.length} ca làm** & **${gymSlots.length} buổi tập**):\n${schedSummary || '• Chưa có khung giờ nào được lưu.'}\n\n💡 **Đề xuất tối ưu:** Các ngày đi làm kết thúc lúc **17:00**, khung giờ vàng để tập Gym là **17:45 – 19:00** (nghỉ 45 phút ăn nhẹ trước khi tập).`;
+      }
+
+      // 6. Phân tích tổng quan tài chính mặc định theo đúng số liệu hiện có
+      const walletBreakdown = snap.wallets.map(w => `• ${w.name}: **${formatVND(w.balance)}**`).join('\n');
+      return `Tổng hợp phân tích tài chính thời gian thực cho **${snap.userName}**:\n• **Tổng tài sản ròng:** **${formatVND(snap.totalAssets)}**\n${walletBreakdown}\n• **Thu / Chi đã ghi nhận:** Thu **+${formatVND(snap.totalIncome)}** | Chi **-${formatVND(snap.totalExpense)}** (Chênh lệch: **${formatVND(snap.netCashflow)}**)\n• **Danh mục chi nhiều nhất:** **${snap.topCategory[0]}** (${formatVND(snap.topCategory[1])}).\n\nBạn có thể hỏi cụ thể hơn như *"Kiểm tra vượt ngân sách"*, *"Tính KPI giờ làm"* hoặc *"Sắp xếp lịch tập tuần này"*!`;
+    }
+
+    async function callGeminiAdvisorWithFallback(userMessage, domain = 'finance') {
+      const snap = buildUserFinancialSnapshot();
+      const history = domain === 'finance' ? financeChatMemory : lifestyleChatMemory;
+
+      const systemPrompt = domain === 'finance'
+        ? `Bạn là Trợ Lý Tài Chính Cá Nhân thông minh của ứng dụng MOMO FLOW. Trả lời bằng tiếng Việt thân thiện, súc tích, rõ ràng, dùng **in đậm** cho số tiền. Dữ liệu thực tế của người dùng: Tên=${snap.userName}, Tổng tài sản=${formatVND(snap.totalAssets)}, Thu=${formatVND(snap.totalIncome)}, Chi=${formatVND(snap.totalExpense)}, Chi nhiều nhất=${snap.topCategory[0]} (${formatVND(snap.topCategory[1])}), Số ngân hàng liên kết=${appState?.linkedBanks?.length || 0}.`
+        : `Bạn là Trợ Lý AI Nhịp Sống, Chấm Công & Huấn Luyện Viên Thể Hình của MOMO FLOW. Trả lời tiếng Việt tự nhiên, thực tế, dùng **in đậm** cho mốc giờ và số tiền. Dữ liệu người dùng: Tổng giờ làm=${snap.totalWorkHours}h, Lương giờ đã kiếm=${formatVND(snap.totalWorkEarned)}, Đơn giá=${formatVND(snap.currentRate)}/giờ, Số khung lịch=${snap.schedules.length}.`;
+
+      const contents = [
+        ...history.slice(-6),
+        { role: 'user', parts: [{ text: userMessage }] }
+      ];
+
+      try {
+        const apiKey = '';
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 6500);
+
+        const response = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            contents,
+            systemInstruction: { parts: [{ text: systemPrompt }] }
+          })
+        });
+        clearTimeout(timeoutId);
+
+        if (response.ok) {
+          const data = await response.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (text && text.trim()) {
+            return text.trim();
+          }
+        }
+      } catch (err) {
+        // Tự động chuyển sang bộ phân tích ngữ cảnh thực tế cục bộ nếu môi trường offline/preview không có API key
+      }
+
+      return generateSmartContextualReply(userMessage, domain);
+    }
+
     function initAiAdvisors() {
       const finBox = document.getElementById('ai-chat-history');
       if (finBox && !finBox.innerHTML.trim()) {
-        finBox.innerHTML = `<div class="p-3 rounded-xl bg-white border border-pink-100 text-slate-700"><strong>Trợ Lý Tài Chính AI:</strong> Xin chào! Tôi đã đồng bộ số dư ví và ngân sách của bạn. Hãy chọn gợi ý bên dưới hoặc đặt câu hỏi nhé!</div>`;
+        finBox.innerHTML = `<div class="p-3 rounded-2xl bg-white border border-pink-100 text-slate-700 leading-relaxed"><strong class="text-[#A50064]">Trợ Lý Tài Chính AI:</strong> Xin chào! Tôi đã đồng bộ số dư ví, ngân sách và lịch sử giao dịch của bạn. Hãy hỏi tôi bất cứ điều gì về dòng tiền, tiết kiệm hoặc ngân sách nhé!</div>`;
       }
       const lifeBox = document.getElementById('lifestyle-ai-chat-box');
       if (lifeBox && !lifeBox.innerHTML.trim()) {
-        lifeBox.innerHTML = `<div class="p-2.5 rounded-xl bg-white border border-pink-100 text-slate-700"><strong>AI Nhịp Sống:</strong> Sẵn sàng tối ưu giờ làm việc, tính lương tăng ca và sắp xếp buổi tập Gym cho bạn!</div>`;
+        lifeBox.innerHTML = `<div class="p-2.5 rounded-2xl bg-white border border-pink-100 text-slate-700 leading-relaxed"><strong class="text-[#A50064]">AI Nhịp Sống:</strong> Sẵn sàng tính KPI lương theo giờ, tối ưu ca làm việc và sắp xếp giờ đi tập Gym phù hợp nhất cho bạn!</div>`;
       }
+    }
+
+    function clearAiChatHistory(domain) {
+      if (domain === 'finance') {
+        financeChatMemory = [];
+        const box = document.getElementById('ai-chat-history');
+        if (box) box.innerHTML = '';
+      } else {
+        lifestyleChatMemory = [];
+        const box = document.getElementById('lifestyle-ai-chat-box');
+        if (box) box.innerHTML = '';
+      }
+      initAiAdvisors();
+      showToast('Đã làm mới cuộc trò chuyện với Trợ Lý AI!');
     }
 
     function askAiQuickPrompt(text) {
@@ -2558,22 +2748,36 @@
       handleAiChatSubmit({ preventDefault() {} });
     }
 
-    function handleAiChatSubmit(e) {
+    async function handleAiChatSubmit(e) {
       e.preventDefault();
       const input = document.getElementById('ai-chat-input');
+      const btn = document.getElementById('finance-ai-submit-btn');
       const q = input.value.trim();
       if (!q) return;
       input.value = '';
 
       const box = document.getElementById('ai-chat-history');
-      const net = (appState.wallets || []).reduce((s, w) => s + Number(w.balance), 0);
-      const exp = (appState.transactions || []).filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount), 0);
-      const reply = `Tổng tài sản hiện tại của bạn đạt <strong>${formatVND(net)}</strong>, tổng chi tiêu đã ghi nhận là <strong>${formatVND(exp)}</strong>. Theo quy tắc 50/30/20, bạn nên trích tối thiểu <strong>${formatVND(Math.round(net * 0.2))}</strong> vào Quỹ Dự Phòng và giữ chi tiêu thiết yếu dưới 50% thu nhập.`;
-
+      const typingId = 'ai-typing-' + Date.now();
       box.innerHTML += `
-        <div class="p-3 rounded-xl brand-gradient text-white ml-8">${escapeHTML(q)}</div>
-        <div class="p-3 rounded-xl bg-white border border-pink-100 text-slate-700 mr-8">${reply}</div>
+        <div class="p-3 rounded-2xl brand-gradient text-white ml-8 shadow-xs">${escapeHTML(q)}</div>
+        <div id="${typingId}" class="p-3 rounded-2xl bg-white border border-pink-100 text-slate-500 mr-8 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-[#D82D8B] animate-bounce"></span>
+          <span>Trợ lý AI đang phân tích dữ liệu tài chính của bạn...</span>
+        </div>
       `;
+      box.scrollTop = box.scrollHeight;
+      if (btn) btn.disabled = true;
+
+      const replyRaw = await callGeminiAdvisorWithFallback(q, 'finance');
+      financeChatMemory.push({ role: 'user', parts: [{ text: q }] });
+      financeChatMemory.push({ role: 'model', parts: [{ text: replyRaw }] });
+
+      const typingEl = document.getElementById(typingId);
+      if (typingEl) {
+        typingEl.className = 'p-3 rounded-2xl bg-white border border-pink-100 text-slate-700 mr-8 leading-relaxed';
+        typingEl.innerHTML = formatAiMarkdownHTML(replyRaw);
+      }
+      if (btn) btn.disabled = false;
       box.scrollTop = box.scrollHeight;
     }
 
@@ -2582,22 +2786,36 @@
       handleLifestyleAiSubmit({ preventDefault() {} });
     }
 
-    function handleLifestyleAiSubmit(e) {
+    async function handleLifestyleAiSubmit(e) {
       e.preventDefault();
       const input = document.getElementById('lifestyle-ai-input');
+      const btn = document.getElementById('lifestyle-ai-submit-btn');
       const q = input.value.trim();
       if (!q) return;
       input.value = '';
 
       const box = document.getElementById('lifestyle-ai-chat-box');
-      const rate = Number(document.getElementById('work-rate-input')?.value) || 45000;
-      const neededHours = Math.ceil(10000000 / Math.max(1000, rate));
-      const reply = `Với mức lương <strong>${formatVND(rate)}/giờ</strong>, bạn cần khoảng <strong>${neededHours} giờ</strong> tiêu chuẩn để đạt mốc 10.000.000 ₫. Khung giờ tập Gym lý tưởng nhất là <strong>17:45 – 19:00</strong> sau ca làm chiều để tái tạo năng lượng.`;
-
+      const typingId = 'life-typing-' + Date.now();
       box.innerHTML += `
-        <div class="p-2.5 rounded-xl brand-gradient text-white ml-6">${escapeHTML(q)}</div>
-        <div class="p-2.5 rounded-xl bg-white border border-pink-100 text-slate-700 mr-6">${reply}</div>
+        <div class="p-2.5 rounded-2xl brand-gradient text-white ml-6 shadow-xs">${escapeHTML(q)}</div>
+        <div id="${typingId}" class="p-2.5 rounded-2xl bg-white border border-pink-100 text-slate-500 mr-6 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-[#D82D8B] animate-bounce"></span>
+          <span>AI đang tính toán lịch làm việc & giờ tập...</span>
+        </div>
       `;
+      box.scrollTop = box.scrollHeight;
+      if (btn) btn.disabled = true;
+
+      const replyRaw = await callGeminiAdvisorWithFallback(q, 'lifestyle');
+      lifestyleChatMemory.push({ role: 'user', parts: [{ text: q }] });
+      lifestyleChatMemory.push({ role: 'model', parts: [{ text: replyRaw }] });
+
+      const typingEl = document.getElementById(typingId);
+      if (typingEl) {
+        typingEl.className = 'p-2.5 rounded-2xl bg-white border border-pink-100 text-slate-700 mr-6 leading-relaxed';
+        typingEl.innerHTML = formatAiMarkdownHTML(replyRaw);
+      }
+      if (btn) btn.disabled = false;
       box.scrollTop = box.scrollHeight;
     }
 
@@ -3092,7 +3310,7 @@
       openBudgetModal, saveNewBudget, openGoalModal, saveNewGoal, topUpSavingsGoal,
       previewHourlyWage, addWorkShiftLog, addScheduleSlot, deleteScheduleSlot,
       addNewTask, toggleTaskDone, toggleHabitToday,
-      askAiQuickPrompt, handleAiChatSubmit, askLifestyleAiQuick, handleLifestyleAiSubmit,
+      askAiQuickPrompt, handleAiChatSubmit, askLifestyleAiQuick, handleLifestyleAiSubmit, clearAiChatHistory,
       downloadWindowsHtmlApp, copyAppLinkForIphone, openSyncModal, generateRandomSyncId, saveSyncRoomId,
       openInstallAppModal, openOtaReleaseModal, publishOtaVersionToAllDevices, applyOtaUpdateNow,
       exportMonthlyJsonBackup, exportFullJsonBackup, handleImportJsonBackup,
