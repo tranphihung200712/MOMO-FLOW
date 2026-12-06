@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MOMO FLOW — Siêu Ứng Dụng Tài Chính & Nhịp Sống Thông Minh</title>
 
+  <!-- Ẩn cảnh báo "cdn.tailwindcss.com should not be used in production" (chỉ là thông báo, không ảnh hưởng hoạt động) -->
+  <script>
+    (function () {
+      var origWarn = console.warn;
+      console.warn = function () {
+        var first = arguments[0];
+        if (typeof first === 'string' && first.indexOf('cdn.tailwindcss.com should not be used in production') !== -1) return;
+        return origWarn.apply(console, arguments);
+      };
+    })();
+  </script>
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -773,7 +785,7 @@
                 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="text-[11px] font-bold text-indigo-600 hover:underline">Lấy khóa miễn phí tại Google AI Studio ↗</a>
               </div>
               <div class="flex flex-col sm:flex-row gap-2">
-                <input type="password" id="gemini-user-api-key-input" placeholder="Dán mã Gemini API Key của bạn vào đây (VD: AIzaSy...)..." class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-pink-200 text-xs font-mono" />
+                <input type="password" id="gemini-user-api-key-input" placeholder="Dán mã Gemini API Key của bạn vào đây (VD: AQ...)..." class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-pink-200 text-xs font-mono" />
                 <button type="button" onclick="saveUserGeminiApiKey()" class="px-4 py-2 rounded-xl brand-gradient text-white text-xs font-extrabold">Lưu Khóa AI</button>
                 <button type="button" onclick="clearUserGeminiApiKey()" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-600 text-xs font-bold">Xóa</button>
               </div>
@@ -813,7 +825,7 @@
               <div class="p-4 rounded-2xl bg-pink-50/60 border border-pink-200 space-y-3">
                 <label class="block text-xs font-extrabold text-[#A50064]">Nhập Mã Gemini API Key Của Bạn:</label>
                 <div class="relative">
-                  <input type="password" id="settings-gemini-api-key-input" placeholder="Dán mã khóa bắt đầu bằng AIzaSy..." class="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-white border border-pink-200 text-xs font-mono font-bold text-slate-800 focus:outline-none focus:border-[#D82D8B]" />
+                  <input type="password" id="settings-gemini-api-key-input" placeholder="Dán mã khóa bắt đầu bằng AQ..." class="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-white border border-pink-200 text-xs font-mono font-bold text-slate-800 focus:outline-none focus:border-[#D82D8B]" />
                   <button type="button" onclick="togglePasswordVisibility('settings-gemini-api-key-input', this)" title="Hiện / Ẩn API Key" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-[#A50064]">
                     <i data-lucide="eye" class="w-4 h-4"></i>
                   </button>
@@ -841,7 +853,7 @@
                 <ol class="list-decimal list-inside space-y-1 text-[11px] text-slate-600 leading-relaxed pt-1">
                   <li>Bấm nút <strong>"Mở Google AI Studio ↗"</strong> và đăng nhập bằng tài khoản Gmail bất kỳ.</li>
                   <li>Bấm nút màu xanh <strong>"Create API key" (Tạo khóa API)</strong> trên màn hình.</li>
-                  <li>Bấm <strong>Copy</strong> đoạn mã vừa tạo (có dạng <code class="px-1 py-0.5 rounded bg-white border text-[#A50064]">AIzaSy...</code>).</li>
+                  <li>Bấm <strong>Copy</strong> đoạn mã vừa tạo (có dạng <code class="px-1 py-0.5 rounded bg-white border text-[#A50064]">AQ...</code>).</li>
                   <li>Quay lại đây, dán vào ô bên trái và bấm <strong>"Lưu &amp; Kích Hoạt AI"</strong> là xong!</li>
                 </ol>
               </div>
@@ -3607,17 +3619,95 @@
     let lifestyleChatMemory = [];
     let lastLocalReplySignature = '';
 
+    // --- Bộ xử lý Gemini API Key: làm sạch khóa, gọi API có dự phòng model, báo lỗi rõ ràng ---
+    const GEMINI_MODEL_CANDIDATES = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-flash-latest'];
+
+    // Làm sạch khóa dán vào: bỏ khoảng trắng, xuống dòng, dấu nháy, ký tự vô hình, tiền tố "key=" / "Bearer "
+    function sanitizeGeminiKey(raw) {
+      let s = String(raw || '')
+        .replace(/[​-‍﻿ ]/g, '')
+        .trim();
+      const found = s.match(/AIza[0-9A-Za-z_\-]{30,}/);
+      if (found) return found[0];
+      s = s.replace(/^(key\s*=\s*|bearer\s+)/i, '').replace(/^["'`]+|["'`]+$/g, '').replace(/\s+/g, '');
+      return s;
+    }
+
+    function getStoredGeminiKey() {
+      return sanitizeGeminiKey(safeStorage.get(USER_GEMINI_KEY_STORAGE) || '');
+    }
+
+    function isLikelyGeminiKey(key) {
+      // Chấp nhận khóa định dạng mới của Google AI Studio bắt đầu bằng AQ.
+      return /^AQ[A-Za-z0-9._\-]{20,}$/.test(key || '');
+    }
+
+    function describeGeminiError(status, message) {
+      const msg = String(message || '').toLowerCase();
+      if (status === 0) return 'Không kết nối được tới Google AI (mất mạng, bị chặn hoặc quá thời gian chờ).';
+      if (status === 400 && (msg.includes('api key') || msg.includes('api_key'))) return 'Khóa API không đúng định dạng hoặc không tồn tại. Hãy copy lại toàn bộ mã khóa từ Google AI Studio.';
+      if (status === 400 && msg.includes('location')) return 'Khu vực của bạn chưa được hỗ trợ Gemini API.';
+      if (status === 400) return 'Yêu cầu bị từ chối (400): ' + (message || 'dữ liệu gửi đi chưa hợp lệ.');
+      if (status === 401) return 'Khóa API không được chấp nhận (401).';
+      if (status === 403) return 'Khóa API bị từ chối (403): khóa bị khóa/thu hồi, chưa bật Generative Language API, hoặc bị giới hạn domain/IP.';
+      if (status === 404) return 'Model Gemini không khả dụng với khóa này (404).';
+      if (status === 429) return 'Khóa đã hết hạn mức miễn phí tạm thời (429). Vui lòng thử lại sau ít phút.';
+      if (status >= 500) return 'Máy chủ Google AI đang bận (' + status + '). Vui lòng thử lại sau.';
+      return 'Lỗi kết nối Gemini (' + status + ').';
+    }
+
+    // Gọi Gemini: thử lần lượt các model, gửi khóa qua header (không lộ trên URL)
+    async function callGeminiRaw(apiKey, payload, timeoutMs = 25000) {
+      let last = { ok: false, status: 0, message: '' };
+      for (const model of GEMINI_MODEL_CANDIDATES) {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          const response = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+              signal: controller.signal,
+              body: JSON.stringify(payload)
+            }
+          );
+          clearTimeout(timeoutId);
+
+          let data = null;
+          try { data = await response.json(); } catch (e) {}
+
+          if (response.ok) {
+            const parts = data?.candidates?.[0]?.content?.parts || [];
+            const text = parts.map(p => p?.text || '').join('').trim();
+            if (text) return { ok: true, status: 200, text, model };
+            last = { ok: false, status: 200, message: data?.promptFeedback?.blockReason ? 'Nội dung bị bộ lọc an toàn chặn.' : 'Gemini không trả về nội dung.' };
+            continue;
+          }
+
+          const apiMsg = data?.error?.message || '';
+          last = { ok: false, status: response.status, message: apiMsg };
+          // Lỗi khóa / quyền / hạn mức: đổi model cũng không giúp được -> dừng ngay
+          if ([400, 401, 403, 429].includes(response.status) && !/model/i.test(apiMsg)) break;
+        } catch (err) {
+          clearTimeout(timeoutId);
+          last = { ok: false, status: 0, message: String(err && err.message || '') };
+        }
+      }
+      return { ok: false, status: last.status, message: last.message, friendly: describeGeminiError(last.status, last.message) };
+    }
+
     function toggleGeminiApiKeyBar() {
       const bar = document.getElementById('gemini-api-key-bar');
       if (!bar) return;
       bar.classList.toggle('hidden');
-      const saved = safeStorage.get(USER_GEMINI_KEY_STORAGE) || '';
+      const saved = getStoredGeminiKey();
       const input = document.getElementById('gemini-user-api-key-input');
       if (input && saved) input.value = saved;
     }
 
     function updateGeminiKeyBadge() {
-      const saved = safeStorage.get(USER_GEMINI_KEY_STORAGE) || '';
+      const saved = getStoredGeminiKey();
       const lbl = document.getElementById('ai-key-status-label');
       if (lbl) {
         lbl.textContent = saved ? 'Gemini Live: Đã kết nối ✓' : 'Kết nối Gemini AI Key';
@@ -3639,9 +3729,13 @@
     }
 
     function saveUserGeminiApiKey() {
-      const val = (document.getElementById('gemini-user-api-key-input')?.value || '').trim();
+      const val = sanitizeGeminiKey(document.getElementById('gemini-user-api-key-input')?.value || '');
       if (!val) {
         showToast('Vui lòng dán mã Gemini API Key hợp lệ!', 'error');
+        return;
+      }
+      if (!isLikelyGeminiKey(val)) {
+        showToast('Mã khóa chưa đúng định dạng (quá ngắn hoặc có ký tự lạ). Hãy copy lại đầy đủ từ Google AI Studio!', 'error');
         return;
       }
       safeStorage.set(USER_GEMINI_KEY_STORAGE, val);
@@ -3653,12 +3747,18 @@
     }
 
     function saveSettingsGeminiApiKey() {
-      const val = (document.getElementById('settings-gemini-api-key-input')?.value || '').trim();
+      const val = sanitizeGeminiKey(document.getElementById('settings-gemini-api-key-input')?.value || '');
       if (!val) {
-        showToast('Vui lòng nhập mã Gemini API Key (AIzaSy...)!', 'error');
+        showToast('Vui lòng nhập mã Gemini API Key bắt đầu bằng AQ!', 'error');
+        return;
+      }
+      if (!isLikelyGeminiKey(val)) {
+        showToast('Mã khóa chưa đúng định dạng (quá ngắn hoặc có ký tự lạ). Hãy copy lại đầy đủ từ Google AI Studio!', 'error');
         return;
       }
       safeStorage.set(USER_GEMINI_KEY_STORAGE, val);
+      const settingsInputEl = document.getElementById('settings-gemini-api-key-input');
+      if (settingsInputEl) settingsInputEl.value = val;
       const chatInput = document.getElementById('gemini-user-api-key-input');
       if (chatInput) chatInput.value = val;
       updateGeminiKeyBadge();
@@ -3666,32 +3766,34 @@
     }
 
     async function testGeminiApiKeyConnection() {
-      const val = (
+      const val = sanitizeGeminiKey(
         document.getElementById('settings-gemini-api-key-input')?.value ||
         safeStorage.get(USER_GEMINI_KEY_STORAGE) ||
         ''
-      ).trim();
+      );
       if (!val) {
         showToast('Vui lòng dán mã Gemini API Key trước khi kiểm tra!', 'error');
+        return;
+      }
+      if (!isLikelyGeminiKey(val)) {
+        showToast('Mã khóa chưa đúng định dạng (quá ngắn hoặc có ký tự lạ). Hãy copy lại đầy đủ!', 'error');
         return;
       }
       const btn = document.getElementById('test-ai-key-btn');
       if (btn) btn.disabled = true;
       showToast('Đang kiểm tra kết nối tới máy chủ Google Gemini...');
       try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(val)}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ role: 'user', parts: [{ text: 'Trả lời ngắn gọn 1 câu: Kết nối thành công.' }] }]
-          })
-        });
-        if (res.ok) {
+        const result = await callGeminiRaw(val, {
+          contents: [{ role: 'user', parts: [{ text: 'Trả lời ngắn gọn 1 câu: Kết nối thành công.' }] }]
+        }, 20000);
+        if (result.ok) {
           safeStorage.set(USER_GEMINI_KEY_STORAGE, val);
+          const settingsInputEl = document.getElementById('settings-gemini-api-key-input');
+          if (settingsInputEl) settingsInputEl.value = val;
           updateGeminiKeyBadge();
           showToast('Kết nối Google Gemini thành công 100%! Trợ lý AI đã hoạt động.');
         } else {
-          showToast('Khóa API chưa hợp lệ hoặc đã hết hạn, vui lòng kiểm tra lại!', 'error');
+          showToast(result.friendly || 'Khóa API chưa hợp lệ, vui lòng kiểm tra lại!', 'error');
         }
       } catch (e) {
         showToast('Không thể kết nối mạng tới Google AI — vui lòng kiểm tra Internet.', 'error');
@@ -3959,39 +4061,24 @@
         ? `Bạn là Trợ Lý Tài Chính Cá Nhân thông minh của ứng dụng MOMO FLOW. Trả lời bằng tiếng Việt thân thiện, tự nhiên, súc tích, dùng **in đậm** cho số tiền. Dữ liệu thực tế của người dùng: Tên=${snap.userName}, Tổng tài sản=${formatVND(snap.totalAssets)}, Thu=${formatVND(snap.totalIncome)}, Chi=${formatVND(snap.totalExpense)}, Chi nhiều nhất=${snap.topCategory[0]} (${formatVND(snap.topCategory[1])}), Số ngân hàng liên kết=${appState?.linkedBanks?.length || 0}.`
         : `Bạn là Trợ Lý AI Nhịp Sống, Chấm Công & Huấn Luyện Viên Thể Hình của MOMO FLOW. Trả lời tiếng Việt tự nhiên, thực tế, dùng **in đậm** cho mốc giờ và số tiền. Dữ liệu người dùng: Tổng giờ làm=${snap.totalWorkHours}h, Lương giờ đã kiếm=${formatVND(snap.totalWorkEarned)}, Đơn giá=${formatVND(snap.currentRate)}/giờ, Số khung lịch=${snap.schedules.length}.`;
 
+      const recentHistory = history.slice(-6);
+      while (recentHistory.length && recentHistory[0].role !== 'user') recentHistory.shift();
       const contents = [
-        ...history.slice(-6),
+        ...recentHistory,
         { role: 'user', parts: [{ text: userMessage }] }
       ];
 
-      const userApiKey = (safeStorage.get(USER_GEMINI_KEY_STORAGE) || '').trim();
+      const userApiKey = getStoredGeminiKey();
       if (userApiKey) {
-        try {
-          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(userApiKey)}`;
-          const controller = new AbortController();
-          const timeoutId = setTimeout(() => controller.abort(), 8000);
-
-          const response = await fetch(apiUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            signal: controller.signal,
-            body: JSON.stringify({
-              contents,
-              systemInstruction: { parts: [{ text: systemPrompt }] }
-            })
-          });
-          clearTimeout(timeoutId);
-
-          if (response.ok) {
-            const data = await response.json();
-            const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-            if (text && text.trim()) {
-              return text.trim();
-            }
-          }
-        } catch (err) {
-          // Rơi về bộ xử lý cục bộ thông minh nếu mất mạng hoặc khóa API hết hạn
+        const result = await callGeminiRaw(userApiKey, {
+          contents,
+          systemInstruction: { parts: [{ text: systemPrompt }] }
+        }, 25000);
+        if (result.ok) {
+          return result.text;
         }
+        // Rơi về bộ xử lý cục bộ nhưng báo rõ lý do lỗi khóa API để người dùng biết cách sửa
+        return `⚠️ **Gemini chưa phản hồi:** ${result.friendly}\n\n` + generateSmartContextualReply(userMessage, domain);
       }
 
       return generateSmartContextualReply(userMessage, domain);
