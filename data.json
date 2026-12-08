@@ -3,22 +3,23 @@
     {
       "id": "slot_morning",
       "name": "Ca Sáng",
-      "time": "07:30 - 11:30",
-      "defaultHours": 4
+      "time": "07:30 - 16:00",
+      "defaultHours": 8
     },
     {
       "id": "slot_afternoon",
       "name": "Ca Chiều",
-      "time": "13:00 - 17:00",
-      "defaultHours": 4
+      "time": "16:00 - 22:00",
+      "defaultHours": 5
     },
     {
       "id": "slot_evening",
       "name": "Ca Tối",
-      "time": "18:00 - 22:00",
-      "defaultHours": 4
+      "time": "14:00-22:00",
+      "defaultHours": 8
     }
   ],
   "shifts": {},
-  "goals": []
+  "goals": [],
+  "updatedAt": "2026-12-08T20:19:54.942Z"
 }
