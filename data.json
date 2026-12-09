@@ -20,9 +20,9 @@
       "hours": 8,
       "location": "",
       "notes": "",
-      "completed": false
+      "completed": true
     }
   },
   "goals": [],
-  "updatedAt": "2026-12-09T04:22:34.712Z"
+  "updatedAt": "2026-12-09T04:22:36.415Z"
 }
