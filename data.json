@@ -53,8 +53,16 @@
     "2026-12-14__slot_afternoon": {
       "status": "off",
       "offReason": "Nghỉ / Không đi làm"
+    },
+    "2026-12-15__slot_morning": {
+      "status": "working",
+      "title": "loa loa show",
+      "hours": 8,
+      "location": "",
+      "notes": "",
+      "completed": false
     }
   },
   "goals": [],
-  "updatedAt": "2026-12-09T04:23:22.218Z"
+  "updatedAt": "2026-12-09T04:23:31.328Z"
 }
