@@ -123,6 +123,15 @@
       "offReason": "Nghỉ / Không đi làm"
     }
   },
-  "goals": [],
-  "updatedAt": "2026-12-09T04:26:09.840Z"
+  "goals": [
+    {
+      "id": "goal_1796790411604",
+      "title": "hôm nay phải đi làm",
+      "period": "week",
+      "deadline": "2026-12-09",
+      "completed": false,
+      "subtasks": []
+    }
+  ],
+  "updatedAt": "2026-12-09T04:26:51.604Z"
 }
