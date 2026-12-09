@@ -29,8 +29,16 @@
       "location": "",
       "notes": "",
       "completed": false
+    },
+    "2026-12-13__slot_morning": {
+      "status": "working",
+      "title": "loa loa show",
+      "hours": 8,
+      "location": "",
+      "notes": "",
+      "completed": false
     }
   },
   "goals": [],
-  "updatedAt": "2026-12-09T04:22:48.307Z"
+  "updatedAt": "2026-12-09T04:22:58.071Z"
 }
