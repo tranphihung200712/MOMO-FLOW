@@ -61,8 +61,16 @@
       "location": "vp108",
       "notes": "",
       "completed": false
+    },
+    "2026-12-20__slot_morning": {
+      "status": "working",
+      "title": "loa loa show",
+      "hours": 8,
+      "location": "",
+      "notes": "",
+      "completed": false
     }
   },
   "goals": [],
-  "updatedAt": "2026-12-09T04:16:26.676Z"
+  "updatedAt": "2026-12-09T04:16:37.340Z"
 }
