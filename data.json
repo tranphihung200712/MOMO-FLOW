@@ -117,6 +117,10 @@
     "2026-12-15__slot_afternoon": {
       "status": "off",
       "offReason": "Nghỉ / Không đi làm"
+    },
+    "2026-12-20__slot_afternoon": {
+      "status": "off",
+      "offReason": "Nghỉ / Không đi làm"
     }
   },
   "goals": [
@@ -145,5 +149,5 @@
       "subtasks": []
     }
   ],
-  "updatedAt": "2026-12-09T04:38:09.369Z"
+  "updatedAt": "2026-12-09T04:38:14.857Z"
 }
