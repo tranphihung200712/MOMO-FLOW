@@ -125,6 +125,14 @@
   },
   "goals": [
     {
+      "id": "goal_1796790951505",
+      "title": "hôm nay phải đi làm",
+      "period": "week",
+      "deadline": "2026-12-18",
+      "completed": false,
+      "subtasks": []
+    },
+    {
       "id": "goal_1796790872422",
       "title": "nghỉ ngơi đi học 2-5h đi hc cs1.6h chiều -8h cs2",
       "period": "week",
@@ -173,5 +181,5 @@
       "subtasks": []
     }
   ],
-  "updatedAt": "2026-12-09T04:35:11.168Z"
+  "updatedAt": "2026-12-09T04:35:51.506Z"
 }
