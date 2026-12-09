@@ -45,8 +45,16 @@
       "location": "",
       "notes": "",
       "completed": true
+    },
+    "2026-12-14__slot_evening": {
+      "status": "working",
+      "title": "loa loa show",
+      "hours": 8,
+      "location": "vp108",
+      "notes": "",
+      "completed": true
     }
   },
   "goals": [],
-  "updatedAt": "2026-12-09T04:15:48.607Z"
+  "updatedAt": "2026-12-09T04:16:10.571Z"
 }
