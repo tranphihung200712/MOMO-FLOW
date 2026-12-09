@@ -125,6 +125,14 @@
   },
   "goals": [
     {
+      "id": "goal_1796790437966",
+      "title": "phải làm đủ hai ca",
+      "period": "week",
+      "deadline": "2026-12-13",
+      "completed": false,
+      "subtasks": []
+    },
+    {
       "id": "goal_1796790411604",
       "title": "hôm nay phải đi làm",
       "period": "week",
@@ -133,5 +141,5 @@
       "subtasks": []
     }
   ],
-  "updatedAt": "2026-12-09T04:26:51.604Z"
+  "updatedAt": "2026-12-09T04:27:17.966Z"
 }
