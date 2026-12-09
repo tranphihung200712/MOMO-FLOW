@@ -125,6 +125,14 @@
   },
   "goals": [
     {
+      "id": "goal_1796790771910",
+      "title": "đi làm ca tối loa loa show",
+      "period": "week",
+      "deadline": "2026-12-16",
+      "completed": false,
+      "subtasks": []
+    },
+    {
       "id": "goal_1796790736022",
       "title": "làm ca sáng tối nghỉ ngơi học bài và đi học tiếng anh cs2",
       "period": "week",
@@ -157,5 +165,5 @@
       "subtasks": []
     }
   ],
-  "updatedAt": "2026-12-09T04:32:16.026Z"
+  "updatedAt": "2026-12-09T04:32:51.910Z"
 }
