@@ -3,82 +3,22 @@
     {
       "id": "slot_morning",
       "name": "Ca Sáng",
-      "time": "08:00 - 14:00",
-      "defaultHours": 8
+      "time": "07:30 - 11:30",
+      "defaultHours": 4
+    },
+    {
+      "id": "slot_afternoon",
+      "name": "Ca Chiều",
+      "time": "13:00 - 17:00",
+      "defaultHours": 4
     },
     {
       "id": "slot_evening",
       "name": "Ca Tối",
-      "time": "14:00 - 22:00",
-      "defaultHours": 8
+      "time": "18:00 - 22:00",
+      "defaultHours": 4
     }
   ],
-  "shifts": {
-    "2026-12-09__slot_evening": {
-      "status": "working",
-      "title": "loa loa show",
-      "hours": 8,
-      "location": "",
-      "notes": "",
-      "completed": false
-    },
-    "2026-12-13__slot_evening": {
-      "status": "working",
-      "title": "loa loa show",
-      "hours": 8,
-      "location": "",
-      "notes": "",
-      "completed": false
-    },
-    "2026-12-13__slot_morning": {
-      "status": "working",
-      "title": "loa loa show",
-      "hours": 8,
-      "location": "",
-      "notes": "",
-      "completed": false
-    },
-    "2026-12-07__slot_evening": {
-      "status": "working",
-      "title": "loa loa show",
-      "hours": 8,
-      "location": "",
-      "notes": "",
-      "completed": true
-    },
-    "2026-12-14__slot_evening": {
-      "status": "working",
-      "title": "loa loa show",
-      "hours": 8,
-      "location": "vp108",
-      "notes": "",
-      "completed": true
-    },
-    "2026-12-16__slot_evening": {
-      "status": "working",
-      "title": "loa loa show",
-      "hours": 8,
-      "location": "vp108",
-      "notes": "",
-      "completed": false
-    },
-    "2026-12-20__slot_morning": {
-      "status": "working",
-      "title": "loa loa show",
-      "hours": 8,
-      "location": "",
-      "notes": "",
-      "completed": false
-    },
-    "2026-12-20__slot_evening": {
-      "status": "working",
-      "title": "loa loa show",
-      "hours": 8,
-      "location": "vp108",
-      "notes": "",
-      "completed": false
-    }
-  },
-  "goals": [],
-  "updatedAt": "2026-12-09T04:16:46.916Z"
+  "shifts": {},
+  "goals": []
 }
