@@ -13,7 +13,16 @@
       "defaultHours": 8
     }
   ],
-  "shifts": {},
+  "shifts": {
+    "2026-12-07__slot_afternoon": {
+      "status": "working",
+      "title": "loa loa show",
+      "hours": 8,
+      "location": "",
+      "notes": "",
+      "completed": false
+    }
+  },
   "goals": [],
-  "updatedAt": "2026-12-09T04:22:13.409Z"
+  "updatedAt": "2026-12-09T04:22:34.712Z"
 }
