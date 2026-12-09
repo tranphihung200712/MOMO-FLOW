@@ -121,13 +121,17 @@
     "2026-12-19__slot_morning": {
       "status": "off",
       "offReason": "Nghỉ / Không đi làm"
-    },
-    "2026-12-15__slot_afternoon": {
-      "status": "off",
-      "offReason": "Nghỉ / Không đi làm"
     }
   },
   "goals": [
+    {
+      "id": "goal_1796790736022",
+      "title": "làm ca sáng tối nghỉ ngơi học bài và đi học tiếng anh cs2",
+      "period": "week",
+      "deadline": "2026-12-13",
+      "completed": false,
+      "subtasks": []
+    },
     {
       "id": "goal_1796790462095",
       "title": "nghỉ dưỡng sức",
@@ -153,5 +157,5 @@
       "subtasks": []
     }
   ],
-  "updatedAt": "2026-12-09T04:31:51.668Z"
+  "updatedAt": "2026-12-09T04:32:16.026Z"
 }
