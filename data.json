@@ -125,6 +125,14 @@
   },
   "goals": [
     {
+      "id": "goal_1796790872422",
+      "title": "nghỉ ngơi đi học 2-5h đi hc cs1",
+      "period": "week",
+      "deadline": "2026-12-20",
+      "completed": false,
+      "subtasks": []
+    },
+    {
       "id": "goal_1796790771910",
       "title": "đi làm ca tối loa loa show",
       "period": "week",
@@ -165,5 +173,5 @@
       "subtasks": []
     }
   ],
-  "updatedAt": "2026-12-09T04:32:51.910Z"
+  "updatedAt": "2026-12-09T04:34:32.424Z"
 }
