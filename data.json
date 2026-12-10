@@ -51,8 +51,12 @@
       "offReason": "Nghỉ / Không đi làm"
     },
     "2026-12-14__slot_afternoon": {
-      "status": "off",
-      "offReason": "Nghỉ / Không đi làm"
+      "status": "working",
+      "title": "loa loa show",
+      "hours": 8,
+      "location": "",
+      "notes": "",
+      "completed": false
     },
     "2026-12-16__slot_afternoon": {
       "status": "working",
@@ -145,5 +149,5 @@
       "subtasks": []
     }
   ],
-  "updatedAt": "2026-12-10T10:34:46.982Z"
+  "updatedAt": "2026-12-10T10:35:07.758Z"
 }
