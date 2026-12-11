@@ -128,7 +128,7 @@
       "hours": 8,
       "location": "",
       "notes": "",
-      "completed": false
+      "completed": true
     }
   },
   "goals": [
@@ -157,5 +157,5 @@
       "subtasks": []
     }
   ],
-  "updatedAt": "2026-12-11T18:13:42.343Z"
+  "updatedAt": "2026-12-11T18:13:46.793Z"
 }
