@@ -85,7 +85,7 @@
     "2026-12-20__slot_morning": {
       "status": "working",
       "title": "loa loa show",
-      "hours": 8,
+      "hours": 7,
       "location": "",
       "notes": "",
       "completed": false
@@ -153,5 +153,5 @@
       "subtasks": []
     }
   ],
-  "updatedAt": "2026-12-11T18:33:40.505Z"
+  "updatedAt": "2026-12-11T18:33:52.797Z"
 }
