@@ -121,14 +121,6 @@
       "location": "",
       "notes": "",
       "completed": false
-    },
-    "2026-12-11__slot_afternoon": {
-      "status": "working",
-      "title": "loa loa show",
-      "hours": 8,
-      "location": "",
-      "notes": "",
-      "completed": false
     }
   },
   "goals": [
@@ -157,5 +149,5 @@
       "subtasks": []
     }
   ],
-  "updatedAt": "2026-12-11T02:51:02.058Z"
+  "updatedAt": "2026-12-11T18:13:37.199Z"
 }
