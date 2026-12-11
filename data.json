@@ -121,6 +121,10 @@
       "location": "",
       "notes": "",
       "completed": true
+    },
+    "2026-12-14__slot_afternoon": {
+      "status": "off",
+      "offReason": "Nghỉ / Không đi làm"
     }
   },
   "goals": [
@@ -149,5 +153,5 @@
       "subtasks": []
     }
   ],
-  "updatedAt": "2026-12-11T18:38:14.628Z"
+  "updatedAt": "2026-12-11T18:38:19.421Z"
 }
