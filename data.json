@@ -4,7 +4,7 @@
       "id": "slot_morning",
       "name": "Ca Sáng",
       "time": "08:00 - 16:00",
-      "defaultHours": 8
+      "defaultHours": 7
     },
     {
       "id": "slot_afternoon",
@@ -153,5 +153,5 @@
       "subtasks": []
     }
   ],
-  "updatedAt": "2026-12-11T18:31:30.511Z"
+  "updatedAt": "2026-12-11T18:33:40.505Z"
 }
