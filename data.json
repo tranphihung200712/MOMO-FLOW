@@ -44,7 +44,7 @@
       "hours": 8,
       "location": "",
       "notes": "",
-      "completed": false
+      "completed": true
     },
     "2026-12-14__slot_morning": {
       "status": "off",
@@ -153,5 +153,5 @@
       "subtasks": []
     }
   ],
-  "updatedAt": "2026-12-13T01:50:46.029Z"
+  "updatedAt": "2026-12-14T02:22:45.292Z"
 }
