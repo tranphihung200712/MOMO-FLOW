@@ -133,7 +133,7 @@
       "title": "nghỉ dưỡng sức",
       "period": "week",
       "deadline": "2026-12-14",
-      "completed": false,
+      "completed": true,
       "subtasks": []
     },
     {
@@ -149,9 +149,9 @@
       "title": "hôm nay phải đi làm",
       "period": "week",
       "deadline": "2026-12-09",
-      "completed": false,
+      "completed": true,
       "subtasks": []
     }
   ],
-  "updatedAt": "2026-12-14T02:26:23.279Z"
+  "updatedAt": "2026-12-14T02:26:26.704Z"
 }
