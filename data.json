@@ -141,7 +141,7 @@
       "title": "phải làm đủ hai ca",
       "period": "week",
       "deadline": "2026-12-13",
-      "completed": false,
+      "completed": true,
       "subtasks": []
     },
     {
@@ -153,5 +153,5 @@
       "subtasks": []
     }
   ],
-  "updatedAt": "2026-12-14T02:22:45.292Z"
+  "updatedAt": "2026-12-14T02:26:23.279Z"
 }
