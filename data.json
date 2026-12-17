@@ -127,12 +127,8 @@
       "offReason": "Nghỉ / Không đi làm"
     },
     "2026-12-21__slot_morning": {
-      "status": "working",
-      "title": "loa loa show bảo trì",
-      "hours": 7,
-      "location": "",
-      "notes": "",
-      "completed": false
+      "status": "off",
+      "offReason": "Nghỉ / Không đi làm"
     }
   },
   "goals": [
@@ -161,5 +157,5 @@
       "subtasks": []
     }
   ],
-  "updatedAt": "2026-12-17T12:50:34.208Z"
+  "updatedAt": "2026-12-17T12:50:39.480Z"
 }
