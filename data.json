@@ -129,6 +129,14 @@
     "2026-12-21__slot_morning": {
       "status": "off",
       "offReason": "Nghỉ / Không đi làm do loaloa show bảo trì không hoạt động \\"
+    },
+    "2026-12-21__slot_afternoon": {
+      "status": "working",
+      "title": "loa loa show",
+      "hours": 8,
+      "location": "",
+      "notes": "",
+      "completed": false
     }
   },
   "goals": [
@@ -157,5 +165,5 @@
       "subtasks": []
     }
   ],
-  "updatedAt": "2026-12-17T12:50:58.995Z"
+  "updatedAt": "2026-12-17T12:51:39.189Z"
 }
