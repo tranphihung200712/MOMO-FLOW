@@ -186,14 +186,6 @@
       "notes": "",
       "completed": false
     },
-    "2026-12-28__slot_afternoon": {
-      "status": "working",
-      "title": "loa loa show",
-      "hours": 8,
-      "location": "",
-      "notes": "",
-      "completed": false
-    },
     "2026-12-28__slot_morning": {
       "status": "off",
       "offReason": "Nghỉ / Không đi làm"
@@ -281,5 +273,5 @@
       "subtasks": []
     }
   ],
-  "updatedAt": "2026-12-22T15:36:01.713Z"
+  "updatedAt": "2026-12-22T15:43:51.211Z"
 }
