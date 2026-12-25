@@ -269,6 +269,14 @@
   },
   "goals": [
     {
+      "id": "goal_1798216432446",
+      "title": "đi tập gym vào các ngày thứ 2,4,5",
+      "period": "week",
+      "deadline": "2026-12-31",
+      "completed": false,
+      "subtasks": []
+    },
+    {
       "id": "goal_1796790462095",
       "title": "nghỉ dưỡng sức",
       "period": "week",
@@ -293,5 +301,5 @@
       "subtasks": []
     }
   ],
-  "updatedAt": "2026-12-25T16:32:11.789Z"
+  "updatedAt": "2026-12-25T16:33:52.447Z"
 }
